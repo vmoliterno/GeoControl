@@ -8,7 +8,7 @@ Version: V1 - description of Geocontrol as described in the swagger
 | :------------: | :----: |
 |                |        |
 
-# Contents
+## Contents
 
 - [Requirements Document - GeoControl](#requirements-document---geocontrol)
 - [Contents](#contents)
@@ -28,42 +28,120 @@ Version: V1 - description of Geocontrol as described in the swagger
       - [Scenario 1.1](#scenario-11)
       - [Scenario 1.2](#scenario-12)
       - [Scenario 1.x](#scenario-1x)
-    - [Use case 2, UC2](#use-case-2-uc2)
-    - [Use case x, UCx](#use-case-x-ucx)
+    - [Use case 2.1, UC2.1](#use-case-21-uc21)
+      - [Scenario 2.1.1](#scenario-211)
+      - [Scenario 2.1.2](#scenario-212)
+    - [Use case 2.2, UC2.2](#use-case-22-uc22)
+      - [Scenario 2.2.1](#scenario-221)
+      - [Scenario 2.2.2](#scenario-222)
+    - [Use case 2.3, UC2.3](#use-case-23-uc23)
+      - [Scenario 2.3.1](#scenario-231)
+      - [Scenario 2.3.2](#scenario-232)
+    - [Use case 2.4, UC2.4](#use-case-24-uc24)
+      - [Scenario 2.4.1](#scenario-241)
+      - [Scenario 2.4.2](#scenario-242)
+    - [Use case 2.5, UC2.5](#use-case-25-uc25)
+      - [Scenario 2.5.1](#scenario-251)
+      - [Scenario 2.5.2](#scenario-252)
+    - [Use case 3.1, UC3.1](#use-case-31-uc31)
+      - [Scenario 3.1.1](#scenario-311)
+      - [Scenario 3.1.2](#scenario-312)
+    - [Use case 3.2, UC3.2](#use-case-32-uc32)
+      - [Scenario 3.2.1](#scenario-321)
+      - [Scenario 3.2.2](#scenario-322)
+    - [Use case 3.3, UC3.3](#use-case-33-uc33)
+      - [Scenario 3.3.1](#scenario-331)
+      - [Scenario 3.3.2](#scenario-332)
+    - [Use case 3.4, UC3.4](#use-case-34-uc34)
+      - [Scenario 3.4.1](#scenario-341)
+      - [Scenario 3.4.2](#scenario-342)
+    - [Use case 3.5, UC3.5](#use-case-35-uc35)
+      - [Scenario 3.5.1](#scenario-351)
+      - [Scenario 3.5.2](#scenario-352)
+    - [Use case 4.1, UC4.1](#use-case-41-uc41)
+      - [Scenario 4.1.1](#scenario-411)
+      - [Scenario 4.1.2](#scenario-412)
+    - [Use case 4.2, UC4.2](#use-case-42-uc42)
+      - [Scenario 4.2.1](#scenario-421)
+      - [Scenario 4.2.2](#scenario-422)
+    - [Use case 4.3, UC4.3](#use-case-43-uc43)
+      - [Scenario 4.3.1](#scenario-431)
+      - [Scenario 4.3.2](#scenario-432)
+    - [Use case 4.4, UC4.4](#use-case-44-uc44)
+      - [Scenario 4.4.1](#scenario-441)
+      - [Scenario 4.4.2](#scenario-442)
+    - [Use case 4.5, UC4.5](#use-case-45-uc45)
+      - [Scenario 4.5.1](#scenario-451)
+      - [Scenario 4.5.2](#scenario-452)
+    - [Use case 5.1, UC5.1](#use-case-51-uc51)
+      - [Scenario 5.1.1](#scenario-511)
+      - [Scenario 5.1.2](#scenario-512)
+    - [Use case 5.2, UC5.2](#use-case-52-uc52)
+      - [Scenario 5.2.1](#scenario-521)
+      - [Scenario 5.2.2](#scenario-522)
+    - [Use case 5.3, UC5.3](#use-case-53-uc53)
+      - [Scenario 5.3.1](#scenario-531)
+      - [Scenario 5.3.2](#scenario-532)
+    - [Use case 5.4, UC5.4](#use-case-54-uc54)
+      - [Scenario 5.4.1](#scenario-541)
+      - [Scenario 5.4.2](#scenario-542)
+    - [Use case 5.5, UC5.5](#use-case-55-uc55)
+      - [Scenario 5.5.1](#scenario-551)
+      - [Scenario 5.5.2](#scenario-552)
+    - [Use case 6.1, UC6.1](#use-case-61-uc61)
+      - [Scenario 6.1.1](#scenario-611)
+      - [Scenario 6.1.2](#scenario-612)
+    - [Use case 6.2, UC6.2](#use-case-62-uc62)
+      - [Scenario 6.2.1](#scenario-621)
+      - [Scenario 6.2.2](#scenario-622)
+    - [Use case 6.3, UC6.3](#use-case-63-uc63)
+      - [Scenario 6.3.1](#scenario-631)
+      - [Scenario 6.3.2](#scenario-632)
+    - [Use case 6.4, UC6.4](#use-case-64-uc64)
+      - [Scenario 6.4.1](#scenario-641)
+      - [Scenario 6.4.2](#scenario-642)
+    - [Use case 6.5, UC6.5](#use-case-65-uc65)
+      - [Scenario 6.5.1](#scenario-651)
+      - [Scenario 6.5.2](#scenario-652)
+    - [Use case 6.6, UC6.6](#use-case-66-uc66)
+      - [Scenario 6.6.1](#scenario-661)
+      - [Scenario 6.6.2](#scenario-662)
+    - [Use case 6.7, UC6.7](#use-case-67-uc67)
+      - [Scenario 6.7.1](#scenario-671)
+      - [Scenario 6.7.2](#scenario-672)
 - [Glossary](#glossary)
 - [System Design](#system-design)
 - [Deployment Diagram](#deployment-diagram)
 
-# Informal description
+## Informal description
 
 GeoControl is a software system designed for monitoring physical and environmental variables in various contexts: from hydrogeological analyses of mountain areas to the surveillance of historical buildings, and even the control of internal parameters (such as temperature or lighting) in residential or working environments.
 
-# Business Model
+## Business Model
 
-# Stakeholders
+## Stakeholders
 
 | Stakeholder name | Description |
 | :--------------: | :---------: |
 | Stakeholder x..  |             |
 
-# Context Diagram and interfaces
+## Context Diagram and interfaces
 
-## Context Diagram
+### Context Diagram
 
 \<Define here Context diagram using UML use case diagram>
 
 \<actors are a subset of stakeholders>
 
-## Interfaces
+### Interfaces
 
 \<describe here each interface in the context diagram>
-
 
 |   Actor   | Logical Interface | Physical Interface |
 | :-------: | :---------------: | :----------------: |
 | Actor x.. |                   |                    |
 
-# Stories and personas
+## Stories and personas
 
 \<A Persona is a realistic impersonation of an actor. Define here a few personas and describe in plain text how a persona interacts with the system>
 
@@ -71,9 +149,9 @@ GeoControl is a software system designed for monitoring physical and environment
 
 \<stories will be formalized later as scenarios in use cases>
 
-# Functional and non functional requirements
+## Functional and non functional requirements
 
-## Functional Requirements
+### Functional Requirements
 
 \<In the form DO SOMETHING, or VERB NOUN, describe high level capabilities of the system>
 
@@ -85,7 +163,7 @@ GeoControl is a software system designed for monitoring physical and environment
 |  FR2  |             |
 | FRx.. |             |
 
-## Non Functional Requirements
+### Non Functional Requirements
 
 \<Describe constraints on functional requirements>
 
@@ -96,15 +174,15 @@ GeoControl is a software system designed for monitoring physical and environment
 |  NFR3   |                                    |             |           |
 | NFRx .. |                                    |             |           |
 
-# Use case diagram and use cases
+## Use case diagram and use cases
 
-## Use case diagram
+### Use case diagram
 
 \<define here UML Use case diagram UCD summarizing all use cases, and their relationships>
 
 \<next describe here each use case in the UCD>
 
-### Use case 1, UC1
+#### Use case 1, UC1
 
 | Actors Involved  |                                                                      |
 | :--------------: | :------------------------------------------------------------------: |
@@ -133,30 +211,912 @@ GeoControl is a software system designed for monitoring physical and environment
 |       2        |                                                                            |
 |      ...       |                                                                            |
 
-##### Scenario 1.2
+###### Scenario 1.2
 
-##### Scenario 1.x
+###### Scenario 1.x
 
-### Use case 2, UC2
+...
 
-..
+#### Use case 2.1, UC2.1
 
-### Use case x, UCx
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
 
-..
+##### Scenario 2.1.1
 
-# Glossary
+|  Scenario 2.1.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+##### Scenario 2.1.2
+
+|  Scenario 2.1.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+---
+
+#### Use case 2.2, UC2.2
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 2.2.1
+
+|  Scenario 2.2.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+##### Scenario 2.2.2
+
+|  Scenario 2.2.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+---
+
+#### Use case 2.3, UC2.3
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 2.3.1
+
+|  Scenario 2.3.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+##### Scenario 2.3.2
+
+|  Scenario 2.3.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+---
+
+#### Use case 2.4, UC2.4
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 2.4.1
+
+|  Scenario 2.4.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+##### Scenario 2.4.2
+
+|  Scenario 2.4.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+---
+
+#### Use case 2.5, UC2.5
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 2.5.1
+
+|  Scenario 2.5.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+##### Scenario 2.5.2
+
+|  Scenario 2.5.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+---
+
+#### Use case 3.1, UC3.1
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 3.1.1
+
+|  Scenario 3.1.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+##### Scenario 3.1.2
+
+|  Scenario 3.1.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+---
+
+#### Use case 3.2, UC3.2
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 3.2.1
+
+|  Scenario 3.2.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+##### Scenario 3.2.2
+
+|  Scenario 3.2.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+---
+
+#### Use case 3.3, UC3.3
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 3.3.1
+
+|  Scenario 3.3.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+##### Scenario 3.3.2
+
+|  Scenario 3.3.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+---
+
+#### Use case 3.4, UC3.4
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 3.4.1
+
+|  Scenario 3.4.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+##### Scenario 3.4.2
+
+|  Scenario 3.4.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+---
+
+#### Use case 3.5, UC3.5
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 3.5.1
+
+|  Scenario 3.5.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+##### Scenario 3.5.2
+
+|  Scenario 3.5.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+---
+
+#### Use case 4.1, UC4.1
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 4.1.1
+
+|  Scenario 4.1.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+##### Scenario 4.1.2
+
+|  Scenario 4.1.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+---
+
+#### Use case 4.2, UC4.2
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 4.2.1
+
+|  Scenario 4.2.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+##### Scenario 4.2.2
+
+|  Scenario 4.2.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+---
+
+#### Use case 4.3, UC4.3
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 4.3.1
+
+|  Scenario 4.3.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+##### Scenario 4.3.2
+
+|  Scenario 4.3.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+---
+
+#### Use case 4.4, UC4.4
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 4.4.1
+
+|  Scenario 4.4.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+##### Scenario 4.4.2
+
+|  Scenario 4.4.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+---
+
+#### Use case 4.5, UC4.5
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 4.5.1
+
+|  Scenario 4.5.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+##### Scenario 4.5.2
+
+|  Scenario 4.5.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          |                                                                            |
+|       2          |                                                                            |
+|      ...         |                                                                            |
+
+#### Use case 5.1, UC5.1
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 5.1.1
+
+|  Scenario 5.1.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+##### Scenario 5.1.2
+
+|  Scenario 5.1.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+---
+
+#### Use case 5.2, UC5.2
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 5.2.1
+
+|  Scenario 5.2.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+##### Scenario 5.2.2
+
+|  Scenario 5.2.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+---
+
+#### Use case 5.3, UC5.3
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 5.3.1
+
+|  Scenario 5.3.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+##### Scenario 5.3.2
+
+|  Scenario 5.3.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+---
+
+#### Use case 5.4, UC5.4
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 5.4.1
+
+|  Scenario 5.4.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+##### Scenario 5.4.2
+
+|  Scenario 5.4.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+---
+
+#### Use case 5.5, UC5.5
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 5.5.1
+
+|  Scenario 5.5.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+##### Scenario 5.5.2
+
+|  Scenario 5.5.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+---
+
+#### Use case 6.1, UC6.1
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 6.1.1
+
+|  Scenario 6.1.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+##### Scenario 6.1.2
+
+|  Scenario 6.1.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+---
+
+#### Use case 6.2, UC6.2
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 6.2.1
+
+|  Scenario 6.2.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+##### Scenario 6.2.2
+
+|  Scenario 6.2.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+---
+
+#### Use case 6.3, UC6.3
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 6.3.1
+
+|  Scenario 6.3.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+##### Scenario 6.3.2
+
+|  Scenario 6.3.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+---
+
+#### Use case 6.4, UC6.4
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 6.4.1
+
+|  Scenario 6.4.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+##### Scenario 6.4.2
+
+|  Scenario 6.4.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+---
+
+#### Use case 6.5, UC6.5
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 6.5.1
+
+|  Scenario 6.5.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+##### Scenario 6.5.2
+
+|  Scenario 6.5.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+---
+
+#### Use case 6.6, UC6.6
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 6.6.1
+
+|  Scenario 6.6.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+##### Scenario 6.6.2
+
+|  Scenario 6.6.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+---
+
+#### Use case 6.7, UC6.7
+
+| Actors Involved  |                                                                      |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
+|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
+| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
+|     Variants     |                      \<other normal executions>                      |
+|    Exceptions    |                        \<exceptions, errors >                        |
+
+##### Scenario 6.7.1
+
+|  Scenario 6.7.1  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+##### Scenario 6.7.2
+
+|  Scenario 6.7.2  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
+| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|     Step#        |                                Description                                 |
+|       1          | \<Step description>                                                      |
+|       2          | \<Step description>                                                      |
+
+## Glossary
 
 \<use UML class diagram to define important terms, or concepts in the domain of the application, and their relationships>
 
 \<concepts must be used consistently all over the document, ex in use cases, requirements etc>
 
-# System Design
+## System Design
 
 \<describe here system design>
 
 \<must be consistent with Context diagram>
 
-# Deployment Diagram
+## Deployment Diagram
 
 \<describe here deployment diagram >
