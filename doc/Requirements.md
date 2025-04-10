@@ -555,105 +555,157 @@ GeoControl is a software system designed for monitoring physical and environment
 
 ---
 
-#### Use case 4.1, UC4.1
+#### Use case 4.1, UC4.1 Creazione gateway data una network
 
-| Actors Involved  |                                                                      |
+| Actors Involved  |    Utente                                                                  |
 | :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+|   Precondition   | L'utente è autenticato nel sistema
+|| L'utente ha ruolo di Admin o Operator |
+|  Post condition  |  L'utente aggiunge con successo un nuovo gateway nel sistema  |
+| Nominal Scenario |         Scenario 4.1.1         |
+|     Variants     |                                          |
+|    Exceptions    |                        Scenario 4.1.2                      |
 
 ##### Scenario 4.1.1
 
 |  Scenario 4.1.1  |                                                                            |
 | :--------------: | :------------------------------------------------------------------------: |
-|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|  Precondition    | L'utente è autenticati nel sistema |
+|| L'utente ha ruolo di Admin o Operator
+| Post condition   |  L'utente aggiunge con successo un nuovo gateway nel sistema   |
 |     Step#        |                                Description                                 |
-|       1          |                                                                            |
-|       2          |                                                                            |
-|      ...         |                                                                            |
+|       1          |    L'utente chiede di registrare un nuovo gateway                                                                        |
+|       2          |    L'utente sceglie a quale tra le network già esistenti assegnare il gateway                                                                         |
+|      3         |     L'utente inserisce i dati richiesti                                                                       |
+|      4      |     Il sistema controlla che i dati inseriti siano corretti                                                                  |
+|      5      |     Il sistema crea un nuovo gateway associato a quella network                                                                |
+|      6      |     Il sistema notifica la creazione del nuovo gateway                                                       |
 
 ##### Scenario 4.1.2
 
-|  Scenario 4.1.2  |                                                                            |
+|  Scenario 4.1.1  |                                                                            |
 | :--------------: | :------------------------------------------------------------------------: |
-|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|  Precondition    | L'utente è autenticati nel sistema |
+|| L'utente ha ruolo di Admin o Operator
+| Post condition   |  L'utente non aggiunge un nuovo gateway nel sistema e viene mostrato un messaggio d'errore  |
 |     Step#        |                                Description                                 |
-|       1          |                                                                            |
-|       2          |                                                                            |
-|      ...         |                                                                            |
+|       1          |    L'utente chiede di registrare un nuovo gateway                                                                        |
+|       2          |    L'utente sceglie a quale tra le network già esistenti assegnare il gateway                                                                         |
+|      3         |     L'utente inserisce i dati richiesti                                                                       |
+|      4      |     Il sistema controlla che i dati inseriti siano corretti                                                                  |
+|      5      |     Il sistema rileva un errore nei dati inseriti (MAC già esistente, Stringa vuota)                                                              |
+|      6      |     Il sistema notifica un errore con la spiegazione del problema                                                      |
 
 ---
 
-#### Use case 4.2, UC4.2
+#### Use case 4.2, UC4.2 Eliminazione gateway
 
-| Actors Involved  |                                                                      |
+| Actors Involved  |                                                              Utente        |
 | :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+|   Precondition   | L'utente è autenticato nel sistema
+|| L'utente ha ruolo di Admin o Operator |
+||Deve esistere almeno un gateway|
+|  Post condition  |  gateway rimosso dal sistema |
+| Nominal Scenario |         Scenario 4.2.1         |
+|     Variants     |                           Scenario 4.2.2, Scenario 4.2.3               |
+|    Exceptions    |                                             |
 
 ##### Scenario 4.2.1
 
 |  Scenario 4.2.1  |                                                                            |
 | :--------------: | :------------------------------------------------------------------------: |
-|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|  Precondition    | L'utente è autenticato nel sistema |
+||L'utente ha ruolo di Admin o Operator|
+||Deve esistere almeno un gateway a cui deve essere associato almeno un sensore|
+| Post condition   |  gateway rimosso dal sistema  |
 |     Step#        |                                Description                                 |
-|       1          |                                                                            |
-|       2          |                                                                            |
-|      ...         |                                                                            |
+|       1          |      L'utente seleziona la network da cui scegliere il gateway da rimuovere                                                                      |
+|       2          |            L'utente sceglie tra i gateway, della network selezionata, quale eliminare                                                              |
+|      3         |          L'utente chiede di eliminare il gateway selezionato, con l'opzione di eliminare i sensori associati al gateway stesso                                                                  |
+|      4         |          Il sistema mostra un avviso di conferma contenente la lista di tutti i sensori associati al gateway da eliminare                                                                |
+|      5        |          L'utente conferma l'operazione                                                             |
+|      6         |         Il sistema elimina il gateway e i relativi sensori dal sistema               |
+|      7         |         Il sistema notifica l'utente dell'avvenuta eliminazione                                                                |
 
 ##### Scenario 4.2.2
 
 |  Scenario 4.2.2  |                                                                            |
 | :--------------: | :------------------------------------------------------------------------: |
-|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|  Precondition    | L'utente è autenticato nel sistema |
+||L'utente ha ruolo di Admin o Operator|
+||Deve esistere almeno un gateway a cui deve essere associato almeno un sensore|
+| Post condition   |  gateway rimosso dal sistema, sensori dissociati dal gateway  |
 |     Step#        |                                Description                                 |
-|       1          |                                                                            |
-|       2          |                                                                            |
-|      ...         |                                                                            |
+|       1          |      L'utente seleziona la network da cui scegliere il gateway da rimuovere                                                                      |
+|       2          |            L'utente sceglie tra i gateway, della network selezionata, quale eliminare                                                              |
+|      3         |          L'utente chiede di eliminare il gateway selezionato, con l'opzione di dissociare i sensori che rimarrano senza gateway associato                                                                  |
+|      4         |          Il sistema mostra un avviso di conferma contenente la lista di tutti i sensori associati al gateway da eliminare                                                                |
+|      5        |          L'utente conferma l'operazione                                                             |
+|      6         |         Il sistema elimina il gateway dal sistema e il relativo riferimento dai sensori                |
+|      7         |         Il sistema notifica l'utente dell'avvenuta eliminazione                                                                |
 
+##### Scenario 4.2.3
+
+|  Scenario 4.2.3  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | L'utente è autenticato nel sistema |
+||L'utente ha ruolo di Admin o Operator|
+||Deve esistere almeno un gateway e non deve avere sensori associati|
+| Post condition   |  gateway rimosso dal sistema, sensori dissociati dal gateway  |
+|     Step#        |                                Description                                 |
+|       1          |      L'utente seleziona la network da cui scegliere il gateway da rimuovere                                                                      |
+|       2          |            L'utente sceglie tra i gateway, della network selezionata, quale eliminare                                                              |
+|      3         |          L'utente chiede di eliminare il gateway selezionato                                                                 |
+|      4         |          Il sistema mostra un avviso di conferma                                                              |
+|      5        |          L'utente conferma l'operazione                                                             |
+|      6         |         Il sistema elimina il gateway dal sistema                |
+|      7         |         Il sistema notifica l'utente dell'avvenuta eliminazione                                                                |
 ---
 
-#### Use case 4.3, UC4.3
 
-| Actors Involved  |                                                                      |
+#### Use case 4.3, UC4.3 Modifica gateway
+
+| Actors Involved  |        Utente                                                              |
 | :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+|   Precondition   | L'utente è autenticato nel sistema
+|| L'utente ha ruolo di Admin o Operator |
+||Deve esistere almeno un gateway|
+|  Post condition  |  gateway modificato |
+| Nominal Scenario |         Scenario 4.3.1         |
+|     Variants     |                                          |
+|    Exceptions    |                        Scenario 4.3.2                      |
 
 ##### Scenario 4.3.1
 
 |  Scenario 4.3.1  |                                                                            |
 | :--------------: | :------------------------------------------------------------------------: |
-|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|  Precondition    | L'utente è autenticato nel sistema |
+||L'utente ha ruolo di Admin o Operator|
+||Deve esistere almeno un gateway|
+| Post condition   |  gateway modificato con successo  |
 |     Step#        |                                Description                                 |
-|       1          |                                                                            |
-|       2          |                                                                            |
-|      ...         |                                                                            |
+|       1          |      L'utente seleziona la network da cui scegliere il gateway da modificare                                                                      |
+|       2          |            L'utente sceglie tra i gateway, della network selezionata, quale modificare                                                              |
+|      3         |          L'utente inserisce i dati modificati                                                               |
+|      4         |          Il sistema contorlla che i dati inseriti siano corretti                                                              |                                                           |
+|      5         |         Il sistema aggiorna il gateway               |
+|      6         |         Il sistema notifica l'utente dell'avvenuta modifica del gateway                                                                |
 
 ##### Scenario 4.3.2
 
 |  Scenario 4.3.2  |                                                                            |
 | :--------------: | :------------------------------------------------------------------------: |
-|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|  Precondition    | L'utente è autenticato nel sistema |
+||L'utente ha ruolo di Admin o Operator|
+||Deve esistere almeno un gateway|
+| Post condition   | L'utente non modifica il gateway e viene mostrato un messaggio d'errore     |
 |     Step#        |                                Description                                 |
-|       1          |                                                                            |
-|       2          |                                                                            |
-|      ...         |                                                                            |
+|       1          |      L'utente seleziona la network da cui scegliere il gateway da modificare                                                                      |
+|       2          |            L'utente sceglie tra i gateway, della network selezionata, quale modificare                                                              |
+|      3         |          L'utente inserisce i dati modificati                                                               |
+|      4         |          Il sistema contorlla che i dati inseriti siano corretti                                                              |                                                           |
+|      5         |          Il sistema rileva un errore nei dati inseriti (Stringa vuota)               |
+|      6         |         Il sistema mostra un errorre con la descrizione del problema                                                                |
 
 ---
 
