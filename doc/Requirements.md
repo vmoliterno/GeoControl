@@ -575,7 +575,7 @@ GeoControl is a software system designed for monitoring physical and environment
 | Post condition   |  L'utente aggiunge con successo un nuovo gateway nel sistema   |
 |     Step#        |                                Description                                 |
 |       1          |    L'utente chiede di registrare un nuovo gateway                                                                        |
-|       2          |    L'utente sceglie a quale tra le network già esistenti assegnare il gateway                                                                         |
+|       2          |    L'utente inserisce la network a cui assegnare il gateway                                                                         |
 |      3         |     L'utente inserisce i dati richiesti                                                                       |
 |      4      |     Il sistema controlla che i dati inseriti siano corretti                                                                  |
 |      5      |     Il sistema crea un nuovo gateway associato a quella network                                                                |
@@ -590,10 +590,10 @@ GeoControl is a software system designed for monitoring physical and environment
 | Post condition   |  L'utente non aggiunge un nuovo gateway nel sistema e viene mostrato un messaggio d'errore  |
 |     Step#        |                                Description                                 |
 |       1          |    L'utente chiede di registrare un nuovo gateway                                                                        |
-|       2          |    L'utente sceglie a quale tra le network già esistenti assegnare il gateway                                                                         |
+|       2          |    L'utente inserisce la network a cui assegnare il gateway                                                                         |
 |      3         |     L'utente inserisce i dati richiesti                                                                       |
 |      4      |     Il sistema controlla che i dati inseriti siano corretti                                                                  |
-|      5      |     Il sistema rileva un errore nei dati inseriti (MAC già esistente, Stringa vuota)                                                              |
+|      5      |     Il sistema rileva un errore nei dati inseriti (MAC già esistente, Network non trovata)                                                              |
 |      6      |     Il sistema notifica un errore con la spiegazione del problema                                                      |
 
 ---
@@ -608,7 +608,7 @@ GeoControl is a software system designed for monitoring physical and environment
 |  Post condition  |  gateway rimosso dal sistema |
 | Nominal Scenario |         Scenario 4.2.1         |
 |     Variants     |                           Scenario 4.2.2, Scenario 4.2.3               |
-|    Exceptions    |                                             |
+|    Exceptions    |                     4.2.4                        |
 
 ##### Scenario 4.2.1
 
@@ -660,6 +660,20 @@ GeoControl is a software system designed for monitoring physical and environment
 |      5        |          L'utente conferma l'operazione                                                             |
 |      6         |         Il sistema elimina il gateway dal sistema                |
 |      7         |         Il sistema notifica l'utente dell'avvenuta eliminazione                                                                |
+##### Scenario 4.2.4
+
+|  Scenario 4.2.4  |                                                                            |
+| :--------------: | :------------------------------------------------------------------------: |
+|  Precondition    | L'utente è autenticato nel sistema |
+||L'utente ha ruolo di Admin o Operator|
+||Deve esistere almeno un gateway a cui deve essere associato almeno un sensore|
+| Post condition   |  Mostrato messaggio d'errore  |
+|     Step#        |                                Description                                 |
+|       1          |      L'utente seleziona la network da cui scegliere il gateway da rimuovere                                                                      |
+|       2          |            L'utente inserisce il MAC del gateway da eliminare                                                              |
+|      3        |          Il sistema non riesce a trovare la network o il gateway da eliminare                                                              |
+|      4         |          Il sistema mostra un messaggio di errore con la descrizione del problema                                                     |
+
 ---
 
 
@@ -704,76 +718,85 @@ GeoControl is a software system designed for monitoring physical and environment
 |       2          |            L'utente sceglie tra i gateway, della network selezionata, quale modificare                                                              |
 |      3         |          L'utente inserisce i dati modificati                                                               |
 |      4         |          Il sistema contorlla che i dati inseriti siano corretti                                                              |                                                           |
-|      5         |          Il sistema rileva un errore nei dati inseriti (Stringa vuota)               |
+|      5         |          Il sistema rileva un errore nei dati inseriti (MAC già in uso,network non trovata, gateway non trovato)               |
 |      6         |         Il sistema mostra un errorre con la descrizione del problema                                                                |
 
 ---
 
-#### Use case 4.4, UC4.4
+#### Use case 4.4, UC4.4 Visualizzazione gateway
 
-| Actors Involved  |                                                                      |
+| Actors Involved  |            Utente                                                          |
 | :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+|   Precondition   | L'Utente è autenticato nel sistema |
+||L'utente ha ruolo di Admin,Operator o Viewer|
+|  Post condition  |  Visualizzazione dati gateway  |
+| Nominal Scenario |         Scenario 4.4.1 |
+|     Variants     |                                            |
+|    Exceptions    |                 Scenario       4.4.2                        |
 
 ##### Scenario 4.4.1
 
 |  Scenario 4.4.1  |                                                                            |
 | :--------------: | :------------------------------------------------------------------------: |
-|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|  Precondition    | L'utente è autenticato nel sistema |
+||L'utente ha ruolo di Admin,Operator,Viewer|
+| Post condition   |  Visualizzazione dati gateway   |
 |     Step#        |                                Description                                 |
-|       1          |                                                                            |
-|       2          |                                                                            |
-|      ...         |                                                                            |
+|       1          |        L'utente inserisce il codice della network a cui appartiene il gateway da visualizzare                                                                    |
+|       2          |    L'utente inserisce il MAC del gateway da visualizzare                                                                        |
+|      3         |    Il sistema controlla l'esistenza della network e del relativo gateway                                                                        |
+|      4         |    Il sistema mostra i dati del relativo gateway con anche i relativi  sensori associati                                                                   |
 
 ##### Scenario 4.4.2
 
 |  Scenario 4.4.2  |                                                                            |
 | :--------------: | :------------------------------------------------------------------------: |
-|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|  Precondition    | L'utente è autenticato nel sistema |
+||L'utente ha ruolo di Admin,Operator,Viewer|
+| Post condition   |  Messaggio errore   |
 |     Step#        |                                Description                                 |
-|       1          |                                                                            |
-|       2          |                                                                            |
-|      ...         |                                                                            |
+|       1          |        L'utente inserisce il codice della network a cui appartiene il gateway da visualizzare                                                                    |
+|       2          |    L'utente inserisce il MAC del gateway da visualizzare                                                                        |
+|      3         |    Il sistema controlla l'esistenza della network e del relativo gateway                                                                        |
+|      4         |    Il sistema rileva che il network inserito oppure il gateway inserito non esistono                                                                   |
+|      5         |    Il sistema notifica un messaggio d'errore   con la descrizione del porblema                                                               |
 
 ---
 
-#### Use case 4.5, UC4.5
+#### Use case 4.5, UC4.5 Visualizzazione tutti i gateway di una network
 
 | Actors Involved  |                                                                      |
 | :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+|   Precondition   |L'utente è autenticato nel sistema |
+||L'utente ha ruolo di Admin,Operator o Viewer|
+|  Post condition  |  Visualizzazione di tutti i gateway di una network   |
+| Nominal Scenario |         4.5.1         |
+|     Variants     |                                            |
+|    Exceptions    |                        4.5.2                       |
 
 ##### Scenario 4.5.1
 
 |  Scenario 4.5.1  |                                                                            |
 | :--------------: | :------------------------------------------------------------------------: |
-|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|  Precondition    | L'utente è autenticato nel sistema |
+||L'utenete ha ruolo di Admin,Operator o Viewer|
+| Post condition   |  Visualizzazione tutti gateway di una network  |
 |     Step#        |                                Description                                 |
-|       1          |                                                                            |
-|       2          |                                                                            |
-|      ...         |                                                                            |
+|       1          |    L'utente inserisce il codice della network di cui visualizzare i gateway                                                                        |
+|       2          |  Il sistema controlla che la network inserita esista                                                                      |
+|      3         |     Il   sistema mostra all'utente tutti i gateway di quella network con i relativi sensori associati                                                                    |
 
 ##### Scenario 4.5.2
 
 |  Scenario 4.5.2  |                                                                            |
 | :--------------: | :------------------------------------------------------------------------: |
-|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|  Precondition    | L'utente è autenticato nele sistema |
+||L'utente ha ruolo di Admin,Operator o Viewer|
+| Post condition   |  Mostrato messaggio d'errore  |
 |     Step#        |                                Description                                 |
-|       1          |                                                                            |
-|       2          |                                                                            |
-|      ...         |                                                                            |
+|       1          |        L'utente inserisce il codice della network di cui visualizzare i gateway                                                                    |
+|       2          |   Il sistema controlla che la network esista                                                                         |
+|      3         |     Il sistema rileva che la network non esiste e invia un messaggio d'errore all'utente                                                                       |
 
 #### Use case 5.1, UC5.1
 
@@ -1031,67 +1054,83 @@ GeoControl is a software system designed for monitoring physical and environment
 
 ---
 
-#### Use case 6.4, UC6.4
+#### Use case 6.4, UC6.4 Visualizzazione outliers di un sensore specifico
 
-| Actors Involved  |                                                                      |
+| Actors Involved  |       Utente                                                               |
 | :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+|   Precondition   | L'utente è autenticato nel sistema |
+||L'utente ha ruolo di Admin,Operator o Viewer|
+|  Post condition  |  Visualizzazione outliers di un sensore specifico   |
+| Nominal Scenario |        Scenario 6.4.1 |
+|     Variants     |                                           |
+|    Exceptions    |                        Scenario 6.4.2                        |
 
 ##### Scenario 6.4.1
 
 |  Scenario 6.4.1  |                                                                            |
 | :--------------: | :------------------------------------------------------------------------: |
-|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|  Precondition    | L'utente è autenticato nel sistema|
+||L'utente ha ruolo di Admin,Operator o Viewer|
+| Post condition   |  Viusalizzaione outliers di  un sensore specifico |
 |     Step#        |                                Description                                 |
-|       1          | \<Step description>                                                      |
-|       2          | \<Step description>                                                      |
+|       1          | L'utente inserisce il codice della network a cui appartiene il gateway del sensore                                                      |
+|       2        | L'utente inserisce il MAC del gateway a cui è associato il sensore                                                     |
+|3|L'utente inserisce il MAC del sensore di cui vuole visualizzare gli outliers |
+|4|Il sistema controlla che network,gateway e sensore inseriti esistano|
+|5|Il sistema mostra gli outliers delle misurazioni di quel specifico sensore |
 
 ##### Scenario 6.4.2
 
 |  Scenario 6.4.2  |                                                                            |
 | :--------------: | :------------------------------------------------------------------------: |
-|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|  Precondition    | L'utente è autenticato nel sistema|
+||L'utente ha ruolo di Admin,Operator o Viewer|
+| Post condition   |  Mostrato messaggio d'errore  |
 |     Step#        |                                Description                                 |
-|       1          | \<Step description>                                                      |
-|       2          | \<Step description>                                                      |
-
+|       1          | L'utente inserisce il codice della network a cui appartiene il gateway del sensore                                                      |
+|       2        | L'utente inserisce il MAC del gateway a cui è associato il sensore                                                     |
+|3|L'utente inserisce il MAC del sensore di cui vuole visualizzare gli outliers |
+|4|Il sistema controlla che network,gateway e sensore inseriti esistano|
+|5|Il sistema rileva che network,gateway o sensore inserito non esistono |
+|6|Il sistema notifica un messaggio d'errore con la descrizione del problema|
 ---
 
-#### Use case 6.5, UC6.5
+#### Use case 6.5, UC6.5 Visualizzazione misurazioni di una network specifica
 
-| Actors Involved  |                                                                      |
+| Actors Involved  |                Utente                                                      |
 | :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+|   Precondition   | L'utente è autenticato nel sistema |
+||L'utente ha ruolo di Admin,Operator o Viewer|
+|  Post condition  |  Visualizzazione misurazioni di una networl specifica   |
+| Nominal Scenario |        Scenario 6.5.1 |
+|     Variants     |                                           |
+|    Exceptions    |                        Scenario 6.5.2                        |
 
 ##### Scenario 6.5.1
 
 |  Scenario 6.5.1  |                                                                            |
 | :--------------: | :------------------------------------------------------------------------: |
-|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|  Precondition    | L'utente è autenticato nel sistema|
+||L'utente ha ruolo di Admin,Operator o Viewer|
+| Post condition   |  Viusalizzaione misurazioni di  una network specifica |
 |     Step#        |                                Description                                 |
-|       1          | \<Step description>                                                      |
-|       2          | \<Step description>                                                      |
+|       1          | L'utente inserisce il codice della network di cui visualizzare le misurazioni  |
+|2|Il sistema controlla che la network esista|
+|3|Il sistema mostra le misurazioni dei sensori appartenenti a quella specifica network |
 
 ##### Scenario 6.5.2
 
 |  Scenario 6.5.2  |                                                                            |
 | :--------------: | :------------------------------------------------------------------------: |
-|  Precondition    | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition   |  \<Boolean expression, must evaluate to true after scenario is finished>   |
+|  Precondition    | L'utente è autenticato nel sistema|
+||L'utente ha ruolo di Admin,Operator o Viewer|
+| Post condition   |  Mostrato messaggio d'errore  |
 |     Step#        |                                Description                                 |
-|       1          | \<Step description>                                                      |
-|       2          | \<Step description>                                                      |
+|       1          | L'utente inserisce il codice della network di cui vuole visualizzazare le misurazioni    |
+|2|Il sistema controlla che la network inserita esista|
+|3|Il sistema rileva che la network inserita non esiste|
+|4|Il sistema notifica un messaggio d'errore con la descrizione del problema|
+
 
 ---
 
