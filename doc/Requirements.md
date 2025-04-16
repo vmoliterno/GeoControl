@@ -36,7 +36,7 @@ Version: V1 - description of Geocontrol as described in the swagger
     - [Use case 3.4, UC3.4](#use-case-34-uc34)
     - [Use case 3.5, UC3.5](#use-case-35-uc35)
     - [Use case 4.1, UC4.1](#use-case-41-uc41)
-    - [Use case 4.2, UC4.2 Eliminazione gateway](#use-case-42-uc42)
+    - [Use case 4.2, UC4.2](#use-case-42-uc42)
     - [Use case 4.3, UC4.3](#use-case-43-uc43)
     - [Use case 4.4, UC4.4](#use-case-44-uc44)
     - [Use case 4.5, UC4.5](#use-case-45-uc45)
@@ -1519,86 +1519,150 @@ GeoControl is a software system designed for monitoring physical and environment
 
 #### Use case 6.4, UC6.4
 
-##### FR6.4 Visualizzazione outliers di un sensore specifico
+##### FR6.4 Specific Sensor Outlier Visualization
 
-| Actors Involved  |                      Utente                      |
-| :--------------: | :----------------------------------------------: |
-|   Precondition   |        L'utente è autenticato nel sistema        |
-|                  |   L'utente ha ruolo di Admin,Operator o Viewer   |
-|  Post condition  | Visualizzazione outliers di un sensore specifico |
-| Nominal Scenario |                  Scenario 6.4.1                  |
-|     Variants     |                                                  |
-|    Exceptions    |                  Scenario 6.4.2                  |
+| Actors Involved  | User                                                           |
+| :--------------: | :------------------------------------------------------------- |
+|   Precondition   | The User is logged in the system as an Admin, Operator or Viewer |
+|  Post condition  | Visualization of outliers for a specific sensor                  |
+| Nominal Scenario | Scenario 6.4.1                                                   |
+|     Variants     | NONE                                                             |
+|    Exceptions    | Scenario 6.4.2, Scenario 6.4.3, Scenario 6.4.4                   |
 
 ##### Scenario 6.4.1
 
-| Scenario 6.4.1 |                                                                                    |
-| :------------: | :--------------------------------------------------------------------------------: |
-|  Precondition  |                         L'utente è autenticato nel sistema                         |
-|                |                    L'utente ha ruolo di Admin,Operator o Viewer                    |
-| Post condition |                  Viusalizzaione outliers di un sensore specifico                   |
-|     Step#      |                                    Description                                     |
-|       1        | L'utente inserisce il codice della network a cui appartiene il gateway del sensore |
-|       2        |         L'utente inserisce il MAC del gateway a cui è associato il sensore         |
-|       3        |    L'utente inserisce il MAC del sensore di cui vuole visualizzare gli outliers    |
-|       4        |        Il sistema controlla che network,gateway e sensore inseriti esistano        |
-|       5        |     Il sistema mostra gli outliers delle misurazioni di quel specifico sensore     |
+| Scenario 6.4.1 | Successful visualization of outliers for a specific sensor                           |
+| :------------: | :-------------------------------------------------------------------------------- |
+|  Precondition  | The User is logged in the system as an Admin, Operator or Viewer                  |
+| Post condition | Visualization of outliers for a specific sensor                                   |
+|     Step#      | Description                                                                       |
+|       1        | The User enters the code of the network to which the sensor's Gateway belongs     |
+|       2        | The User enters the MAC address of the Gateway associated with the sensor         |
+|       3        | The User enters the MAC address of the sensor for which to view outliers          |
+|       4        | The System checks that the entered network, Gateway and sensor exist              |
+|       5        | The System displays the outliers from the measurements of that specific sensor    |
 
 ##### Scenario 6.4.2
 
-| Scenario 6.4.2 |                                                                                    |
-| :------------: | :--------------------------------------------------------------------------------: |
-|  Precondition  |                         L'utente è autenticato nel sistema                         |
-|                |                    L'utente ha ruolo di Admin,Operator o Viewer                    |
-| Post condition |                            Mostrato messaggio d'errore                             |
-|     Step#      |                                    Description                                     |
-|       1        | L'utente inserisce il codice della network a cui appartiene il gateway del sensore |
-|       2        |         L'utente inserisce il MAC del gateway a cui è associato il sensore         |
-|       3        |    L'utente inserisce il MAC del sensore di cui vuole visualizzare gli outliers    |
-|       4        |        Il sistema controlla che network,gateway e sensore inseriti esistano        |
-|       5        |       Il sistema rileva che network,gateway o sensore inserito non esistono        |
-|       6        |     Il sistema notifica un messaggio d'errore con la descrizione del problema      |
+| Scenario 6.4.2 | Attempted outlier visualization for non-existent sensor              |
+| :------------: | :----------------------------------------------------------------- |
+|  Precondition  | The User is logged in the system as an Admin, Operator or Viewer   |
+| Post condition | Error message displayed                                            |
+|     Step#      | Description                                                        |
+|       1        | The User enters the code of the network to which the sensor's Gateway belongs |
+|       2        | The User enters the MAC address of the Gateway associated with the sensor     |
+|       3        | The User enters the MAC address of the sensor for which to view outliers      |
+|       4        | The System checks that the entered network, Gateway and sensor exist          |
+|       5        | The System detects that the entered network, Gateway or sensor does not exist |
+|       6        | The System displays an error message with the problem description             |
+
+##### Scenario 6.4.3
+
+| Scenario 6.4.3 | Attempted outlier visualization without proper authentication                        |
+| :------------: | :--------------------------------------------------------------------------------- |
+|  Precondition  | The User is not logged in                                                          |
+| Post condition | Error message displayed                                                            |
+|     Step#      | Description                                                                        |
+|       1        | The User attempts to view outliers for a specific sensor                           |
+|       2        | The System blocks the operation because the User is not authenticated              |
+|       3        | The System displays an error message with an explanation                           |
+
+##### Scenario 6.4.4
+
+| Scenario 6.4.4 | Attempted outlier visualization with invalid or incomplete input data    |
+| :------------: | :-------------------------------------------------------------------- |
+|  Precondition  | The User is logged in the system as an Admin, Operator or Viewer      |
+| Post condition | Error message displayed                                               |
+|     Step#      | Description                                                           |
+|       1        | The User enters incomplete or invalid data for the network, Gateway, or sensor |
+|       2        | The System validates the input data                                   |
+|       3        | The System detects that the input data is invalid or incomplete       |
+|       4        | The System displays an error message with the problem description     |
 
 ---
 
 #### Use case 6.5, UC6.5
 
-##### FR6.5 Visualizzazione misurazioni di una network specifica
+##### FR6.5 Visualization of Measurements for a Set of Sensors
 
-| Actors Involved  |                        Utente                        |
-| :--------------: | :--------------------------------------------------: |
-|   Precondition   |          L'utente è autenticato nel sistema          |
-|                  |     L'utente ha ruolo di Admin,Operator o Viewer     |
-|  Post condition  | Visualizzazione misurazioni di una networl specifica |
-| Nominal Scenario |                    Scenario 6.5.1                    |
-|     Variants     |                                                      |
-|    Exceptions    |                    Scenario 6.5.2                    |
+| Actors Involved  | User                                                           |
+| :--------------: | :------------------------------------------------------------- |
+|   Precondition   | The User is logged in the system as an Admin, Operator or Viewer |
+|  Post condition  | Visualization of measurements for a set of sensors               |
+| Nominal Scenario | Scenario 6.5.1                                                   |
+|     Variants     | Scenario 6.5.5, Scenario 6.5.6                                   |
+|    Exceptions    | Scenario 6.5.2, Scenario 6.5.3, Scenario 6.5.4                   |
 
 ##### Scenario 6.5.1
 
-| Scenario 6.5.1 |                                                                                      |
-| :------------: | :----------------------------------------------------------------------------------: |
-|  Precondition  |                          L'utente è autenticato nel sistema                          |
-|                |                     L'utente ha ruolo di Admin,Operator o Viewer                     |
-| Post condition |                 Viusalizzaione misurazioni di una network specifica                  |
-|     Step#      |                                     Description                                      |
-|       1        |    L'utente inserisce il codice della network di cui visualizzare le misurazioni     |
-|       2        |                      Il sistema controlla che la network esista                      |
-|       3        | Il sistema mostra le misurazioni dei sensori appartenenti a quella specifica network |
+| Scenario 6.5.1 | Successful visualization of measurements for a set of sensors                     |
+| :------------: | :----------------------------------------------------------------------------- |
+|  Precondition  | The User is logged in the system as an Admin, Operator or Viewer               |
+| Post condition | Visualization of measurements for a set of sensors                             |
+|     Step#      | Description                                                                    |
+|       1        | The User enters the code of the network and the set of sensors to view         |
+|       2        | The System checks that the network and all sensors in the set exist            |
+|       3        | The System displays the measurements for the sensors in the specified set      |
 
 ##### Scenario 6.5.2
 
-| Scenario 6.5.2 |                                                                                       |
-| :------------: | :-----------------------------------------------------------------------------------: |
-|  Precondition  |                          L'utente è autenticato nel sistema                           |
-|                |                     L'utente ha ruolo di Admin,Operator o Viewer                      |
-| Post condition |                              Mostrato messaggio d'errore                              |
-|     Step#      |                                      Description                                      |
-|       1        | L'utente inserisce il codice della network di cui vuole visualizzazare le misurazioni |
-|       2        |                  Il sistema controlla che la network inserita esista                  |
-|       3        |                 Il sistema rileva che la network inserita non esiste                  |
-|       4        |       Il sistema notifica un messaggio d'errore con la descrizione del problema       |
+| Scenario 6.5.2 | Attempted measurements visualization without proper authentication              |
+| :------------: | :--------------------------------------------------------------------------------- |
+|  Precondition  | The User is not logged in                                                          |
+| Post condition | Error message displayed                                                            |
+|     Step#      | Description                                                                        |
+|       1        | The User attempts to view measurements for a set of sensors                         |
+|       2        | The System blocks the operation because the User is not authenticated              |
+|       3        | The System displays an error message with an explanation                           |
 
+##### Scenario 6.5.3
+
+| Scenario 6.5.3 | Attempted measurements visualization with non-existent network or sensor       |
+| :------------: | :---------------------------------------------------------------------------- |
+|  Precondition  | The User is logged in the system as an Admin, Operator or Viewer               |
+| Post condition | Error message displayed                                                        |
+|     Step#      | Description                                                                    |
+|       1        | The User enters the code of the network and the set of sensors to view         |
+|       2        | The System checks that the network and all sensors in the set exist            |
+|       3        | The System detects that the network or at least one sensor does not exist      |
+|       4        | The System displays an error message with the problem description              |
+
+##### Scenario 6.5.4
+
+| Scenario 6.5.4 | Attempted measurements visualization with invalid or incomplete input data    |
+| :------------: | :---------------------------------------------------------------------------- |
+|  Precondition  | The User is logged in the system as an Admin, Operator or Viewer               |
+| Post condition | Error message displayed                                                        |
+|     Step#      | Description                                                                    |
+|       1        | The User enters incomplete or invalid data for the network or sensors          |
+|       2        | The System validates the input data                                            |
+|       3        | The System detects that the input data is invalid or incomplete                |
+|       4        | The System displays an error message with the problem description              |
+
+##### Scenario 6.5.5
+
+| Scenario 6.5.5 | Visualization of all sensors in the network when empty set is provided           |
+| :------------: | :------------------------------------------------------------------------------ |
+|  Precondition  | The User is logged in the system as an Admin, Operator or Viewer                |
+|                | The network exists and contains sensors                                         |
+| Post condition | Visualization of measurements for all sensors in the network                    |
+|     Step#      | Description                                                                     |
+|       1        | The User enters the code of the network but provides an empty set of sensors    |
+|       2        | The System checks that the network exists                                       |
+|       3        | The System detects that the set is empty and displays measurements for all sensors in the network |
+
+##### Scenario 6.5.6
+
+| Scenario 6.5.6 | Visualization of network with no sensors                                      |
+| :------------: | :---------------------------------------------------------------------------- |
+|  Precondition  | The User is logged in the system as an Admin, Operator or Viewer               |
+|                | The network exists but contains no sensors                                     |
+| Post condition | Special message displayed                                                      |
+|     Step#      | Description                                                                    |
+|       1        | The User enters the code of the network    |
+|       2        | The System checks that the network exists                                      |
+|       3        | The System detects that there are no sensors in the network                    |
+|       4        | The System displays a special message informing that the network has no sensors |
 ---
 
 #### Use case 6.6, UC6.6
