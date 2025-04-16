@@ -18,7 +18,7 @@ Consider the GeoControl project as described in the swagger, assume that you are
 | A = Estimated average size per class, in LOC                                                            |      100    |
 | S = Estimated size of project, in LOC (= NC \* A)                                                       |      900    |
 | E = Estimated effort, in person hours (here use productivity 10 LOC per person hour)                    |      90    |
-| C = Estimated cost, in euro (here use 1 person hour cost = 30 euro)                     2700                |          |
+| C = Estimated cost, in euro (here use 1 person hour cost = 30 euro)                                     |  2700        |
 | Estimated calendar time, in calendar weeks (Assume team of 4 people, 8 hours per day, 5 days per week ) |    0,5625      |
 
 # Estimate by product decomposition
