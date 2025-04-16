@@ -327,7 +327,7 @@ GeoControl is a software system designed for monitoring physical and environment
 
 ---
 
-#### Use case 3.1, UC3.1
+#### Use case 3.1, Network creation (UC3.1)
 
 | Actors involved  | User                                                        |
 | :--------------: | :---------------------------------------------------------- |
@@ -348,7 +348,7 @@ GeoControl is a software system designed for monitoring physical and environment
 |                 | A confirmation message is shown                             |
 |      Step#      | Description                                                 |
 |        1        | The User requests to register a new Network                 |
-|        2        | The System prompts the user for code, name, and description of the Network |
+|        2        | The System prompts the user for: code, name, and description of the Network |
 |        3        | The User provides the requested information                 |
 |        4        | The System validates the data: all data is valid            |
 |        5        | The System creates the new Network                          |
@@ -365,7 +365,7 @@ GeoControl is a software system designed for monitoring physical and environment
 | Post condition  | An error message is shown                                          |
 |      Step#      | Description                                                        |
 |        1        | The User requests to register a new Network                        |
-|        2        | The System prompts the user for code, name, and description of the Network |
+|        2        | The System prompts the user for: code, name, and description of the Network |
 |        3        | The User provides the requested information                        |
 |        4        | The System validates the data: at least one invalid parameter found |
 |        5        | The System shows an error message with an explanation              |
@@ -381,11 +381,10 @@ GeoControl is a software system designed for monitoring physical and environment
 | Post condition  | An error message is shown                                          |
 |      Step#      | Description                                                        |
 |        1        | The User requests to register a new Network                        |
-|        2        | The System prompts the user for code, name, and description of the Network |
+|        2        | The System prompts the user for: code, name, and description of the Network |
 |        3        | The User provides the requested information                        |
 |        4        | The System validates the data: a Network with the provided code already exists in the system |
 |        5        | The System shows an error message with an explanation              |
-|        6        | The System allows the User to re-enter the required information    |
 
 
 ##### Scenario S3.1.4
@@ -400,7 +399,7 @@ GeoControl is a software system designed for monitoring physical and environment
 |        2        | The System detects that the User does not have the necessary authorization to perform the requested operation |
 |        3        | The System shows an error message with an explanation              |
 
-#### Use case 3.2, UC3.2
+#### Use case 3.2, Network elimination (UC3.2)
 
 | Actors involved  | User                                                        |
 | :--------------: | :---------------------------------------------------------- |
@@ -426,7 +425,7 @@ GeoControl is a software system designed for monitoring physical and environment
 |        2        | The System checks the existence of the Network through its unique code. The requested Network exists in the system. |
 |        3        | The System displays a confirmation warning containing the list of all Gateways associated with the Network that will be deleted along with it |
 |        4        | The User confirms the operation                               |
-|        5        | The System deletes the Network and corresponding Gateways from the system |
+|        5        | The System deletes the Network and the corresponding Gateways from the system |
 |        6        | The System notifies the User of the successful deletion       |
 
 
@@ -473,7 +472,7 @@ GeoControl is a software system designed for monitoring physical and environment
 |        2        | The System detects that the User does not have the necessary authorization to perform the requested operation |
 |        3        | The System shows an error message with an explanation         |
 
-#### Use case 3.3, UC3.3
+#### Use case 3.3, Modify network (UC3.3)
 
 | Actors involved  | User                                                        |
 | :--------------: | :---------------------------------------------------------- |
@@ -516,7 +515,7 @@ GeoControl is a software system designed for monitoring physical and environment
 |        2        | The System checks the existence of the Network through its unique code. The requested Network exists in the system. |
 |        3        | The System prompts the User for the data to be modified, pre-loading the existing data. |
 |        4        | The User confirms the operation                               |
-|        5        | The System validates the data: at least one invalid parameter found (e.g., empty string or invalid characters) |
+|        5        | The System validates the data: at least one invalid parameter found|
 |        6        | The System shows an error message with an explanation         |
 
 
@@ -535,7 +534,6 @@ GeoControl is a software system designed for monitoring physical and environment
 |        4        | The User confirms the operation                               |
 |        5        | The System validates the data: a Network with the provided code already exists in the system. |
 |        6        | The System shows an error message with an explanation         |
-|        7        | The System allows the User to re-enter the required information |
 
 
 ##### Scenario S3.3.4
@@ -564,7 +562,7 @@ GeoControl is a software system designed for monitoring physical and environment
 |        3        | The System shows an error message with an explanation         |
 
 
-#### Use case 3.4, UC3.4
+#### Use case 3.4, View network details (UC3.4)
 
 | Actors involved  | User                                                           |
 | :--------------: | :------------------------------------------------------------- |
@@ -579,13 +577,13 @@ GeoControl is a software system designed for monitoring physical and environment
 ##### Scenario S3.4.1
 
 
-| Scenario S3.4.1 | View a single Network                                         |
+| Scenario S3.4.1 | Visualize a single Network                                         |
 | :-------------: | :------------------------------------------------------------ |
-|  Precondition   | The User is logged in the system as an Admin, Operator, or Viewer |
-|                 | The Network to be viewed exists in the system                 |
+|  Precondition   | The User is logged in the system as an Admin, Operator or Viewer |
+|                 | The Network to be visualized exists in the system                 |
 | Post condition  | Network details displayed                                     |
 |      Step#      | Description                                                   |
-|        1        | The User requests to view a Network                           |
+|        1        | The User requests to visualize a Network                           |
 |        2        | The System checks the existence of the Network through its unique code. The requested Network exists in the system. |
 |        3        | The System displays the Network data, also showing details related to the Gateways associated with it and the Sensors connected to each Gateway present |
 
@@ -593,12 +591,12 @@ GeoControl is a software system designed for monitoring physical and environment
 ##### Scenario S3.4.2
 
 
-| Scenario S3.4.2 | Attempted Network viewing with incorrect code                 |
+| Scenario S3.4.2 | Attempt to visualize Network with wrong code                 |
 | :-------------: | :------------------------------------------------------------ |
-|  Precondition   | The User is logged in the system as an Admin, Operator, or Viewer |
+|  Precondition   | The User is logged in the system as an Admin, Operator or Viewer |
 | Post condition  | An error message is shown                                     |
 |      Step#      | Description                                                   |
-|        1        | The User requests to view a Network                           |
+|        1        | The User requests to visualize a Network                           |
 |        2        | The System checks the existence of the Network through its unique code. No Network in the system is associated with that code. |
 |        3        | The System shows an error message with an explanation         |
 
@@ -606,16 +604,16 @@ GeoControl is a software system designed for monitoring physical and environment
 ##### Scenario S3.4.3
 
 
-| Scenario S3.4.3 | Attempted Network viewing without authentication              |
+| Scenario S3.4.3 | Attempted to visualize Network without authentication              |
 | :-------------: | :------------------------------------------------------------ |
 |  Precondition   | The User is not authenticated                                 |
 | Post condition  | An error message is shown                                     |
 |      Step#      | Description                                                   |
 |        1        | The User requests to view a Network                           |
-|        2        | The System detects that the User is not authenticated in the system, therefore does not have the necessary authorization to perform the requested operation |
+|        2        | The System detects that the User is not authenticated in the system, so he doesn't have the necessary authorization to perform the requested operation |
 |        3        | The System shows an error message with an explanation         |
 
-#### Use case 3.5, UC3.5
+#### Use case 3.5, Visualize all the Networks (UC3.5)
 
 | Actors involved  | User                                                           |
 | :--------------: | :------------------------------------------------------------- |
@@ -630,13 +628,13 @@ GeoControl is a software system designed for monitoring physical and environment
 ##### Scenario S3.5.1
 
 
-| Scenario S3.5.1 | View all Networks                                             |
+| Scenario S3.5.1 | Visualize all Networks                                             |
 | :-------------: | :------------------------------------------------------------ |
 |  Precondition   | The User is logged in the system as an Admin, Operator, or Viewer |
 |                 | At least one Network exists in the system                     |
 | Post condition  | List of all existing Networks displayed                       |
 |      Step#      | Description                                                   |
-|        1        | The User requests to view all Networks                        |
+|        1        | The User requests to visualize all Networks                        |
 |        2        | The System retrieves the complete list of Networks present in the system |
 |        3        | The System displays the complete list of Networks, with potential details about associated Gateways and Sensors |
 
@@ -644,13 +642,13 @@ GeoControl is a software system designed for monitoring physical and environment
 ##### Scenario S3.5.2
 
 
-| Scenario S3.5.2 | Attempted viewing of all Networks with no Networks registered in the system |
+| Scenario S3.5.2 | Attempted to visualize all Networks with no Networks registered in the system |
 | :-------------: | :-------------------------------------------------------------------- |
 |  Precondition   | The User is logged in the system with any role                        |
 |                 | The system has no registered Networks                                 |
 | Post condition  | A notification is displayed                                           |
 |      Step#      | Description                                                           |
-|        1        | The User requests to view all Networks                                |
+|        1        | The User requests to visualize all Networks                                |
 |        2        | The System finds no Networks in the system                            |
 |        3        | The System displays a message informing about the absence of Networks |
 
@@ -664,7 +662,7 @@ GeoControl is a software system designed for monitoring physical and environment
 | Post condition  | An error message is shown                                       |
 |      Step#      | Description                                                     |
 |        1        | The User requests to view all Networks                          |
-|        2        | The System detects that the User is not authenticated in the system, therefore does not have the necessary authorization to perform the requested operation |
+|        2        | The System detects that the User is not authenticated in the system, so he doesn't have the necessary authorization to perform the requested operation |
 |        3        | The System shows an error message with an explanation           |
 
 #### Use case 4.1, UC4.1
@@ -1269,69 +1267,135 @@ GeoControl is a software system designed for monitoring physical and environment
 
 ---
 
-#### Use case 6.2, UC6.2
+#### Use case 6.2, Visualize sensor measurements (UC6.2)
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+| Actors involved  | User                                                           |
+| :--------------: | :------------------------------------------------------------- |
+|   Precondition   | The User is logged in the system as an Admin, Operator, or Viewer |
+|                  | At least one Network, Gateway, and Sensor exist in the system  |
+|  Post condition  | Sensor measurements displayed                                  |
+| Nominal Scenario | S6.2.1                                                         |
+|     Variants     | NONE                                                           |
+|    Exceptions    | S6.2.2, S6.2.3, S6.2.4                                         |
 
-##### Scenario 6.2.1
 
-| Scenario 6.2.1 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                            \<Step description>                             |
-|       2        |                            \<Step description>                             |
+##### Scenario S6.2.1
 
-##### Scenario 6.2.2
 
-| Scenario 6.2.2 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                            \<Step description>                             |
-|       2        |                            \<Step description>                             |
+| Scenario S6.2.1 | Visualize measurements of a Sensor                                 |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is logged in the system as an Admin, Operator, or Viewer |
+|                 | The Sensor must exist in the system                           |
+| Post condition  | Sensor measurements displayed                                 |
+|      Step#      | Description                                                   |
+|        1        | The User requests to visualize the measurements of a Sensor        |
+|        2        | The System processes the request: the Network/Gateway/Sensor path is correct |
+|        3        | The System displays the complete list of measurements taken by the specified Sensor |
 
----
 
-#### Use case 6.3, UC6.3
+##### Scenario S6.2.2
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
 
-##### Scenario 6.3.1
+| Scenario S6.2.2 | Attempted to visualize Sensor measurements with invalid path  |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is logged in the system as an Admin, Operator or Viewer |
+| Post condition  | An error message is shown                                     |
+|      Step#      | Description                                                   |
+|        1        | The User requests to visualize the measurements of a Sensor        |
+|        2        | The System processes the request: the Network/Gateway/Sensor path is not correct |
+|        3        | The System shows an error message with an explanation         |
 
-| Scenario 6.3.1 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                            \<Step description>                             |
-|       2        |                            \<Step description>                             |
 
-##### Scenario 6.3.2
+##### Scenario S6.2.3
 
-| Scenario 6.3.2 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                            \<Step description>                             |
-|       2        |                            \<Step description>                             |
 
----
+| Scenario S6.2.3 | Attempted to visualize Sensor measurements without authorization |
+| :-------------: | :-------------------------------------------------------------- |
+|  Precondition   | The User is not authenticated                                   |
+| Post condition  | An error message is shown                                       |
+|      Step#      | Description                                                     |
+|        1        | The User requests to visualize the measurements of a Sensor          |
+|        2        | The System detects that the User is not authenticated in the system, so he doesn't have the necessary authorization to perform the requested operation |
+|        3        | The System shows an error message with an explanation           |
+
+
+##### Scenario S6.2.4
+
+
+| Scenario S6.2.4 | Attempted to visualize Sensor measurements with invalid data  |
+| :-------------: | :-------------------------------------------------------------- |
+|  Precondition   | The input data provided (e.g. time interval) is entered in a non-standard or incorrect format, or mandatory parameters are missing |
+|                 | The User is logged in the system as an Admin, Operator or Viewer |
+| Post condition  | An error message is shown                                       |
+|      Step#      | Description                                                     |
+|        1        | The user attempts to generate measurements without having filled in the required parameters or enters them in an incorrect format |
+|        2        | The System displays a message indicating the errors or missing data in the configuration form |
+
+
+#### Use case 6.3, Visualize statistics of a Sensor (UC6.3)
+
+| Actors involved  | User                                                           |
+| :--------------: | :------------------------------------------------------------- |
+|   Precondition   | The User is logged in the system as an Admin, Operator or Viewer |
+|                  | At least one Network, Gateway, and Sensor exist in the system  |
+|  Post condition  | Sensor statistics displayed                                    |
+| Nominal Scenario | S6.3.1                                                         |
+|     Variants     | NONE                                                           |
+|    Exceptions    | S6.3.2, S6.3.3, S6.3.4                                         |
+
+
+##### Scenario S6.3.1
+
+
+| Scenario S6.3.1 | Visualize statistics of a Sensor                                   |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is logged in the system as an Admin, Operator, or Viewer |
+|                 | The Sensor must exist in the system                           |
+| Post condition  | Sensor statistics displayed                                   |
+|      Step#      | Description                                                   |
+|        1        | The User requests to visualize the statistics of a Sensor          |
+|        2        | The System processes the request: the Network/Gateway/Sensor path is correct |
+|        3        | The System displays the statistics of measurements taken by the Sensor |
+
+
+##### Scenario S6.3.2
+
+
+| Scenario S6.3.2 | Attempted to visualize Sensor statistics with invalid path    |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is logged in the system as an Admin, Operator or Viewer |
+| Post condition  | An error message is shown                                     |
+|      Step#      | Description                                                   |
+|        1        | The User requests to visualize the statistics of a Sensor          |
+|        2        | The System processes the request: the Network/Gateway/Sensor path is not correct |
+|        3        | The System shows an error message with an explanation         |
+
+
+##### Scenario S6.3.3
+
+
+| Scenario S6.3.3 | Attempted to visualize Sensor statistics without authorization |
+| :-------------: | :-------------------------------------------------------------- |
+|  Precondition   | The User is not authenticated                                   |
+| Post condition  | An error message is shown                                       |
+|      Step#      | Description                                                     |
+|        1        | The User requests to visualize the statistics of a Sensor            |
+|        2        | The System detects that the User is not authenticated in the system, so he doesn't have the necessary authorization to perform the requested operation |
+|        3        | The System shows an error message with an explanation           |
+
+
+##### Scenario S6.3.4
+
+
+| Scenario S6.3.4 | Attempted to visualize Sensor statistics with invalid data    |
+| :-------------: | :-------------------------------------------------------------- |
+|  Precondition   | The input data provided (e.g. time interval) is entered in a non-standard or incorrect format, or mandatory parameters are missing |
+|                 | The User is logged in the system as an Admin, Operator, or Viewer |
+| Post condition  | An error message is shown                                       |
+|      Step#      | Description                                                     |
+|        1        | The user attempts to generate statistics without having filled in the required parameters or enters them in an incorrect format |
+|        2        | The System displays a message indicating the errors or missing data in the configuration form |
+
 
 #### Use case 6.4, UC6.4
 
