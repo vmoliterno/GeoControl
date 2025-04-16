@@ -36,7 +36,7 @@ Version: V1 - description of Geocontrol as described in the swagger
     - [Use case 3.4, UC3.4](#use-case-34-uc34)
     - [Use case 3.5, UC3.5](#use-case-35-uc35)
     - [Use case 4.1, UC4.1](#use-case-41-uc41)
-    - [Use case 4.2, UC4.2 Eliminazione gateway](#use-case-42-uc42)
+    - [Use case 4.2, UC4.2](#use-case-42-uc42)
     - [Use case 4.3, UC4.3](#use-case-43-uc43)
     - [Use case 4.4, UC4.4](#use-case-44-uc44)
     - [Use case 4.5, UC4.5](#use-case-45-uc45)
@@ -576,19 +576,19 @@ GeoControl is a software system designed for monitoring physical and environment
 ##### Scenario 4.2.2
 
 | Scenario 4.2.2 |                                                                                                                                  |
-| :------------: | :------------------------------------------------------------------------------------------------------------------------------: |
-|  Precondition  |                                                L'utente è autenticato nel sistema                                                |
-|                |                                              L'utente ha ruolo di Admin o Operator                                               |
-|                |                          Deve esistere almeno un gateway a cui deve essere associato almeno un sensore                           |
-| Post condition |                                   Gateway rimosso dal sistema, sensori dissociati dal gateway                                    |
-|     Step#      |                                                           Description                                                            |
-|       1        |                              L'utente seleziona la network da cui scegliere il gateway da rimuovere                              |
-|       2        |                            L'utente sceglie tra i gateway, della network selezionata, quale eliminare                            |
+| :------------: | -------------------------------------------------------------------------------------------------------------------------------- |
+|  Precondition  | L'utente è autenticato nel sistema                                                                                               |
+|                | L'utente ha ruolo di Admin o Operator                                                                                            |
+|                | Deve esistere almeno un gateway a cui deve essere associato almeno un sensore                                                    |
+| Post condition | Gateway rimosso dal sistema, sensori dissociati dal gateway                                                                      |
+|     Step#      | Description                                                                                                                      |
+|       1        | L'utente seleziona la network da cui scegliere il gateway da rimuovere                                                           |
+|       2        | L'utente sceglie tra i gateway, della network selezionata, quale eliminare                                                       |
 |       3        | L'utente chiede di eliminare il gateway selezionato, con l'opzione di dissociare i sensori che rimarrano senza gateway associato |
-|       4        |         Il sistema mostra un avviso di conferma contenente la lista di tutti i sensori associati al gateway da eliminare         |
-|       5        |                                                  L'utente conferma l'operazione                                                  |
-|       6        |                         Il sistema elimina il gateway dal sistema e il relativo riferimento dai sensori                          |
-|       7        |                                     Il sistema notifica l'utente dell'avvenuta eliminazione                                      |
+|       4        | Il sistema mostra un avviso di conferma contenente la lista di tutti i sensori associati al gateway da eliminare                 |
+|       5        | L'utente conferma l'operazione                                                                                                   |
+|       6        | Il sistema elimina il gateway dal sistema e il relativo riferimento dai sensori                                                  |
+|       7        | Il sistema notifica l'utente dell'avvenuta eliminazione                                                                          |
 
 ##### Scenario 4.2.3
 
@@ -756,78 +756,83 @@ GeoControl is a software system designed for monitoring physical and environment
 
 ##### FR5.1 Creazione di un sensore in uno specifico gateway
 
-| Actors involved  | Admin, Operator                                               |
-| :--------------: | :------------------------------------------------------------ |
-|   Precondition   | L'utente è autenticato nel sistema con ruolo Admin o Operator |
-|                  | Il gateway esiste nella rete specificata                      |
-|  Post condition  | Il sensore è stato creato e associato al gateway specificato  |
-| Nominal Scenario | S5.1.1                                                        |
-|     Variants     | NONE                                                          |
-|    Exceptions    | S5.1.2, S5.1.3, S5.1.4, S5.1.5                                |
+| Actors involved  | User                                                        |
+| :--------------: | :---------------------------------------------------------- |
+|   Precondition   | The User is logged in the system as an Admin or an Operator |
+|                  | The Gateway exists in the specified path                    |
+|  Post condition  | New Sensor created for the specified gateway                |
+| Nominal Scenario | S5.1.1                                                      |
+|     Variants     | NONE                                                        |
+|    Exceptions    | S5.1.2, S5.1.3, S5.1.4, S5.1.5                              |
 
 ##### Scenario S5.1.1
 
-| Scenario S5.1.1 |                                                                                              |
-| :-------------: | :------------------------------------------------------------------------------------------- |
-|  Precondition   | L'utente è autenticato nel sistema con ruolo Admin o Operator                                |
-|                 | Il gateway esiste nella rete specificata                                                     |
-| Post condition  | Il sensore è stato creato e associato al gateway specificato                                 |
-|      Step#      | Descrizione                                                                                  |
-|        1        | Utente: accede alla sezione "Sensori" della rete desiderata e seleziona il gateway specifico |
-|        2        | Utente: clicca su "Aggiungi nuovo sensore"                                                   |
-|        3        | Utente: compila il modulo inserendo i dati richiesti e conferma                              |
-|        4        | Sistema: verifica che i dati inseriti siano validi e che il macAddress non sia già in uso    |
-|        5        | Sistema: registra il nuovo sensore e lo associa al gateway selezionato                       |
-|        6        | Sistema: mostra all’utente un messaggio di conferma della creazione avvenuta con successo    |
+| Scenario S5.1.1 | Creation of a new sensor                                    |
+| :-------------: | :---------------------------------------------------------- |
+|  Precondition   | The User is logged in the system as an Admin or an Operator |
+|                 | The Gateway exists in the specified path                    |
+| Post condition  | New Sensor created for the specified gateway                |
+|                 | A confirmation message is shown                             |
+|      Step#      | Description                                                 |
+|        1        | The User requests to register a new Sensor                  |
+|        2        | The System prompts the user for the required information    |
+|        3        | The User provides the requested information                 |
+|        4        | The System validates the data: all data is valid            |
+|        5        | The System creates the new sensor                           |
+|        6        | The System shows a confirmation message                     |
 
 ##### Scenario S5.1.2
 
-| Scenario S5.1.2 |                                                                                                                                           |
-| :-------------: | :---------------------------------------------------------------------------------------------------------------------------------------- |
-|  Precondition   | L'utente non è autenticato o non ha i permessi necessari                                                                                  |
-| Post condition  | Il sensore non è stato creato                                                                                                             |
-|      Step#      | Descrizione                                                                                                                               |
-|        1        | Utente: prova ad accedere alla sezione "Sensori" o clicca su "Aggiungi nuovo sensore" senza aver effettuato l'accesso o essendo un Viewer |
-|        2        | Sistema: Blocca l'operazione e manda un messaggio di errore sullo schermo che spiega cosa è andato storto                                 |
+| Scenario S5.1.2 | Attempted Sensor creation without proper authentication                            |
+| :-------------: | :--------------------------------------------------------------------------------- |
+|  Precondition   | The User is not logged or is logged as a Viewer                                    |
+| Post condition  | An error message is shown                                                          |
+|      Step#      | Description                                                                        |
+|        1        | The User requests to register a new Sensor                                         |
+|        2        | The System blocks the operation because the User does not have te right privileges |
+|        3        | The System shows an error message with an explanation                              |
 
 ##### Scenario S5.1.3
 
-| Scenario S5.1.3 |                                                                                                  |
-| :-------------: | :----------------------------------------------------------------------------------------------- |
-|  Precondition   | L'utente è autenticato nel sistema con ruolo Admin o Operator                                    |
-|                 | Il macAddress inserito è già in uso                                                              |
-| Post condition  | Il sensore non è stato creato                                                                    |
-|      Step#      | Descrizione                                                                                      |
-|        1        | Utente: accede alla sezione "Sensori", seleziona il gateway e clicca su "Aggiungi nuovo sensore" |
-|        2        | Utente: inserisce un macAddress già utilizzato da un altro sensore                               |
-|        3        | Sistema: segnala che il macAddress è già in uso e blocca l’operazione                            |
-|        4        | Utente: vede un messaggio di errore e deve correggere il dato per proseguire                     |
+| Scenario S5.1.3 | Attempted Sensor creation with MAC address already in use        |
+| :-------------: | :--------------------------------------------------------------- |
+|  Precondition   | The User is logged in the system as an Admin or an Operator      |
+|                 | The MAC address is already in use                                |
+| Post condition  | An error message is shown                                        |
+|      Step#      | Description                                                      |
+|        1        | The User requests to register a new Sensor                       |
+|        2        | The System prompts the user for the required information         |
+|        3        | The User provides the requested information                      |
+|        4        | The System validates the data: the MAC address is already in use |
+|        5        | The System shows an error message with an explanation            |
 
 ##### Scenario S5.1.4
 
-| Scenario S5.1.4 |                                                                                                  |
-| :-------------: | :----------------------------------------------------------------------------------------------- |
-|  Precondition   | L'utente è autenticato nel sistema con ruolo Admin o Operator                                    |
-|                 | I dati inseriti nel modulo sono mancanti o incompleti                                            |
-| Post condition  | Il sensore non è stato creato                                                                    |
-|      Step#      | Descrizione                                                                                      |
-|        1        | Utente: accede alla sezione "Sensori", seleziona il gateway e clicca su "Aggiungi nuovo sensore" |
-|        2        | Utente: compila solo parzialmente il modulo e clicca su "Crea sensore"                           |
-|        3        | Sistema: rileva che alcuni campi obbligatori non sono stati inseriti                             |
-|        4        | Sistema: mostra un messaggio di errore indicando quali campi correggere                          |
-|        5        | Utente: deve completare correttamente i dati prima di procedere                                  |
+| Scenario S5.1.4 | Attempted Sensor creation with invalid data                         |
+| :-------------: | :------------------------------------------------------------------ |
+|  Precondition   | The User is logged in the System as an Admin or an Operator         |
+|                 | The input data is invalid or incomplete                             |
+| Post condition  | An error message is shown                                           |
+|      Step#      | Description                                                         |
+|        1        | The User requests to register a new Sensor                          |
+|        2        | The System prompts the user for the required information            |
+|        3        | The User provides the requested information                         |
+|        4        | The System validates the data: at least one invalid parameter found |
+|        5        | The System shows an error message with an explanation               |
 
 ##### Scenario S5.1.5
 
-| Scenario S5.1.5 |                                                                                                                                   |
-| :-------------: | :-------------------------------------------------------------------------------------------------------------------------------- |
-|  Precondition   | Il gateway selezionato non appartiene alla network indicata                                                                       |
-| Post condition  | Il sensore non è stato creato                                                                                                     |
-|      Step#      | Descrizione                                                                                                                       |
-|        1        | Utente: accede alla sezione "Sensori" e seleziona un gateway e una network in modo che il gateway non appartenga a quella network |
-|        2        | Utente: compila il modulo e clicca su "Crea sensore"                                                                              |
-|        3        | Sistema: rileva che il gateway non è esistente nella network specificata                                                          |
-|        4        | Sistema: mostra un messaggio di errore e blocca la creazione del sensore                                                          |
+| Scenario S5.1.5 | Attempted Sensor creation with invalid gateway path          |
+| :-------------: | :----------------------------------------------------------- |
+|  Precondition   | The User is logged in the system as an Admin or an Operator  |
+|                 | The Gateway does not exist in the specified path             |
+| Post condition  | An error message is shown                                    |
+|      Step#      | Description                                                  |
+|        1        | The User requests to register a new Sensor                   |
+|        2        | The System prompts the user for the required information     |
+|        3        | The User provides the requested information                  |
+|        4        | The System validates the data: the Gateway path is incorrect |
+|        5        | The System shows an error message with an explanation        |
 
 ---
 
