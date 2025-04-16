@@ -329,173 +329,343 @@ GeoControl is a software system designed for monitoring physical and environment
 
 #### Use case 3.1, UC3.1
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+| Actors involved  | User                                                        |
+| :--------------: | :---------------------------------------------------------- |
+|   Precondition   | The User is logged in the system as an Admin or an Operator |
+|  Post condition  | New Network created in the system                           |
+| Nominal Scenario | S3.1.1                                                      |
+|     Variants     | NONE                                                        |
+|    Exceptions    | S3.1.2, S3.1.3, S3.1.4                                      |
 
-##### Scenario 3.1.1
 
-| Scenario 3.1.1 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+##### Scenario S3.1.1
 
-##### Scenario 3.1.2
 
-| Scenario 3.1.2 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+| Scenario S3.1.1 | Creation of a new network                                   |
+| :-------------: | :---------------------------------------------------------- |
+|  Precondition   | The User is logged in the system as an Admin or an Operator |
+| Post condition  | New Network registered in the system                        |
+|                 | A confirmation message is shown                             |
+|      Step#      | Description                                                 |
+|        1        | The User requests to register a new Network                 |
+|        2        | The System prompts the user for code, name, and description of the Network |
+|        3        | The User provides the requested information                 |
+|        4        | The System validates the data: all data is valid            |
+|        5        | The System creates the new Network                          |
+|        6        | The System shows a confirmation message                     |
 
----
+
+##### Scenario S3.1.2
+
+
+| Scenario S3.1.2 | Attempted Network creation with invalid data                       |
+| :-------------: | :----------------------------------------------------------------- |
+|  Precondition   | The User is logged in the System as an Admin or an Operator        |
+|                 | The input data is invalid or incomplete                            |
+| Post condition  | An error message is shown                                          |
+|      Step#      | Description                                                        |
+|        1        | The User requests to register a new Network                        |
+|        2        | The System prompts the user for code, name, and description of the Network |
+|        3        | The User provides the requested information                        |
+|        4        | The System validates the data: at least one invalid parameter found |
+|        5        | The System shows an error message with an explanation              |
+
+
+##### Scenario S3.1.3
+
+
+| Scenario S3.1.3 | Attempted Network creation with a code already in use              |
+| :-------------: | :----------------------------------------------------------------- |
+|  Precondition   | The User is logged in the system as an Admin or an Operator        |
+|                 | At least one Network exists in the system                          |
+| Post condition  | An error message is shown                                          |
+|      Step#      | Description                                                        |
+|        1        | The User requests to register a new Network                        |
+|        2        | The System prompts the user for code, name, and description of the Network |
+|        3        | The User provides the requested information                        |
+|        4        | The System validates the data: a Network with the provided code already exists in the system |
+|        5        | The System shows an error message with an explanation              |
+|        6        | The System allows the User to re-enter the required information    |
+
+
+##### Scenario S3.1.4
+
+
+| Scenario S3.1.4 | Attempted Network creation without proper authentication           |
+| :-------------: | :----------------------------------------------------------------- |
+|  Precondition   | The User is not logged in or is logged as a Viewer                 |
+| Post condition  | An error message is shown                                          |
+|      Step#      | Description                                                        |
+|        1        | The User requests to register a new Network                        |
+|        2        | The System detects that the User does not have the necessary authorization to perform the requested operation |
+|        3        | The System shows an error message with an explanation              |
 
 #### Use case 3.2, UC3.2
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+| Actors involved  | User                                                        |
+| :--------------: | :---------------------------------------------------------- |
+|   Precondition   | The User is logged in the system as an Admin or an Operator |
+|                  | At least one Network exists in the system                   |
+|  Post condition  | Network removed from the system                             |
+| Nominal Scenario | S3.2.1                                                      |
+|     Variants     | S3.2.2                                              |
+|    Exceptions    | S3.2.3, S3.2.4                                              |
 
-##### Scenario 3.2.1
 
-| Scenario 3.2.1 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+##### Scenario S3.2.1
 
-##### Scenario 3.2.2
 
-| Scenario 3.2.2 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+| Scenario S3.2.1 | Network deletion with cascade deletion of gateways            |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is logged in the system as an Admin or an Operator   |
+|                 | The Network to be deleted exists in the system                |
+|                 | The Network has at least one Gateway associated with it       |
+| Post condition  | Network and its associated Gateways successfully deleted      |
+|      Step#      | Description                                                   |
+|        1        | The User requests to delete a Network, with cascade deletion option |
+|        2        | The System checks the existence of the Network through its unique code. The requested Network exists in the system. |
+|        3        | The System displays a confirmation warning containing the list of all Gateways associated with the Network that will be deleted along with it |
+|        4        | The User confirms the operation                               |
+|        5        | The System deletes the Network and corresponding Gateways from the system |
+|        6        | The System notifies the User of the successful deletion       |
 
----
+
+##### Scenario S3.2.2
+
+
+| Scenario S3.2.2 | Empty Network deletion                                         |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is logged in the system as an Admin or an Operator   |
+|                 | The Network to be deleted exists in the system                |
+|                 | The Network has no associated Gateways                        |
+| Post condition  | Network successfully deleted                                  |
+|      Step#      | Description                                                   |
+|        1        | The User requests to delete a Network                         |
+|        2        | The System checks the existence of the Network through its unique code. The requested Network exists in the system. |
+|        3        | The System displays a confirmation warning                    |
+|        4        | The User confirms the operation                               |
+|        5        | The System deletes the Network from the system                |
+|        6        | The System notifies the User of the successful deletion       |
+
+
+##### Scenario S3.2.3
+
+
+| Scenario S3.2.3 | Attempted Network deletion with incorrect code                |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is logged in the system as an Admin or an Operator   |
+| Post condition  | An error message is shown                                     |
+|      Step#      | Description                                                   |
+|        1        | The User requests to delete a Network                         |
+|        2        | The System checks the existence of the Network through its unique code. No Network in the system is associated with that code. |
+|        3        | The System shows an error message with an explanation         |
+
+
+##### Scenario S3.2.4
+
+
+| Scenario S3.2.4 | Attempted Network deletion without authorization              |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is not logged in or is logged as a Viewer            |
+| Post condition  | An error message is shown                                     |
+|      Step#      | Description                                                   |
+|        1        | The User requests to delete a Network                         |
+|        2        | The System detects that the User does not have the necessary authorization to perform the requested operation |
+|        3        | The System shows an error message with an explanation         |
 
 #### Use case 3.3, UC3.3
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+| Actors involved  | User                                                        |
+| :--------------: | :---------------------------------------------------------- |
+|   Precondition   | The User is logged in the system as an Admin or an Operator |
+|                  | At least one Network exists in the system                   |
+|  Post condition  | Network modified                                            |
+| Nominal Scenario | S3.3.1                                                      |
+|     Variants     | NONE                                                        |
+|    Exceptions    | S3.3.2, S3.3.3, S3.3.4, S3.3.5                              |
 
-##### Scenario 3.3.1
 
-| Scenario 3.3.1 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+##### Scenario S3.3.1
 
-##### Scenario 3.3.2
 
-| Scenario 3.3.2 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+| Scenario S3.3.1 | Modification of a Network                                     |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is logged in the system as an Admin or an Operator   |
+|                 | The Network to be modified exists in the system               |
+| Post condition  | Network correctly modified                                    |
+|      Step#      | Description                                                   |
+|        1        | The User requests to modify a Network                         |
+|        2        | The System checks the existence of the Network through its unique code. The requested Network exists in the system. |
+|        3        | The System prompts the User for the data to be modified, pre-loading the existing data. |
+|        4        | The User confirms the operation                               |
+|        5        | The System validates the data: all data is valid              |
+|        6        | The System modifies the corresponding Network                 |
+|        7        | The System notifies the User of the successful modification   |
 
----
+
+##### Scenario S3.3.2
+
+
+| Scenario S3.3.2 | Attempted Network modification with invalid data              |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is logged in the system as an Admin or an Operator   |
+|                 | The Network to be modified exists in the system               |
+| Post condition  | An error message is shown                                     |
+|      Step#      | Description                                                   |
+|        1        | The User requests to modify a Network                         |
+|        2        | The System checks the existence of the Network through its unique code. The requested Network exists in the system. |
+|        3        | The System prompts the User for the data to be modified, pre-loading the existing data. |
+|        4        | The User confirms the operation                               |
+|        5        | The System validates the data: at least one invalid parameter found (e.g., empty string or invalid characters) |
+|        6        | The System shows an error message with an explanation         |
+
+
+##### Scenario S3.3.3
+
+
+| Scenario S3.3.3 | Attempted Network modification with a code already in use     |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is logged in the system as an Admin or an Operator   |
+|                 | The Network to be modified exists in the system               |
+| Post condition  | An error message is shown                                     |
+|      Step#      | Description                                                   |
+|        1        | The User requests to modify a Network                         |
+|        2        | The System checks the existence of the Network through its unique code. The requested Network exists in the system. |
+|        3        | The System prompts the User for the data to be modified, pre-loading the existing data. |
+|        4        | The User confirms the operation                               |
+|        5        | The System validates the data: a Network with the provided code already exists in the system. |
+|        6        | The System shows an error message with an explanation         |
+|        7        | The System allows the User to re-enter the required information |
+
+
+##### Scenario S3.3.4
+
+
+| Scenario S3.3.4 | Attempted Network modification with incorrect code            |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is logged in the system as an Admin or an Operator   |
+| Post condition  | An error message is shown                                     |
+|      Step#      | Description                                                   |
+|        1        | The User requests to modify a Network                         |
+|        2        | The System checks the existence of the Network through its unique code. No Network in the system is associated with that code. |
+|        3        | The System shows an error message with an explanation         |
+
+
+##### Scenario S3.3.5
+
+
+| Scenario S3.3.5 | Attempted Network modification without authorization          |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is not logged in or is logged as a Viewer            |
+| Post condition  | An error message is shown                                     |
+|      Step#      | Description                                                   |
+|        1        | The User requests to modify a Network                         |
+|        2        | The System detects that the User does not have the necessary authorization to perform the requested operation |
+|        3        | The System shows an error message with an explanation         |
+
 
 #### Use case 3.4, UC3.4
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+| Actors involved  | User                                                           |
+| :--------------: | :------------------------------------------------------------- |
+|   Precondition   | The User is logged in the system as an Admin, Operator, or Viewer |
+|                  | At least one Network exists in the system                      |
+|  Post condition  | Network details displayed                                      |
+| Nominal Scenario | S3.4.1                                                         |
+|     Variants     | NONE                                                           |
+|    Exceptions    | S3.4.2, S3.4.3                                                 |
 
-##### Scenario 3.4.1
 
-| Scenario 3.4.1 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+##### Scenario S3.4.1
 
-##### Scenario 3.4.2
 
-| Scenario 3.4.2 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+| Scenario S3.4.1 | View a single Network                                         |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is logged in the system as an Admin, Operator, or Viewer |
+|                 | The Network to be viewed exists in the system                 |
+| Post condition  | Network details displayed                                     |
+|      Step#      | Description                                                   |
+|        1        | The User requests to view a Network                           |
+|        2        | The System checks the existence of the Network through its unique code. The requested Network exists in the system. |
+|        3        | The System displays the Network data, also showing details related to the Gateways associated with it and the Sensors connected to each Gateway present |
 
----
+
+##### Scenario S3.4.2
+
+
+| Scenario S3.4.2 | Attempted Network viewing with incorrect code                 |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is logged in the system as an Admin, Operator, or Viewer |
+| Post condition  | An error message is shown                                     |
+|      Step#      | Description                                                   |
+|        1        | The User requests to view a Network                           |
+|        2        | The System checks the existence of the Network through its unique code. No Network in the system is associated with that code. |
+|        3        | The System shows an error message with an explanation         |
+
+
+##### Scenario S3.4.3
+
+
+| Scenario S3.4.3 | Attempted Network viewing without authentication              |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is not authenticated                                 |
+| Post condition  | An error message is shown                                     |
+|      Step#      | Description                                                   |
+|        1        | The User requests to view a Network                           |
+|        2        | The System detects that the User is not authenticated in the system, therefore does not have the necessary authorization to perform the requested operation |
+|        3        | The System shows an error message with an explanation         |
 
 #### Use case 3.5, UC3.5
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+| Actors involved  | User                                                           |
+| :--------------: | :------------------------------------------------------------- |
+|   Precondition   | The User is logged in the system as an Admin, Operator, or Viewer |
+|                  | At least one Network exists in the system                      |
+|  Post condition  | All Networks displayed                                         |
+| Nominal Scenario | S3.5.1                                                         |
+|     Variants     | S3.5.2                                                         |
+|    Exceptions    | S3.5.3                                                         |
 
-##### Scenario 3.5.1
 
-| Scenario 3.5.1 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+##### Scenario S3.5.1
 
-##### Scenario 3.5.2
 
-| Scenario 3.5.2 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+| Scenario S3.5.1 | View all Networks                                             |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is logged in the system as an Admin, Operator, or Viewer |
+|                 | At least one Network exists in the system                     |
+| Post condition  | List of all existing Networks displayed                       |
+|      Step#      | Description                                                   |
+|        1        | The User requests to view all Networks                        |
+|        2        | The System retrieves the complete list of Networks present in the system |
+|        3        | The System displays the complete list of Networks, with potential details about associated Gateways and Sensors |
 
----
+
+##### Scenario S3.5.2
+
+
+| Scenario S3.5.2 | Attempted viewing of all Networks with no Networks registered in the system |
+| :-------------: | :-------------------------------------------------------------------- |
+|  Precondition   | The User is logged in the system with any role                        |
+|                 | The system has no registered Networks                                 |
+| Post condition  | A notification is displayed                                           |
+|      Step#      | Description                                                           |
+|        1        | The User requests to view all Networks                                |
+|        2        | The System finds no Networks in the system                            |
+|        3        | The System displays a message informing about the absence of Networks |
+
+
+##### Scenario S3.5.3
+
+
+| Scenario S3.5.3 | Attempted viewing of all Networks without authorization         |
+| :-------------: | :-------------------------------------------------------------- |
+|  Precondition   | The User is not authenticated                                   |
+| Post condition  | An error message is shown                                       |
+|      Step#      | Description                                                     |
+|        1        | The User requests to view all Networks                          |
+|        2        | The System detects that the User is not authenticated in the system, therefore does not have the necessary authorization to perform the requested operation |
+|        3        | The System shows an error message with an explanation           |
 
 #### Use case 4.1, UC4.1
 
