@@ -667,257 +667,377 @@ GeoControl is a software system designed for monitoring physical and environment
 
 #### Use case 4.1, UC4.1
 
-##### FR4.1 Creazione gateway data una network
+##### FR4.1 Creation of gateway given a network
 
-| Actors Involved  |                           Utente                            |
-| :--------------: | :---------------------------------------------------------: |
-|   Precondition   |             L'utente è autenticato nel sistema              |
-|                  |            L'utente ha ruolo di Admin o Operator            |
-|  Post condition  | L'utente aggiunge con successo un nuovo gateway nel sistema |
-| Nominal Scenario |                       Scenario 4.1.1                        |
-|     Variants     |                                                             |
-|    Exceptions    |                       Scenario 4.1.2                        |
+| Actors involved  | User                                                        |
+| :--------------: | :---------------------------------------------------------- |
+|   Precondition   | The User is logged in the system as an Admin or an Operator |
+|                  | The Network exists in the specified path                    |
+|  Post condition  | New Gateway created for the specified network                |
+| Nominal Scenario | S4.1.1                                                      |
+|     Variants     | NONE                                                        |
+|    Exceptions    | S4.1.2, S4.1.3, S4.1.4, S4.1.5                              |
+
 
 ##### Scenario 4.1.1
 
-| Scenario 4.1.1 |                                                             |
-| :------------: | :---------------------------------------------------------: |
-|  Precondition  |             L'utente è autenticati nel sistema              |
-|                |            L'utente ha ruolo di Admin o Operator            |
-| Post condition | L'utente aggiunge con successo un nuovo gateway nel sistema |
-|     Step#      |                         Description                         |
-|       1        |       L'utente chiede di registrare un nuovo gateway        |
-|       2        |  L'utente inserisce la network a cui assegnare il gateway   |
-|       3        |             L'utente inserisce i dati richiesti             |
-|       4        |   Il sistema controlla che i dati inseriti siano corretti   |
-|       5        | Il sistema crea un nuovo gateway associato a quella network |
-|       6        |     Il sistema notifica la creazione del nuovo gateway      |
+| Scenario S4.1.1 | Creation of a new gateway                                    |
+| :-------------: | :---------------------------------------------------------- |
+|  Precondition   | The User is logged in the system as an Admin or an Operator |
+|                 | The Network exists in the specified path                    |
+| Post condition  | New Gateway created for the specified network                |
+|                 | A confirmation message is shown                             |
+|      Step#      | Description                                                 |
+|        1        | The User requests to register a new Gateway                  |
+|        2        | The System prompts the user for the required information    |
+|        3        | The User provides the requested information                 |
+|        4        | The System validates the data: all data is valid            |
+|        5        | The System creates the new gateway                           |
+|        6        | The System shows a confirmation message                     |
+
 
 ##### Scenario 4.1.2
 
-| Scenario 4.1.1 |                                                                                           |
-| :------------: | :---------------------------------------------------------------------------------------: |
-|  Precondition  |                            L'utente è autenticati nel sistema                             |
-|                |                           L'utente ha ruolo di Admin o Operator                           |
-| Post condition | L'utente non aggiunge un nuovo gateway nel sistema e viene mostrato un messaggio d'errore |
-|     Step#      |                                        Description                                        |
-|       1        |                      L'utente chiede di registrare un nuovo gateway                       |
-|       2        |                 L'utente inserisce la network a cui assegnare il gateway                  |
-|       3        |                            L'utente inserisce i dati richiesti                            |
-|       4        |                  Il sistema controlla che i dati inseriti siano corretti                  |
-|       5        |  Il sistema rileva un errore nei dati inseriti (MAC già esistente, Network non trovata)   |
-|       6        |               Il sistema notifica un errore con la spiegazione del problema               |
+| Scenario S4.1.2 | Attempted Gateway creation without proper authentication                            |
+| :-------------: | :--------------------------------------------------------------------------------- |
+|  Precondition   | The User is not logged or is logged as a Viewer                                    |
+| Post condition  | An error message is shown                                                          |
+|      Step#      | Description                                                                        |
+|        1        | The User requests to register a new Gateway                                         |
+|        2        | The System blocks the operation because the User does not have te right privileges |
+|        3        | The System shows an error message with an explanation                              |
+
+
+##### Scenario S4.1.3
+
+
+| Scenario S4.1.3 | Attempted Gateway creation with MAC address already in use        |
+| :-------------: | :--------------------------------------------------------------- |
+|  Precondition   | The User is logged in the system as an Admin or an Operator      |
+|                 | The MAC address is already in use                                |
+| Post condition  | An error message is shown                                        |
+|      Step#      | Description                                                      |
+|        1        | The User requests to register a new Gateway                       |
+|        2        | The System prompts the user for the required information         |
+|        3        | The User provides the requested information                      |
+|        4        | The System validates the data: the MAC address is already in use |
+|        5        | The System shows an error message with an explanation            |
+
+
+##### Scenario S4.1.4
+
+
+| Scenario S4.1.4 | Attempted Gateway creation with invalid data                         |
+| :-------------: | :------------------------------------------------------------------ |
+|  Precondition   | The User is logged in the System as an Admin or an Operator         |
+|                 | The input data is invalid or incomplete                             |
+| Post condition  | An error message is shown                                           |
+|      Step#      | Description                                                         |
+|        1        | The User requests to register a new Gateway                          |
+|        2        | The System prompts the user for the required information            |
+|        3        | The User provides the requested information                         |
+|        4        | The System validates the data: at least one invalid parameter found |
+|        5        | The System shows an error message with an explanation               |
+
+
+##### Scenario S4.1.5
+
+
+| Scenario S4.1.5 | Attempted Gateway creation with invalid Newtork path          |
+| :-------------: | :----------------------------------------------------------- |
+|  Precondition   | The User is logged in the system as an Admin or an Operator  |
+|                 | The Network does not exist in the specified path             |
+| Post condition  | An error message is shown                                    |
+|      Step#      | Description                                                  |
+|        1        | The User requests to register a new Gateway                   |
+|        2        | The System prompts the user for the required information     |
+|        3        | The User provides the requested information                  |
+|        4        | The System validates the data: the Network path is incorrect |
+|        5        | The System shows an error message with an explanation        |
+
 
 ---
 
+
 #### Use case 4.2, UC4.2
 
-##### FR4.2 Eliminazione gateway
+##### FR4.2 Gateway Removal
 
-| Actors Involved  |                Utente                 |
-| :--------------: | :-----------------------------------: |
-|   Precondition   |  L'utente è autenticato nel sistema   |
-|                  | L'utente ha ruolo di Admin o Operator |
-|                  |    Deve esistere almeno un gateway    |
-|  Post condition  |      gateway rimosso dal sistema      |
-| Nominal Scenario |            Scenario 4.2.1             |
-|     Variants     |    Scenario 4.2.2, Scenario 4.2.3     |
-|    Exceptions    |                 4.2.4                 |
+| Actors Involved  | User                                                        |
+| :--------------: | :---------------------------------------------------------- |
+|   Precondition   | The User is logged in the system as an Admin or an Operator |
+|                  | At least one Gateway must exist                             |
+|  Post condition  | Gateway removed from the system                             |
+| Nominal Scenario | Scenario 4.2.1                                              |
+|     Variants     | Scenario 4.2.2, Scenario 4.2.3                              |
+|    Exceptions    | Scenario 4.2.4, Scenario 4.2.5                              |
 
 ##### Scenario 4.2.1
 
-| Scenario 4.2.1 |                                                                                                                       |
-| :------------: | :-------------------------------------------------------------------------------------------------------------------: |
-|  Precondition  |                                          L'utente è autenticato nel sistema                                           |
-|                |                                         L'utente ha ruolo di Admin o Operator                                         |
-|                |                     Deve esistere almeno un gateway a cui deve essere associato almeno un sensore                     |
-| Post condition |                                              gateway rimosso dal sistema                                              |
-|     Step#      |                                                      Description                                                      |
-|       1        |                        L'utente seleziona la network da cui scegliere il gateway da rimuovere                         |
-|       2        |                      L'utente sceglie tra i gateway, della network selezionata, quale eliminare                       |
-|       3        | L'utente chiede di eliminare il gateway selezionato, con l'opzione di eliminare i sensori associati al gateway stesso |
-|       4        |   Il sistema mostra un avviso di conferma contenente la lista di tutti i sensori associati al gateway da eliminare    |
-|       5        |                                            L'utente conferma l'operazione                                             |
-|       6        |                            Il sistema elimina il gateway e i relativi sensori dal sistema                             |
-|       7        |                                Il sistema notifica l'utente dell'avvenuta eliminazione                                |
+| Scenario 4.2.1 | Gateway removal with cascading deletion of sensors                                                         |
+| :------------: | :-------------------------------------------------------------------------------------------------------- |
+|  Precondition  | The User is logged in the system as an Admin or an Operator                                               |
+|                | At least one Gateway must exist with at least one sensor associated                                       |
+| Post condition | Gateway removed from the system                                                                           |
+|     Step#      | Description                                                                                               |
+|       1        | The User selects the network from which to choose the Gateway to remove                                   |
+|       2        | The User chooses which Gateway to delete from the selected network                                        |
+|       3        | The User requests to delete the selected Gateway, with the option to delete all associated sensors        |
+|       4        | The System displays a confirmation prompt containing the list of all sensors associated with the Gateway  |
+|       5        | The User confirms the operation                                                                           |
+|       6        | The System deletes the Gateway and its associated sensors from the system                                 |
+|       7        | The System notifies the User of the successful deletion                                                   |
 
 ##### Scenario 4.2.2
 
-| Scenario 4.2.2 |                                                                                                                                  |
-| :------------: | :------------------------------------------------------------------------------------------------------------------------------: |
-|  Precondition  |                                                L'utente è autenticato nel sistema                                                |
-|                |                                              L'utente ha ruolo di Admin o Operator                                               |
-|                |                          Deve esistere almeno un gateway a cui deve essere associato almeno un sensore                           |
-| Post condition |                                   Gateway rimosso dal sistema, sensori dissociati dal gateway                                    |
-|     Step#      |                                                           Description                                                            |
-|       1        |                              L'utente seleziona la network da cui scegliere il gateway da rimuovere                              |
-|       2        |                            L'utente sceglie tra i gateway, della network selezionata, quale eliminare                            |
-|       3        | L'utente chiede di eliminare il gateway selezionato, con l'opzione di dissociare i sensori che rimarrano senza gateway associato |
-|       4        |         Il sistema mostra un avviso di conferma contenente la lista di tutti i sensori associati al gateway da eliminare         |
-|       5        |                                                  L'utente conferma l'operazione                                                  |
-|       6        |                         Il sistema elimina il gateway dal sistema e il relativo riferimento dai sensori                          |
-|       7        |                                     Il sistema notifica l'utente dell'avvenuta eliminazione                                      |
+| Scenario 4.2.2 | Gateway removal with sensor reassignment                                                                      |
+| :------------: | :------------------------------------------------------------------------------------------------------------ |
+|  Precondition  | The User is logged in the system as an Admin or an Operator                                                   |
+|                | At least one Gateway must exist with at least one sensor associated                                           |
+| Post condition | Gateway removed from the system, sensors disassociated from the Gateway                                       |
+|     Step#      | Description                                                                                                   |
+|       1        | The User selects the network from which to choose the Gateway to remove                                       |
+|       2        | The User chooses which Gateway to delete from the selected network                                            |
+|       3        | The User requests to delete the selected Gateway, with the option to disassociate sensors from the Gateway    |
+|       4        | The System displays a confirmation prompt containing the list of all sensors associated with the Gateway      |
+|       5        | The User confirms the operation                                                                               |
+|       6        | The System removes the Gateway from the system and removes the reference from the sensors                     |
+|       7        | The System notifies the User of the successful deletion                                                       |
 
 ##### Scenario 4.2.3
 
-| Scenario 4.2.3 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  |                     L'utente è autenticato nel sistema                     |
-|                |                   L'utente ha ruolo di Admin o Operator                    |
-|                |     Deve esistere almeno un gateway e non deve avere sensori associati     |
-| Post condition |        gateway rimosso dal sistema, sensori dissociati dal gateway         |
-|     Step#      |                                Description                                 |
-|       1        |   L'utente seleziona la network da cui scegliere il gateway da rimuovere   |
-|       2        | L'utente sceglie tra i gateway, della network selezionata, quale eliminare |
-|       3        |            L'utente chiede di eliminare il gateway selezionato             |
-|       4        |                  Il sistema mostra un avviso di conferma                   |
-|       5        |                       L'utente conferma l'operazione                       |
-|       6        |                 Il sistema elimina il gateway dal sistema                  |
-|       7        |          Il sistema notifica l'utente dell'avvenuta eliminazione           |
+| Scenario 4.2.3 | Empty Gateway removal                                           |
+| :------------: | :------------------------------------------------------------- |
+|  Precondition  | The User is logged in the system as an Admin or an Operator    |
+|                | At least one Gateway must exist with no associated sensors     |
+| Post condition | Gateway removed from the system                                |
+|     Step#      | Description                                                    |
+|       1        | The User selects the network from which to choose the Gateway to remove |
+|       2        | The User chooses which Gateway to delete from the selected network |
+|       3        | The User requests to delete the selected Gateway               |
+|       4        | The System displays a confirmation prompt                      |
+|       5        | The User confirms the operation                                |
+|       6        | The System removes the Gateway from the system                 |
+|       7        | The System notifies the User of the successful deletion        |
 
 ##### Scenario 4.2.4
 
-| Scenario 4.2.4 |                                                                               |
-| :------------: | :---------------------------------------------------------------------------: |
-|  Precondition  |                      L'utente è autenticato nel sistema                       |
-|                |                     L'utente ha ruolo di Admin o Operator                     |
-|                | Deve esistere almeno un gateway a cui deve essere associato almeno un sensore |
-| Post condition |                          Mostrato messaggio d'errore                          |
-|     Step#      |                                  Description                                  |
-|       1        |    L'utente seleziona la network da cui scegliere il gateway da rimuovere     |
-|       2        |              L'utente inserisce il MAC del gateway da eliminare               |
-|       3        |     Il sistema non riesce a trovare la network o il gateway da eliminare      |
-|       4        |   Il sistema mostra un messaggio di errore con la descrizione del problema    |
+| Scenario 4.2.4 | Attempted Gateway removal with non-existent Gateway             |
+| :------------: | :------------------------------------------------------------- |
+|  Precondition  | The User is logged in the system as an Admin or an Operator    |
+|                | At least one Gateway must exist with at least one sensor associated |
+| Post condition | Error message displayed                                        |
+|     Step#      | Description                                                    |
+|       1        | The User selects the network from which to choose the Gateway to remove |
+|       2        | The User enters the MAC address of the Gateway to delete       |
+|       3        | The System cannot find the network or the Gateway to delete    |
+|       4        | The System displays an error message with the problem description |
+
+##### Scenario 4.2.5
+
+| Scenario 4.2.5 | Attempted Gateway removal without proper authentication                            |
+| :------------: | :--------------------------------------------------------------------------------- |
+|  Precondition  | The User is not logged in or is logged as a Viewer                                 |
+| Post condition | Error message displayed                                                            |
+|     Step#      | Description                                                                        |
+|       1        | The User attempts to remove a Gateway                                              |
+|       2        | The System blocks the operation because the User does not have the right privileges|
+|       3        | The System displays an error message with an explanation                           |
 
 ---
 
 #### Use case 4.3, UC4.3
 
-##### FR4.3 Modifica gateway
+##### FR4.3 Gateway Modification
 
-| Actors Involved  |                Utente                 |
-| :--------------: | :-----------------------------------: |
-|   Precondition   |  L'utente è autenticato nel sistema   |
-|                  | L'utente ha ruolo di Admin o Operator |
-|                  |    Deve esistere almeno un gateway    |
-|  Post condition  |          gateway modificato           |
-| Nominal Scenario |            Scenario 4.3.1             |
-|     Variants     |                                       |
-|    Exceptions    |            Scenario 4.3.2             |
+| Actors Involved  | User                                                        |
+| :--------------: | :---------------------------------------------------------- |
+|   Precondition   | The User is logged in the system as an Admin or an Operator |
+|                  | At least one Gateway must exist                             |
+|  Post condition  | Gateway modified                                            |
+| Nominal Scenario | Scenario 4.3.1                                              |
+|     Variants     | NONE                                                        |
+|    Exceptions    | Scenario 4.3.2, Scenario 4.3.3, Scenario 4.3.4, Scenario 4.3.5 |
 
 ##### Scenario 4.3.1
 
-| Scenario 4.3.1 |                                                                             |
-| :------------: | :-------------------------------------------------------------------------: |
-|  Precondition  |                     L'utente è autenticato nel sistema                      |
-|                |                    L'utente ha ruolo di Admin o Operator                    |
-|                |                       Deve esistere almeno un gateway                       |
-| Post condition |                       gateway modificato con successo                       |
-|     Step#      |                                 Description                                 |
-|       1        |   L'utente seleziona la network da cui scegliere il gateway da modificare   |
-|       2        | L'utente sceglie tra i gateway, della network selezionata, quale modificare |
-|       3        |                    L'utente inserisce i dati modificati                     |
-|       4        |           Il sistema contorlla che i dati inseriti siano corretti           |
-|       5        |                       Il sistema aggiorna il gateway                        |
-|       6        |       Il sistema notifica l'utente dell'avvenuta modifica del gateway       |
+| Scenario 4.3.1 | Successful Gateway modification                              |
+| :------------: | :---------------------------------------------------------- |
+|  Precondition  | The User is logged in the system as an Admin or an Operator |
+|                | At least one Gateway must exist                             |
+| Post condition | Gateway successfully modified                               |
+|     Step#      | Description                                                 |
+|       1        | The User selects the network from which to choose the Gateway to modify |
+|       2        | The User chooses which Gateway to modify from the selected network |
+|       3        | The User enters the modified data                           |
+|       4        | The System validates that the entered data is correct       |
+|       5        | The System updates the Gateway                              |
+|       6        | The System notifies the User of the successful Gateway modification |
 
 ##### Scenario 4.3.2
 
-| Scenario 4.3.2 |                                                                                                         |
-| :------------: | :-----------------------------------------------------------------------------------------------------: |
-|  Precondition  |                                   L'utente è autenticato nel sistema                                    |
-|                |                                  L'utente ha ruolo di Admin o Operator                                  |
-|                |                                     Deve esistere almeno un gateway                                     |
-| Post condition |                 L'utente non modifica il gateway e viene mostrato un messaggio d'errore                 |
-|     Step#      |                                               Description                                               |
-|       1        |                 L'utente seleziona la network da cui scegliere il gateway da modificare                 |
-|       2        |               L'utente sceglie tra i gateway, della network selezionata, quale modificare               |
-|       3        |                                  L'utente inserisce i dati modificati                                   |
-|       4        |                         Il sistema contorlla che i dati inseriti siano corretti                         |
-|       5        | Il sistema rileva un errore nei dati inseriti (MAC già in uso,network non trovata, gateway non trovato) |
-|       6        |                      Il sistema mostra un errorre con la descrizione del problema                       |
+| Scenario 4.3.2 | Attempted Gateway modification without proper authentication                        |
+| :------------: | :--------------------------------------------------------------------------------- |
+|  Precondition  | The User is not logged in or is logged as a Viewer                                 |
+| Post condition | Error message displayed                                                            |
+|     Step#      | Description                                                                        |
+|       1        | The User attempts to modify a Gateway                                              |
+|       2        | The System blocks the operation because the User does not have the right privileges|
+|       3        | The System displays an error message with an explanation                           |
+
+##### Scenario 4.3.3
+
+| Scenario 4.3.3 | Attempted Gateway modification with MAC address already in use |
+| :------------: | :------------------------------------------------------------ |
+|  Precondition  | The User is logged in the system as an Admin or an Operator   |
+|                | At least one Gateway must exist                               |
+| Post condition | The User cannot modify the Gateway and an error message is displayed |
+|     Step#      | Description                                                   |
+|       1        | The User selects the network from which to choose the Gateway to modify |
+|       2        | The User chooses which Gateway to modify from the selected network |
+|       3        | The User enters the modified data                             |
+|       4        | The System validates the entered data                         |
+|       5        | The System detects that the MAC address is already in use     |
+|       6        | The System displays an error message with the problem description |
+
+##### Scenario 4.3.4
+
+| Scenario 4.3.4 | Attempted Gateway modification with missing or incomplete input data |
+| :------------: | :----------------------------------------------------------------- |
+|  Precondition  | The User is logged in the system as an Admin or an Operator        |
+|                | At least one Gateway must exist                                    |
+| Post condition | The User cannot modify the Gateway and an error message is displayed |
+|     Step#      | Description                                                        |
+|       1        | The User selects the network from which to choose the Gateway to modify |
+|       2        | The User chooses which Gateway to modify from the selected network |
+|       3        | The User enters the modified data                                  |
+|       4        | The System validates the entered data                              |
+|       5        | The System detects missing or incomplete data                      |
+|       6        | The System displays an error message with the problem description  |
+
+##### Scenario 4.3.5
+
+| Scenario 4.3.5 | Attempted Gateway modification with non-existent Gateway       |
+| :------------: | :------------------------------------------------------------ |
+|  Precondition  | The User is logged in the system as an Admin or an Operator   |
+|                | At least one Gateway must exist                               |
+| Post condition | The User cannot modify the Gateway and an error message is displayed |
+|     Step#      | Description                                                   |
+|       1        | The User selects the network from which to choose the Gateway to modify |
+|       2        | The User chooses which Gateway to modify from the selected network |
+|       3        | The User enters the modified data                             |
+|       4        | The System validates the entered data                         |
+|       5        | The System detects that the Gateway cannot be found           |
+|       6        | The System displays an error message with the problem description |
 
 ---
 
 #### Use case 4.4, UC4.4
 
-##### FR4.4 Visualizzazione gateway
+##### FR4.4 Gateway Visualization
 
-| Actors Involved  |                    Utente                    |
-| :--------------: | :------------------------------------------: |
-|   Precondition   |      L'Utente è autenticato nel sistema      |
-|                  | L'utente ha ruolo di Admin,Operator o Viewer |
-|  Post condition  |         Visualizzazione dati gateway         |
-| Nominal Scenario |                Scenario 4.4.1                |
-|     Variants     |                                              |
-|    Exceptions    |                Scenario 4.4.2                |
+| Actors Involved  | User                                                           |
+| :--------------: | :------------------------------------------------------------- |
+|   Precondition   | The User is logged in the system as an Admin, Operator or Viewer |
+|  Post condition  | Gateway data visualization                                      |
+| Nominal Scenario | Scenario 4.4.1                                                  |
+|     Variants     | NONE                                                            |
+|    Exceptions    | Scenario 4.4.2, Scenario 4.4.3                                  |
 
 ##### Scenario 4.4.1
 
-| Scenario 4.4.1 |                                                                                        |
-| :------------: | :------------------------------------------------------------------------------------: |
-|  Precondition  |                           L'utente è autenticato nel sistema                           |
-|                |                       L'utente ha ruolo di Admin,Operator,Viewer                       |
-| Post condition |                              Visualizzazione dati gateway                              |
-|     Step#      |                                      Description                                       |
-|       1        | L'utente inserisce il codice della network a cui appartiene il gateway da visualizzare |
-|       2        |                 L'utente inserisce il MAC del gateway da visualizzare                  |
-|       3        |         Il sistema controlla l'esistenza della network e del relativo gateway          |
-|       4        |  Il sistema mostra i dati del relativo gateway con anche i relativi sensori associati  |
+| Scenario 4.4.1 | Successful Gateway visualization                                                       |
+| :------------: | :------------------------------------------------------------------------------------ |
+|  Precondition  | The User is logged in the system as an Admin, Operator or Viewer                       |
+| Post condition | Gateway data visualization                                                            |
+|     Step#      | Description                                                                           |
+|       1        | The User enters the code of the network to which the Gateway to be visualized belongs |
+|       2        | The User enters the MAC address of the Gateway to visualize                           |
+|       3        | The System checks the existence of the network and the related Gateway               |
+|       4        | The System displays the data of the Gateway with its associated sensors               |
 
 ##### Scenario 4.4.2
 
-| Scenario 4.4.2 |                                                                                        |
-| :------------: | :------------------------------------------------------------------------------------: |
-|  Precondition  |                           L'utente è autenticato nel sistema                           |
-|                |                       L'utente ha ruolo di Admin,Operator,Viewer                       |
-| Post condition |                                    Messaggio errore                                    |
-|     Step#      |                                      Description                                       |
-|       1        | L'utente inserisce il codice della network a cui appartiene il gateway da visualizzare |
-|       2        |                 L'utente inserisce il MAC del gateway da visualizzare                  |
-|       3        |         Il sistema controlla l'esistenza della network e del relativo gateway          |
-|       4        |   Il sistema rileva che il network inserito oppure il gateway inserito non esistono    |
-|       5        |       Il sistema notifica un messaggio d'errore con la descrizione del porblema        |
+| Scenario 4.4.2 | Attempted Gateway visualization without proper authentication                         |
+| :------------: | :--------------------------------------------------------------------------------- |
+|  Precondition  | The User is not logged in                                                          |
+| Post condition | Error message displayed                                                            |
+|     Step#      | Description                                                                        |
+|       1        | The User attempts to visualize a Gateway                                           |
+|       2        | The System blocks the operation because the User is not authenticated              |
+|       3        | The System displays an error message with an explanation                           |
+
+##### Scenario 4.4.3
+
+| Scenario 4.4.3 | Gateway visualization with non-existent Gateway                                       |
+| :------------: | :------------------------------------------------------------------------------------ |
+|  Precondition  | The User is logged in the system as an Admin, Operator or Viewer                      |
+| Post condition | Error message displayed                                                               |
+|     Step#      | Description                                                                           |
+|       1        | The User enters the code of the network to which the Gateway to be visualized belongs |
+|       2        | The User enters the MAC address of the Gateway to visualize                           |
+|       3        | The System checks the existence of the network and the related Gateway                |
+|       4        | The System detects that the entered network or Gateway does not exist                 |
+|       5        | The System displays an error message with the problem description                     |
 
 ---
 
 #### Use case 4.5, UC4.5
 
-##### FR4.5 Visualizzazione tutti i gateway di una network
+##### FR4.5 Visualization of all Gateways in a network
 
-| Actors Involved  |                                                   |
-| :--------------: | :-----------------------------------------------: |
-|   Precondition   |        L'utente è autenticato nel sistema         |
-|                  |   L'utente ha ruolo di Admin,Operator o Viewer    |
-|  Post condition  | Visualizzazione di tutti i gateway di una network |
-| Nominal Scenario |                       4.5.1                       |
-|     Variants     |                                                   |
-|    Exceptions    |                       4.5.2                       |
+| Actors Involved  | User                                                           |
+| :--------------: | :------------------------------------------------------------- |
+|   Precondition   | The User is logged in the system as an Admin, Operator or Viewer |
+|  Post condition  | Visualization of all Gateways in a network                       |
+| Nominal Scenario | Scenario 4.5.1                                                   |
+|     Variants     | Scenario 4.5.4                                                   |
+|    Exceptions    | Scenario 4.5.2, Scenario 4.5.3                                   |
 
 ##### Scenario 4.5.1
 
-| Scenario 4.5.1 |                                                                                                 |
-| :------------: | :---------------------------------------------------------------------------------------------: |
-|  Precondition  |                               L'utente è autenticato nel sistema                                |
-|                |                          L'utenete ha ruolo di Admin,Operator o Viewer                          |
-| Post condition |                          Visualizzazione tutti gateway di una network                           |
-|     Step#      |                                           Description                                           |
-|       1        |            L'utente inserisce il codice della network di cui visualizzare i gateway             |
-|       2        |                       Il sistema controlla che la network inserita esista                       |
-|       3        | Il sistema mostra all'utente tutti i gateway di quella network con i relativi sensori associati |
+| Scenario 4.5.1 | Successful visualization of all Gateways in a network                            |
+| :------------: | :------------------------------------------------------------------------------- |
+|  Precondition  | The User is logged in the system as an Admin, Operator or Viewer                 |
+| Post condition | Visualization of all Gateways in a network                                       |
+|     Step#      | Description                                                                      |
+|       1        | The User enters the code of the network for which to display the Gateways        |
+|       2        | The System checks that the entered network exists                                |
+|       3        | The System shows the User all the Gateways of that network with their associated sensors |
 
 ##### Scenario 4.5.2
 
-| Scenario 4.5.2 |                                                                                      |
-| :------------: | :----------------------------------------------------------------------------------: |
-|  Precondition  |                         L'utente è autenticato nele sistema                          |
-|                |                     L'utente ha ruolo di Admin,Operator o Viewer                     |
-| Post condition |                             Mostrato messaggio d'errore                              |
-|     Step#      |                                     Description                                      |
-|       1        |       L'utente inserisce il codice della network di cui visualizzare i gateway       |
-|       2        |                      Il sistema controlla che la network esista                      |
-|       3        | Il sistema rileva che la network non esiste e invia un messaggio d'errore all'utente |
+| Scenario 4.5.2 | Attempted visualization of all Gateways without proper authentication                    |
+| :------------: | :--------------------------------------------------------------------------------- |
+|  Precondition  | The User is not logged in                                                          |
+| Post condition | Error message displayed                                                            |
+|     Step#      | Description                                                                        |
+|       1        | The User attempts to visualize all Gateways in a network                           |
+|       2        | The System blocks the operation because the User is not authenticated              |
+|       3        | The System displays an error message with an explanation                           |
 
+##### Scenario 4.5.3
+
+| Scenario 4.5.3 | Visualization of all Gateways with non-existent network                            |
+| :------------: | :------------------------------------------------------------------------------- |
+|  Precondition  | The User is logged in the system as an Admin, Operator or Viewer                 |
+| Post condition | Error message displayed                                                          |
+|     Step#      | Description                                                                      |
+|       1        | The User enters the code of the network for which to display the Gateways        |
+|       2        | The System checks that the entered network exists                                |
+|       3        | The System detects that the network doesn't exist and sends an error message to the User |
+
+##### Scenario 4.5.4
+
+| Scenario 4.5.4 | Visualization of all Gateways in an empty network                                    |
+| :------------: | :------------------------------------------------------------------------------- |
+|  Precondition  | The User is logged in the system as an Admin, Operator or Viewer                 |
+|                | The network exists but has no Gateways                                           |
+| Post condition | Special message displayed                                                        |
+|     Step#      | Description                                                                      |
+|       1        | The User enters the code of the network for which to display the Gateways        |
+|       2        | The System checks that the entered network exists                                |
+|       3        | The System detects that the network has no Gateways and shows a different message to the User |
 ---
 
 #### Use Case 5.1, UC5.1
