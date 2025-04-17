@@ -61,12 +61,18 @@ Version: V1 - description of Geocontrol as described in the swagger
 GeoControl is a software system designed for monitoring physical and environmental variables in various contexts: from hydrogeological analyses of mountain areas to the surveillance of historical buildings, and even the control of internal parameters (such as temperature or lighting) in residential or working environments.
 
 ## Business Model
+The business model is based on a B2B approach, in which software is sold as a customizable technology solution through contracts with public agencies or companies that need continuous environmental monitoring. The main value proposal is the ability to offer a highly reliable system suitable for critical contexts such as natural disaster prevention or cultural heritage preservation.
 
 ## Stakeholders
 
 | Stakeholder name | Description |
 | :--------------: | :---------: |
-| Stakeholder x..  |             |
+| Admin            |   User of the application who  has full access to all resources, including user and network management          |
+| Operator         |    User of the application who can manage networks, gateways, sensors, and insert measurements, but does not have access to user-related functionalities.         |
+| Viewer           |   User of the application who can only consult data (read-only operations on networks, gateways, and sensors, as well as measurements), and does not have access to user information          |
+| Gateway          |   A physical device uniquely identified by its MAC address, equipped with a network interface and connected through it to the GeoControl system. Connected to one or more sensors via serial interfaces, through which it receives measured values and timestamps         |
+| Union of Mountain Communities of the Piedmont region  |   Project commisioner          | 
+
 
 ## Context Diagram and interfaces
 
@@ -210,9 +216,9 @@ GeoControl is a software system designed for monitoring physical and environment
 
 ### Use case diagram
 
-\<define here UML Use case diagram UCD summarizing all use cases, and their relationships>
+![Alt Text](images/use_case_diagram.png)
 
-\<next describe here each use case in the UCD>
+The use case diagram does not represent the hierarchy of users, but: what the user viewer does can also be done by the user operator and what the user operator does can also be done by the user admin
 
 #### Use case 1, UC1
 
