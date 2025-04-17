@@ -91,6 +91,17 @@ GeoControl is a software system designed for monitoring physical and environment
 \<Persona is-an-instance-of actor>
 
 \<stories will be formalized later as scenarios in use cases>
+### Persona 1: 43-year-old man, municipal geologist, nature lover
+* As a municipal geologist, I want to receive an alert when a sensor detects outliers, so that I can intervene immediately to prevent irreparable damage.
+
+### Persona 2: 35-year-old woman, ski resort manager, technology enthusiast
+* As a ski resort manager, I want to receive notifications when the temperature deviates from the ideal threshold, so that I can ensure the quality of the slopes.
+
+### Persona 3: 48-year-old woman, historical buildings maintenance manager, loves art and photography
+* As a maintenance manager, I want to access the status of all sensors installed on historical buildings, so that I can have an overview of the buildings' condition.
+
+### Persona 4: 39-year-old man, safety manager at a construction company
+* As a safety manager, I want to be able to view the history of anomalies that have occurred at a specific construction site, so that I can identify recurring patterns and prevent accidents.
 
 ## Functional and non functional requirements
 
@@ -127,13 +138,16 @@ GeoControl is a software system designed for monitoring physical and environment
 
 #### Use case 1, UC1
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+##### FR1 Login
+
+| Actors involved  | User                                     |
+| :--------------: | :--------------------------------------- |
+|   Precondition   | The User is on the login page            |
+|                  | The User is already registered in the system |
+|  Post condition  | User is authenticated into the system    |
+| Nominal Scenario | S1.1                                     |
+|     Variants     | NONE                                     |
+|    Exceptions    | S1.2, S1.3                               |
 
 ##### Scenario 1.1
 
@@ -145,188 +159,267 @@ GeoControl is a software system designed for monitoring physical and environment
 
 \<only relevant scenarios should be described>
 
-|  Scenario 1.1  |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+| Scenario S1.1   | Successful Login                                        |
+| :-------------: | :------------------------------------------------------ |
+|  Precondition   | The User is on the login page                           |
+|                 | The User is already registered in the system            |
+| Post condition  | User is authenticated into the system                   |
+|                 | User is redirected to the homepage                      |
+|      Step#      | Description                                             |
+|        1        | The User enters valid credentials (username and password)|
+|        2        | The User submits the login form                         |
+|        3        | The System validates the credentials                    |
+|        4        | The System grants access to the user                    |
+|        5        | The System redirects the user to the homepage           |
+|        6        | The System displays a welcome message                   |
 
 ###### Scenario 1.2
 
-###### Scenario 1.x
+| Scenario S1.2   | Wrong Credentials                                       |
+| :-------------: | :------------------------------------------------------ |
+|  Precondition   | The User is on the login page                           |
+|                 | The User is already registered in the system            |
+| Post condition  | An error message is shown                               |
+|      Step#      | Description                                             |
+|        1        | The User enters incorrect credentials                   |
+|        2        | The User submits the login form                         |
+|        3        | The System validates the credentials                    |
+|        4        | The System denies access to the user                    |
+|        5        | The System keeps the user on the login page             |
+|        6        | The System displays an error message indicating invalid credentials |
 
-...
+###### Scenario 1.3
+
+| Scenario S1.3   | Invalid or Incomplete Input                                   |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is on the login page                                 |
+|                 | The User is already registered in the system                  |
+| Post condition  | An error message is shown                                     |
+|      Step#      | Description                                                   |
+|        1        | The User submits the login form with missing or invalid data  |
+|        2        | The System detects the invalid input                          |
+|        3        | The System keeps the user on the login page                   |
+|        4        | The System highlights the fields with errors                  |
+|        5        | The System displays specific error messages for each invalid field |
+
+---
 
 #### Use case 2.1, UC2.1
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+##### FR2.1  User Creation
+| Actors involved  | Admin                                            |
+| :--------------: | :-------------------------------------------------------- |
+|   Precondition   | The Admin is logged in the system                |
+|  Post condition  | New User is created in the system                         |
+| Nominal Scenario | S2.1.1                                                    |
+|     Variants     | NONE                                                      |
+|    Exceptions    | S2.1.2, S2.1.3, S2.1.4                                    |
 
 ##### Scenario 2.1.1
 
-| Scenario 2.1.1 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+| Scenario S2.1.1 | Successful User Creation                                 |
+| :-------------: | :------------------------------------------------------- |
+|  Precondition   | The Admin is logged in the system               |
+| Post condition  | New User is created in the system                        |
+|                 | A confirmation message is shown                          |
+|      Step#      | Description                                              |
+|        1        | The Admin requests to create a new User         |
+|        2        | The System prompts for the required user information     |
+|        3        | The Admin provides the requested information    |
+|        4        | The System validates the data: all data is valid         |
+|        5        | The System creates the new User                          |
+|        6        | The System shows a confirmation message                  |
 
 ##### Scenario 2.1.2
 
-| Scenario 2.1.2 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+| Scenario S2.1.2 | Invalid or Incomplete Data                                   |
+| :-------------: | :----------------------------------------------------------- |
+|  Precondition   | The Admin is logged in the system                    |
+| Post condition  | An error message is shown                                     |
+|      Step#      | Description                                                   |
+|        1        | The Admin requests to create a new User              |
+|        2        | The System prompts for the required user information          |
+|        3        | The Admin provides information that is incomplete or invalid |
+|        4        | The System validates the data: at least one invalid parameter found |
+|        5        | The System shows an error message with an explanation         |
+
+---
+
+##### Scenario S2.1.3
+
+| Scenario S2.1.3 | User Already Exists                                          |
+| :-------------: | :----------------------------------------------------------- |
+|  Precondition   | The Admin is logged in the system                    |
+|                 | A User with the same username/email already exists in the system |
+| Post condition  | An error message is shown                                     |
+|      Step#      | Description                                                   |
+|        1        | The Admin requests to create a new User              |
+|        2        | The System prompts for the required user information          |
+|        3        | The Admin provides the requested information         |
+|        4        | The System validates the data: username/email already in use  |
+|        5        | The System shows an error message with an explanation         |
+
+
+##### Scenario S2.1.4
+
+| Scenario S2.1.4 | User Creation Without Proper Authentication                    |
+| :-------------: | :-------------------------------------------------------------- |
+|  Precondition   | The User is not logged in or does not have Admin rights |
+| Post condition  | An error message is shown                                        |
+|      Step#      | Description                                                      |
+|        1        | The User attempts to create a new User                           |
+|        2        | The System blocks the operation due to insufficient privileges   |
+|        3        | The System shows an error message with an explanation            |
 
 ---
 
 #### Use case 2.2, UC2.2
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+##### FR2.2 User List
 
-##### Scenario 2.2.1
+| Actors involved  | Admin, Operator                                            |
+| :--------------: | :-------------------------------------------------------- |
+|   Precondition   | The Admin/Operator is logged in the system                |
+|  Post condition  | The list of all users is displayed                        |
+| Nominal Scenario | S2.2.1                                                    |
+|     Variants     | NONE                                                      |
+|    Exceptions    | S2.2.2                                                    |
 
-| Scenario 2.2.1 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                            \<Step description>                             |
-|       2        |                            \<Step description>                             |
 
-##### Scenario 2.2.2
+##### Scenario S2.2.1
 
-| Scenario 2.2.2 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                            \<Step description>                             |
-|       2        |                            \<Step description>                             |
+| Scenario S2.2.1 | Successful Viewing of All Users                           |
+| :-------------: | :------------------------------------------------------- |
+|  Precondition   | The Admin/Operator is logged in the system               |
+| Post condition  | The list of all users is displayed                        |
+|      Step#      | Description                                              |
+|        1        | The Admin/Operator requests to view all users            |
+|        2        | The System retrieves the users data from the database    |
+|        3        | The System displays the list of all users                |
+
+
+##### Scenario S2.2.2
+
+| Scenario S2.2.2 | View All Users Without Proper Authentication              |
+| :-------------: | :-------------------------------------------------------- |
+|  Precondition   | The User is not logged in or does not have Admin/Operator rights |
+| Post condition  | An error message is shown                                 |
+|      Step#      | Description                                              |
+|        1        | The User attempts to view all users                      |
+|        2        | The System blocks the operation due to insufficient privileges |
+|        3        | The System shows an error message with an explanation    |
 
 ---
 
 #### Use case 2.3, UC2.3
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+##### FR2.3 User Details
 
-##### Scenario 2.3.1
+| Actors involved  | Admin                                            |
+| :--------------: | :-------------------------------------------------------- |
+|   Precondition   | The Admin is logged in the system                |
+|  Post condition  | The requested user details are displayed                  |
+| Nominal Scenario | S2.3.1                                                    |
+|     Variants     | NONE                                                      |
+|    Exceptions    | S2.3.2, S2.3.3                                            |
 
-| Scenario 2.3.1 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
 
-##### Scenario 2.3.2
+##### Scenario S2.3.1
 
-| Scenario 2.3.2 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+| Scenario S2.3.1 | Successful Viewing of a Single User                       |
+| :-------------: | :------------------------------------------------------- |
+|  Precondition   | The Admin is logged in the system               |
+|                 | The requested user exists in the system                   |
+| Post condition  | The user details are displayed                            |
+|      Step#      | Description                                              |
+|        1        | The Admin requests to view a specific user      |
+|        2        | The System retrieves the user data from the database     |
+|        3        | The System displays the details of the requested user    |
+
+
+##### Scenario S2.3.2
+
+| Scenario S2.3.2 | Non-existent User                                         |
+| :-------------: | :------------------------------------------------------- |
+|  Precondition   | The Admin is logged in the system               |
+|                 | The requested user does not exist in the system           |
+| Post condition  | An error message is shown                                 |
+|      Step#      | Description                                              |
+|        1        | The Admin requests to view a specific user      |
+|        2        | The System attempts to retrieve the user data            |
+|        3        | The System cannot find the requested user                |
+|        4        | The System shows an error message with an explanation    |
+
+
+##### Scenario S2.3.3
+
+| Scenario S2.3.3 | View User Without Proper Authentication                   |
+| :-------------: | :-------------------------------------------------------- |
+|  Precondition   | The User is not logged in or does not have Admin rights |
+| Post condition  | An error message is shown                                 |
+|      Step#      | Description                                              |
+|        1        | The User attempts to view a specific user                |
+|        2        | The System blocks the operation due to insufficient privileges |
+|        3        | The System shows an error message with an explanation    |
 
 ---
 
 #### Use case 2.4, UC2.4
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+##### FR2.4 Delete User
 
-##### Scenario 2.4.1
+| Actors involved  | Admin                                                    |
+| :--------------: | :------------------------------------------------------ |
+|   Precondition   | The Admin is logged in the system                        |
+|  Post condition  | The specified user is deleted from the system            |
+| Nominal Scenario | S2.4.1                                                   |
+|     Variants     | NONE                                                     |
+|    Exceptions    | S2.4.2, S2.4.3                                           |
 
-| Scenario 2.4.1 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
 
-##### Scenario 2.4.2
+##### Scenario S2.4.1
 
-| Scenario 2.4.2 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+| Scenario S2.4.1 | Successful User Deletion                                  |
+| :-------------: | :------------------------------------------------------- |
+|  Precondition   | The Admin is logged in the system                        |
+|                 | The specified user exists in the system                   |
+| Post condition  | The user is deleted from the system                       |
+|                 | A confirmation message is shown                           |
+|      Step#      | Description                                              |
+|        1        | The Admin requests to delete a specific user             |
+|        2        | The System asks for confirmation                          |
+|        3        | The Admin confirms the deletion                           |
+|        4        | The System deletes the user from the database            |
+|        5        | The System shows a confirmation message                   |
 
----
 
-#### Use case 2.5, UC2.5
+##### Scenario S2.4.2
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+| Scenario S2.4.2 | Non-existent User                                         |
+| :-------------: | :------------------------------------------------------- |
+|  Precondition   | The Admin is logged in the system                        |
+|                 | The specified user does not exist in the system           |
+| Post condition  | An error message is shown                                 |
+|      Step#      | Description                                              |
+|        1        | The Admin requests to delete a specific user             |
+|        2        | The System attempts to locate the user                    |
+|        3        | The System cannot find the requested user                |
+|        4        | The System shows an error message with an explanation    |
 
-##### Scenario 2.5.1
 
-| Scenario 2.5.1 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+##### Scenario S2.4.3
 
-##### Scenario 2.5.2
-
-| Scenario 2.5.2 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+| Scenario S2.4.3 | Delete User Without Proper Authentication                |
+| :-------------: | :------------------------------------------------------- |
+|  Precondition   | The User is not logged in or does not have Admin rights  |
+| Post condition  | An error message is shown                                |
+|      Step#      | Description                                              |
+|        1        | The User attempts to delete a specific user              |
+|        2        | The System blocks the operation due to insufficient privileges |
+|        3        | The System shows an error message with an explanation    |
 
 ---
+
 
 #### Use case 3.1, Network creation (UC3.1)
 
@@ -1334,33 +1427,73 @@ GeoControl is a software system designed for monitoring physical and environment
 
 #### Use case 6.1, UC6.1
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
 
-##### Scenario 6.1.1
+| Actors involved  | Admin, Operator, System                                   |
+| :--------------: | :------------------------------------------------------- |
+|   Precondition   | The User is logged in the system as an Admin or an Operator |
+|                  | The specific sensor exists in the system                  |
+|  Post condition  | The sensor measurement is saved in the system             |
+| Nominal Scenario | S6.1.1                                                    |
+|     Variants     | NONE                                                      |
+|    Exceptions    | S6.1.2, S6.1.3, S6.1.4                                    |
 
-| Scenario 6.1.1 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                            \<Step description>                             |
-|       2        |                            \<Step description>                             |
 
-##### Scenario 6.1.2
+##### Scenario S6.1.1
 
-| Scenario 6.1.2 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                            \<Step description>                             |
-|       2        |                            \<Step description>                             |
+| Scenario S6.1.1 | Successful Saving of Sensor Measurement                    |
+| :-------------: | :------------------------------------------------------- |
+|  Precondition   | The User is logged in the system as an Admin or an Operator |
+|                 | The specific sensor exists in the system                  |
+| Post condition  | The sensor measurement is saved in the system             |
+|                 | A confirmation message is shown                           |
+|      Step#      | Description                                              |
+|        1        | The User requests to save a measurement for a specific sensor |
+|        2        | The System prompts for the measurement data               |
+|        3        | The User provides the measurement data                    |
+|        4        | The System validates the data: all data is valid          |
+|        5        | The System saves the measurement in the database          |
+|        6        | The System shows a confirmation message                   |
+
+
+##### Scenario S6.1.2
+
+| Scenario S6.1.2 | Invalid or Incomplete Measurement Data                    |
+| :-------------: | :------------------------------------------------------- |
+|  Precondition   | The User is logged in the system as an Admin or an Operator |
+|                 | The specific sensor exists in the system                  |
+| Post condition  | An error message is shown                                 |
+|      Step#      | Description                                              |
+|        1        | The User requests to save a measurement for a specific sensor |
+|        2        | The System prompts for the measurement data               |
+|        3        | The User provides incomplete or invalid measurement data  |
+|        4        | The System validates the data: at least one invalid parameter found |
+|        5        | The System shows an error message with an explanation     |
+
+
+##### Scenario S6.1.3
+
+| Scenario S6.1.3 | Save Measurement Without Proper Authentication            |
+| :-------------: | :------------------------------------------------------- |
+|  Precondition   | The User is not logged in or does not have Admin/Operator rights |
+| Post condition  | An error message is shown                                 |
+|      Step#      | Description                                              |
+|        1        | The User attempts to save a measurement for a specific sensor |
+|        2        | The System blocks the operation due to insufficient privileges |
+|        3        | The System shows an error message with an explanation     |
+
+
+##### Scenario S6.1.4
+
+| Scenario S6.1.4 | Incorrect Sensor Path                                    |
+| :-------------: | :------------------------------------------------------- |
+|  Precondition   | The User is logged in the system as an Admin or an Operator |
+|                 | The specified sensor path is incorrect or does not exist  |
+| Post condition  | An error message is shown                                 |
+|      Step#      | Description                                              |
+|        1        | The User requests to save a measurement for a specific sensor |
+|        2        | The System attempts to locate the sensor at the specified path |
+|        3        | The System cannot find the sensor at the specified path   |
+|        4        | The System shows an error message with an explanation     |
 
 ---
 
