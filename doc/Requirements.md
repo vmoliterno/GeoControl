@@ -80,9 +80,12 @@ GeoControl is a software system designed for monitoring physical and environment
 
 \<describe here each interface in the context diagram>
 
-|   Actor   | Logical Interface | Physical Interface |
-| :-------: | :---------------: | :----------------: |
-| Actor x.. |                   |                    |
+| **Actors** | **Physical Interface** | **Logical Interface** |
+|------------|------------------------|------------------------|
+| Admin | PC | GUI |
+| Operator | PC | GUI |
+| Viewer | PC | GUI |
+| Gateway | Network interface | Internet |
 
 ## Stories and personas
 
@@ -1997,6 +2000,26 @@ GeoControl is a software system designed for monitoring physical and environment
 \<use UML class diagram to define important terms, or concepts in the domain of the application, and their relationships>
 
 \<concepts must be used consistently all over the document, ex in use cases, requirements etc>
+
+**Network**: A logical grouping that allows multiple gateways (and consequently the sensors associated with them) to be grouped together.
+
+**Gateway**: A physical device connected via network to the system through which sensor measurements are received and managed. Each gateway has a set of sensors connected to it.
+
+**Sensor**: A physical device that periodically measures environmental values (e.g., temperature, humidity) and sends them to the system. Each sensor is connected to the system through a gateway.
+
+**Measurement**: The set of data detected by the sensor and processed by the system. The system stores the time when it was acquired, the measured value, and whether this value is an outlier.
+
+**Outlier**: Indicates an anomalous value, specifically when it is above the maximum threshold or below the minimum threshold.
+
+**Statistics**: Consists of the sensor to which it refers, the reference time period, mean, variance, minimum and maximum thresholds.
+
+**User**: A generic user of GeoControl. Users can be divided into three categories; each user can belong to only one category and must authenticate to use the software.
+
+**Admin**: A specific type of user who has all privileges, unlike other categories.
+
+**Operator**: A type of user who can manage measurements, networks, sensors, and gateways, but does not have access to user creation and management.
+
+**Viewer**: A type of user who can only view the data collected by the system and does not have access to other users' data.
 
 ## System Design
 
