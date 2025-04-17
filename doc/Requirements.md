@@ -91,42 +91,122 @@ GeoControl is a software system designed for monitoring physical and environment
 \<Persona is-an-instance-of actor>
 
 \<stories will be formalized later as scenarios in use cases>
+
 ### Persona 1: 43-year-old man, municipal geologist, nature lover
-* As a municipal geologist, I want to receive an alert when a sensor detects outliers, so that I can intervene immediately to prevent irreparable damage.
+
+- As a municipal geologist, I want to receive an alert when a sensor detects outliers, so that I can intervene immediately to prevent irreparable damage.
 
 ### Persona 2: 35-year-old woman, ski resort manager, technology enthusiast
-* As a ski resort manager, I want to receive notifications when the temperature deviates from the ideal threshold, so that I can ensure the quality of the slopes.
+
+- As a ski resort manager, I want to receive notifications when the temperature deviates from the ideal threshold, so that I can ensure the quality of the slopes.
 
 ### Persona 3: 48-year-old woman, historical buildings maintenance manager, loves art and photography
-* As a maintenance manager, I want to access the status of all sensors installed on historical buildings, so that I can have an overview of the buildings' condition.
+
+- As a maintenance manager, I want to access the status of all sensors installed on historical buildings, so that I can have an overview of the buildings' condition.
 
 ### Persona 4: 39-year-old man, safety manager at a construction company
-* As a safety manager, I want to be able to view the history of anomalies that have occurred at a specific construction site, so that I can identify recurring patterns and prevent accidents.
+
+- As a safety manager, I want to be able to view the history of anomalies that have occurred at a specific construction site, so that I can identify recurring patterns and prevent accidents.
 
 ## Functional and non functional requirements
 
 ### Functional Requirements
 
-\<In the form DO SOMETHING, or VERB NOUN, describe high level capabilities of the system>
+| Requirement Code                                         | Description                                                                                                                |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| FR1                                                      | The user must be able to login                                                                                             |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR1.1                            | The system must generate a token after a successful login                                                                  |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR1.2                            | The system must send the generated token in the header of all requests from the authenticated user                         |
+| FR2                                                      | The system must manage users                                                                                               |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR2.1                            | The admin must be able to register a new user                                                                              |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FR2.1.1  | The system must allow the selection of user privileges through profiles: ADMIN, OPERATOR, VIEWER                           |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR2.2                            | The admin must be able to view the list of all registered users                                                            |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR2.3                            | The admin must be able to view a user's data                                                                               |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR2.4                            | The admin must be able to delete a user                                                                                    |
+| FR3                                                      | The system must manage networks                                                                                            |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR3.1                            | The user must be able to create a network                                                                                  |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR3.2                            | The user must be able to delete a network                                                                                  |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR3.3                            | The user must be able to modify a network                                                                                  |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR3.4                            | The user must be able to view details of a network                                                                         |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR3.5                            | The user must be able to view all networks                                                                                 |
+| FR4                                                      | The system must manage gateways                                                                                            |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR4.1                            | The user must be able to create a gateway in a specific network                                                            |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR4.2                            | The user must be able to delete a gateway                                                                                  |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR4.3                            | The user must be able to modify a gateway                                                                                  |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR4.4                            | The user must be able to view the details of a gateway                                                                     |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR4.5                            | The user must be able to view all gateways in a specific network                                                           |
+| FR5                                                      | The system must manage sensors                                                                                             |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR5.1                            | The user must be able to create a sensor in a specific gateway                                                             |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR5.2                            | The user must be able to delete a sensor                                                                                   |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR5.3                            | The user must be able to modify a sensor                                                                                   |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR5.4                            | The user must be able to view the details of a sensor                                                                      |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR5.5                            | The user must be able to display all sensors in a specific gateway                                                         |
+| FR6                                                      | The system must manage measurements                                                                                        |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR6.1                            | The user must be able to save the measurement of a specific sensor                                                         |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR6.2                            | The user must be able to view the measurements of a specific sensor                                                        |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR6.3                            | The user must be able to view the statistics of a specific sensor                                                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR6.4                            | The user must be able to view the outliers of a specific sensor                                                            |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR6.5                            | The user must be able to view the measurements of a set of sensors in a specific network                                   |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR6.6                            | The user must be able to view the statistics of a set of sensors in a specific network                                     |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR6.7                            | The user must be able to view the outliers of a set of sensors in a specific network                                       |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR6.8                            | The system must be able to convert measurement timestamps to the required format                                           |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR6.9                            | The system must be able to convert timestamps back to the local timezone of the user requesting the view                   |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR6.10                           | The system must be able to calculate the average (μ) of measurements within a specific time period                         |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR6.11                           | The system must be able to calculate the variance (σ) of measurements within a specific time period                        |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR6.12                           | The system must be able to calculate limits (lower and upper) beyond which a value is considered an outlier                |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FR6.12.1 | The upper threshold must be calculated as upperThreshold = μ + 2σ                                                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FR6.12.2 | The lower threshold must be calculated as lowerThreshold = μ - 2σ                                                          |
+| &nbsp;&nbsp;&nbsp;&nbsp;FR6.13                           | The system must be able to flag as an outlier any measurement value that is above the upper limit or below the lower limit |
 
-\<they match to high level use cases>
+## Authorizations
 
-|  ID   | Description |
-| :---: | :---------: |
-|  FR1  |             |
-|  FR2  |             |
-| FRx.. |             |
+| Description                          | ADMIN | OPERATOR | VIEWER |
+| ------------------------------------ | ----- | -------- | ------ |
+| Login                                | X     | X        | X      |
+| User Registration                    | X     |          |        |
+| View all users                       | X     |          |        |
+| View user                            | X     |          |        |
+| Delete user                          | X     |          |        |
+| Create network                       | X     | X        |        |
+| View all networks                    | X     | X        | X      |
+| View network                         | X     | X        | X      |
+| Delete network                       | X     | X        |        |
+| Modify network                       | X     | X        |        |
+| Create gateway in a network          | X     | X        |        |
+| Delete gateway                       | X     | X        |        |
+| Modify gateway                       | X     | X        |        |
+| View gateway                         | X     | X        | X      |
+| View all gateways in a network       | X     | X        | X      |
+| Create sensor in a gateway           | X     | X        |        |
+| Delete sensor                        | X     | X        |        |
+| Modify sensor                        | X     | X        |        |
+| View sensor                          | X     | X        | X      |
+| View all sensors in a gateway        | X     | X        | X      |
+| Create measurement for a sensor      | X     | X        |        |
+| View measurements of a sensor        | X     | X        | X      |
+| View statistics of a sensor          | X     | X        | X      |
+| View outliers of a sensor            | X     | X        | X      |
+| View measurements of sets of sensors | X     | X        | X      |
+| View statistics of sets of sensors   | X     | X        | X      |
+| View outliers of sets of sensors     | X     | X        | X      |
 
 ### Non Functional Requirements
 
-\<Describe constraints on functional requirements>
-
-|   ID    | Type (efficiency, reliability, ..) | Description | Refers to |
-| :-----: | :--------------------------------: | :---------: | :-------: |
-|  NFR1   |                                    |             |           |
-|  NFR2   |                                    |             |           |
-|  NFR3   |                                    |             |           |
-| NFRx .. |                                    |             |           |
+| Type            | Requirement Code | Description                                                                                                                               | Related to |
+| --------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **Reliability** | NFR1             | The maximum number of measurements lost by a sensor, in a year, must not be greater than six                                              | FR6        |
+| **Security**    | NFR2             | Each user type can access only the data and functionalities permitted to them                                                             | FR1        |
+| **Portability** | NFR3             | The system must be structured in a modular way, allowing the use of each module individually                                              | All        |
+| **Portability** | NFR4             | The browser application must be compatible with the following browsers: Chrome, Firefox, Safari, Edge, Opera                              | All        |
+| **Domain**      | NFR5             | All dates managed by the system must be represented according to the ISO 8601 standard, including the local time zone                     | FR6        |
+| **Domain**      | NFR6             | During data retrieval, the timestamp of measurements is received in UTC                                                                   | FR6        |
+| **Domain**      | NFR7             | The units of measurement for the measurements taken are expressed according to the international system of units                          | FR6        |
+| **Efficiency**  | NFR8             | New sensor measurement data is received every 10 minutes                                                                                  | FR6        |
+| **Efficiency**  | NFR9             | The application must complete/respond to the various user requests within 1 second (excluding network problems), ensuring quick responses | All        |
+| **Usability**   | NFR10            | Sensor identification must be done through their unique MAC address                                                                       | FR5        |
+| **Usability**   | NFR11            | Gateway identification must be done through their unique MAC address                                                                      | FR4        |
+| **Usability**   | NFR12            | Network identification must be done through an alphanumeric code                                                                          | FR3        |
+| **Usability**   | NFR13            | Errors in one module must not compromise the functioning of other modules                                                                 | All        |
 
 ## Use case diagram and use cases
 
@@ -140,14 +220,14 @@ GeoControl is a software system designed for monitoring physical and environment
 
 ##### FR1 Login
 
-| Actors involved  | User                                     |
-| :--------------: | :--------------------------------------- |
-|   Precondition   | The User is on the login page            |
+| Actors involved  | User                                         |
+| :--------------: | :------------------------------------------- |
+|   Precondition   | The User is on the login page                |
 |                  | The User is already registered in the system |
-|  Post condition  | User is authenticated into the system    |
-| Nominal Scenario | S1.1                                     |
-|     Variants     | NONE                                     |
-|    Exceptions    | S1.2, S1.3                               |
+|  Post condition  | User is authenticated into the system        |
+| Nominal Scenario | S1.1                                         |
+|     Variants     | NONE                                         |
+|    Exceptions    | S1.2, S1.3                                   |
 
 ##### Scenario 1.1
 
@@ -159,117 +239,117 @@ GeoControl is a software system designed for monitoring physical and environment
 
 \<only relevant scenarios should be described>
 
-| Scenario S1.1   | Successful Login                                        |
-| :-------------: | :------------------------------------------------------ |
-|  Precondition   | The User is on the login page                           |
-|                 | The User is already registered in the system            |
-| Post condition  | User is authenticated into the system                   |
-|                 | User is redirected to the homepage                      |
-|      Step#      | Description                                             |
-|        1        | The User enters valid credentials (username and password)|
-|        2        | The User submits the login form                         |
-|        3        | The System validates the credentials                    |
-|        4        | The System grants access to the user                    |
-|        5        | The System redirects the user to the homepage           |
-|        6        | The System displays a welcome message                   |
+| Scenario S1.1  | Successful Login                                          |
+| :------------: | :-------------------------------------------------------- |
+|  Precondition  | The User is on the login page                             |
+|                | The User is already registered in the system              |
+| Post condition | User is authenticated into the system                     |
+|                | User is redirected to the homepage                        |
+|     Step#      | Description                                               |
+|       1        | The User enters valid credentials (username and password) |
+|       2        | The User submits the login form                           |
+|       3        | The System validates the credentials                      |
+|       4        | The System grants access to the user                      |
+|       5        | The System redirects the user to the homepage             |
+|       6        | The System displays a welcome message                     |
 
 ###### Scenario 1.2
 
-| Scenario S1.2   | Wrong Credentials                                       |
-| :-------------: | :------------------------------------------------------ |
-|  Precondition   | The User is on the login page                           |
-|                 | The User is already registered in the system            |
-| Post condition  | An error message is shown                               |
-|      Step#      | Description                                             |
-|        1        | The User enters incorrect credentials                   |
-|        2        | The User submits the login form                         |
-|        3        | The System validates the credentials                    |
-|        4        | The System denies access to the user                    |
-|        5        | The System keeps the user on the login page             |
-|        6        | The System displays an error message indicating invalid credentials |
+| Scenario S1.2  | Wrong Credentials                                                   |
+| :------------: | :------------------------------------------------------------------ |
+|  Precondition  | The User is on the login page                                       |
+|                | The User is already registered in the system                        |
+| Post condition | An error message is shown                                           |
+|     Step#      | Description                                                         |
+|       1        | The User enters incorrect credentials                               |
+|       2        | The User submits the login form                                     |
+|       3        | The System validates the credentials                                |
+|       4        | The System denies access to the user                                |
+|       5        | The System keeps the user on the login page                         |
+|       6        | The System displays an error message indicating invalid credentials |
 
 ###### Scenario 1.3
 
-| Scenario S1.3   | Invalid or Incomplete Input                                   |
-| :-------------: | :------------------------------------------------------------ |
-|  Precondition   | The User is on the login page                                 |
-|                 | The User is already registered in the system                  |
-| Post condition  | An error message is shown                                     |
-|      Step#      | Description                                                   |
-|        1        | The User submits the login form with missing or invalid data  |
-|        2        | The System detects the invalid input                          |
-|        3        | The System keeps the user on the login page                   |
-|        4        | The System highlights the fields with errors                  |
-|        5        | The System displays specific error messages for each invalid field |
+| Scenario S1.3  | Invalid or Incomplete Input                                        |
+| :------------: | :----------------------------------------------------------------- |
+|  Precondition  | The User is on the login page                                      |
+|                | The User is already registered in the system                       |
+| Post condition | An error message is shown                                          |
+|     Step#      | Description                                                        |
+|       1        | The User submits the login form with missing or invalid data       |
+|       2        | The System detects the invalid input                               |
+|       3        | The System keeps the user on the login page                        |
+|       4        | The System highlights the fields with errors                       |
+|       5        | The System displays specific error messages for each invalid field |
 
 ---
 
 #### Use case 2.1, UC2.1
 
-##### FR2.1  User Creation
-| Actors involved  | Admin                                            |
-| :--------------: | :-------------------------------------------------------- |
-|   Precondition   | The Admin is logged in the system                |
-|  Post condition  | New User is created in the system                         |
-| Nominal Scenario | S2.1.1                                                    |
-|     Variants     | NONE                                                      |
-|    Exceptions    | S2.1.2, S2.1.3, S2.1.4                                    |
+##### FR2.1 User Creation
+
+| Actors involved  | Admin                             |
+| :--------------: | :-------------------------------- |
+|   Precondition   | The Admin is logged in the system |
+|  Post condition  | New User is created in the system |
+| Nominal Scenario | S2.1.1                            |
+|     Variants     | NONE                              |
+|    Exceptions    | S2.1.2, S2.1.3, S2.1.4            |
 
 ##### Scenario 2.1.1
 
-| Scenario S2.1.1 | Successful User Creation                                 |
-| :-------------: | :------------------------------------------------------- |
-|  Precondition   | The Admin is logged in the system               |
-| Post condition  | New User is created in the system                        |
-|                 | A confirmation message is shown                          |
-|      Step#      | Description                                              |
-|        1        | The Admin requests to create a new User         |
-|        2        | The System prompts for the required user information     |
-|        3        | The Admin provides the requested information    |
-|        4        | The System validates the data: all data is valid         |
-|        5        | The System creates the new User                          |
-|        6        | The System shows a confirmation message                  |
+| Scenario S2.1.1 | Successful User Creation                             |
+| :-------------: | :--------------------------------------------------- |
+|  Precondition   | The Admin is logged in the system                    |
+| Post condition  | New User is created in the system                    |
+|                 | A confirmation message is shown                      |
+|      Step#      | Description                                          |
+|        1        | The Admin requests to create a new User              |
+|        2        | The System prompts for the required user information |
+|        3        | The Admin provides the requested information         |
+|        4        | The System validates the data: all data is valid     |
+|        5        | The System creates the new User                      |
+|        6        | The System shows a confirmation message              |
 
 ##### Scenario 2.1.2
 
-| Scenario S2.1.2 | Invalid or Incomplete Data                                   |
-| :-------------: | :----------------------------------------------------------- |
-|  Precondition   | The Admin is logged in the system                    |
-| Post condition  | An error message is shown                                     |
-|      Step#      | Description                                                   |
-|        1        | The Admin requests to create a new User              |
-|        2        | The System prompts for the required user information          |
-|        3        | The Admin provides information that is incomplete or invalid |
+| Scenario S2.1.2 | Invalid or Incomplete Data                                          |
+| :-------------: | :------------------------------------------------------------------ |
+|  Precondition   | The Admin is logged in the system                                   |
+| Post condition  | An error message is shown                                           |
+|      Step#      | Description                                                         |
+|        1        | The Admin requests to create a new User                             |
+|        2        | The System prompts for the required user information                |
+|        3        | The Admin provides information that is incomplete or invalid        |
 |        4        | The System validates the data: at least one invalid parameter found |
-|        5        | The System shows an error message with an explanation         |
+|        5        | The System shows an error message with an explanation               |
 
 ---
 
 ##### Scenario S2.1.3
 
-| Scenario S2.1.3 | User Already Exists                                          |
-| :-------------: | :----------------------------------------------------------- |
-|  Precondition   | The Admin is logged in the system                    |
+| Scenario S2.1.3 | User Already Exists                                              |
+| :-------------: | :--------------------------------------------------------------- |
+|  Precondition   | The Admin is logged in the system                                |
 |                 | A User with the same username/email already exists in the system |
-| Post condition  | An error message is shown                                     |
-|      Step#      | Description                                                   |
-|        1        | The Admin requests to create a new User              |
-|        2        | The System prompts for the required user information          |
-|        3        | The Admin provides the requested information         |
-|        4        | The System validates the data: username/email already in use  |
-|        5        | The System shows an error message with an explanation         |
-
+| Post condition  | An error message is shown                                        |
+|      Step#      | Description                                                      |
+|        1        | The Admin requests to create a new User                          |
+|        2        | The System prompts for the required user information             |
+|        3        | The Admin provides the requested information                     |
+|        4        | The System validates the data: username/email already in use     |
+|        5        | The System shows an error message with an explanation            |
 
 ##### Scenario S2.1.4
 
 | Scenario S2.1.4 | User Creation Without Proper Authentication                    |
-| :-------------: | :-------------------------------------------------------------- |
-|  Precondition   | The User is not logged in or does not have Admin rights |
-| Post condition  | An error message is shown                                        |
-|      Step#      | Description                                                      |
-|        1        | The User attempts to create a new User                           |
-|        2        | The System blocks the operation due to insufficient privileges   |
-|        3        | The System shows an error message with an explanation            |
+| :-------------: | :------------------------------------------------------------- |
+|  Precondition   | The User is not logged in or does not have Admin rights        |
+| Post condition  | An error message is shown                                      |
+|      Step#      | Description                                                    |
+|        1        | The User attempts to create a new User                         |
+|        2        | The System blocks the operation due to insufficient privileges |
+|        3        | The System shows an error message with an explanation          |
 
 ---
 
@@ -277,37 +357,35 @@ GeoControl is a software system designed for monitoring physical and environment
 
 ##### FR2.2 User List
 
-| Actors involved  | Admin, Operator                                            |
-| :--------------: | :-------------------------------------------------------- |
-|   Precondition   | The Admin/Operator is logged in the system                |
-|  Post condition  | The list of all users is displayed                        |
-| Nominal Scenario | S2.2.1                                                    |
-|     Variants     | NONE                                                      |
-|    Exceptions    | S2.2.2                                                    |
-
+| Actors involved  | Admin, Operator                            |
+| :--------------: | :----------------------------------------- |
+|   Precondition   | The Admin/Operator is logged in the system |
+|  Post condition  | The list of all users is displayed         |
+| Nominal Scenario | S2.2.1                                     |
+|     Variants     | NONE                                       |
+|    Exceptions    | S2.2.2                                     |
 
 ##### Scenario S2.2.1
 
-| Scenario S2.2.1 | Successful Viewing of All Users                           |
-| :-------------: | :------------------------------------------------------- |
-|  Precondition   | The Admin/Operator is logged in the system               |
-| Post condition  | The list of all users is displayed                        |
-|      Step#      | Description                                              |
-|        1        | The Admin/Operator requests to view all users            |
-|        2        | The System retrieves the users data from the database    |
-|        3        | The System displays the list of all users                |
-
+| Scenario S2.2.1 | Successful Viewing of All Users                       |
+| :-------------: | :---------------------------------------------------- |
+|  Precondition   | The Admin/Operator is logged in the system            |
+| Post condition  | The list of all users is displayed                    |
+|      Step#      | Description                                           |
+|        1        | The Admin/Operator requests to view all users         |
+|        2        | The System retrieves the users data from the database |
+|        3        | The System displays the list of all users             |
 
 ##### Scenario S2.2.2
 
-| Scenario S2.2.2 | View All Users Without Proper Authentication              |
-| :-------------: | :-------------------------------------------------------- |
+| Scenario S2.2.2 | View All Users Without Proper Authentication                     |
+| :-------------: | :--------------------------------------------------------------- |
 |  Precondition   | The User is not logged in or does not have Admin/Operator rights |
-| Post condition  | An error message is shown                                 |
-|      Step#      | Description                                              |
-|        1        | The User attempts to view all users                      |
-|        2        | The System blocks the operation due to insufficient privileges |
-|        3        | The System shows an error message with an explanation    |
+| Post condition  | An error message is shown                                        |
+|      Step#      | Description                                                      |
+|        1        | The User attempts to view all users                              |
+|        2        | The System blocks the operation due to insufficient privileges   |
+|        3        | The System shows an error message with an explanation            |
 
 ---
 
@@ -315,52 +393,49 @@ GeoControl is a software system designed for monitoring physical and environment
 
 ##### FR2.3 User Details
 
-| Actors involved  | Admin                                            |
-| :--------------: | :-------------------------------------------------------- |
-|   Precondition   | The Admin is logged in the system                |
-|  Post condition  | The requested user details are displayed                  |
-| Nominal Scenario | S2.3.1                                                    |
-|     Variants     | NONE                                                      |
-|    Exceptions    | S2.3.2, S2.3.3                                            |
-
+| Actors involved  | Admin                                    |
+| :--------------: | :--------------------------------------- |
+|   Precondition   | The Admin is logged in the system        |
+|  Post condition  | The requested user details are displayed |
+| Nominal Scenario | S2.3.1                                   |
+|     Variants     | NONE                                     |
+|    Exceptions    | S2.3.2, S2.3.3                           |
 
 ##### Scenario S2.3.1
 
-| Scenario S2.3.1 | Successful Viewing of a Single User                       |
-| :-------------: | :------------------------------------------------------- |
-|  Precondition   | The Admin is logged in the system               |
-|                 | The requested user exists in the system                   |
-| Post condition  | The user details are displayed                            |
-|      Step#      | Description                                              |
-|        1        | The Admin requests to view a specific user      |
-|        2        | The System retrieves the user data from the database     |
-|        3        | The System displays the details of the requested user    |
-
+| Scenario S2.3.1 | Successful Viewing of a Single User                   |
+| :-------------: | :---------------------------------------------------- |
+|  Precondition   | The Admin is logged in the system                     |
+|                 | The requested user exists in the system               |
+| Post condition  | The user details are displayed                        |
+|      Step#      | Description                                           |
+|        1        | The Admin requests to view a specific user            |
+|        2        | The System retrieves the user data from the database  |
+|        3        | The System displays the details of the requested user |
 
 ##### Scenario S2.3.2
 
-| Scenario S2.3.2 | Non-existent User                                         |
-| :-------------: | :------------------------------------------------------- |
-|  Precondition   | The Admin is logged in the system               |
-|                 | The requested user does not exist in the system           |
-| Post condition  | An error message is shown                                 |
-|      Step#      | Description                                              |
-|        1        | The Admin requests to view a specific user      |
-|        2        | The System attempts to retrieve the user data            |
-|        3        | The System cannot find the requested user                |
-|        4        | The System shows an error message with an explanation    |
-
+| Scenario S2.3.2 | Non-existent User                                     |
+| :-------------: | :---------------------------------------------------- |
+|  Precondition   | The Admin is logged in the system                     |
+|                 | The requested user does not exist in the system       |
+| Post condition  | An error message is shown                             |
+|      Step#      | Description                                           |
+|        1        | The Admin requests to view a specific user            |
+|        2        | The System attempts to retrieve the user data         |
+|        3        | The System cannot find the requested user             |
+|        4        | The System shows an error message with an explanation |
 
 ##### Scenario S2.3.3
 
-| Scenario S2.3.3 | View User Without Proper Authentication                   |
-| :-------------: | :-------------------------------------------------------- |
-|  Precondition   | The User is not logged in or does not have Admin rights |
-| Post condition  | An error message is shown                                 |
-|      Step#      | Description                                              |
-|        1        | The User attempts to view a specific user                |
+| Scenario S2.3.3 | View User Without Proper Authentication                        |
+| :-------------: | :------------------------------------------------------------- |
+|  Precondition   | The User is not logged in or does not have Admin rights        |
+| Post condition  | An error message is shown                                      |
+|      Step#      | Description                                                    |
+|        1        | The User attempts to view a specific user                      |
 |        2        | The System blocks the operation due to insufficient privileges |
-|        3        | The System shows an error message with an explanation    |
+|        3        | The System shows an error message with an explanation          |
 
 ---
 
@@ -368,58 +443,54 @@ GeoControl is a software system designed for monitoring physical and environment
 
 ##### FR2.4 Delete User
 
-| Actors involved  | Admin                                                    |
-| :--------------: | :------------------------------------------------------ |
-|   Precondition   | The Admin is logged in the system                        |
-|  Post condition  | The specified user is deleted from the system            |
-| Nominal Scenario | S2.4.1                                                   |
-|     Variants     | NONE                                                     |
-|    Exceptions    | S2.4.2, S2.4.3                                           |
-
+| Actors involved  | Admin                                         |
+| :--------------: | :-------------------------------------------- |
+|   Precondition   | The Admin is logged in the system             |
+|  Post condition  | The specified user is deleted from the system |
+| Nominal Scenario | S2.4.1                                        |
+|     Variants     | NONE                                          |
+|    Exceptions    | S2.4.2, S2.4.3                                |
 
 ##### Scenario S2.4.1
 
-| Scenario S2.4.1 | Successful User Deletion                                  |
-| :-------------: | :------------------------------------------------------- |
-|  Precondition   | The Admin is logged in the system                        |
-|                 | The specified user exists in the system                   |
-| Post condition  | The user is deleted from the system                       |
-|                 | A confirmation message is shown                           |
-|      Step#      | Description                                              |
-|        1        | The Admin requests to delete a specific user             |
-|        2        | The System asks for confirmation                          |
-|        3        | The Admin confirms the deletion                           |
-|        4        | The System deletes the user from the database            |
-|        5        | The System shows a confirmation message                   |
-
+| Scenario S2.4.1 | Successful User Deletion                      |
+| :-------------: | :-------------------------------------------- |
+|  Precondition   | The Admin is logged in the system             |
+|                 | The specified user exists in the system       |
+| Post condition  | The user is deleted from the system           |
+|                 | A confirmation message is shown               |
+|      Step#      | Description                                   |
+|        1        | The Admin requests to delete a specific user  |
+|        2        | The System asks for confirmation              |
+|        3        | The Admin confirms the deletion               |
+|        4        | The System deletes the user from the database |
+|        5        | The System shows a confirmation message       |
 
 ##### Scenario S2.4.2
 
-| Scenario S2.4.2 | Non-existent User                                         |
-| :-------------: | :------------------------------------------------------- |
-|  Precondition   | The Admin is logged in the system                        |
-|                 | The specified user does not exist in the system           |
-| Post condition  | An error message is shown                                 |
-|      Step#      | Description                                              |
-|        1        | The Admin requests to delete a specific user             |
-|        2        | The System attempts to locate the user                    |
-|        3        | The System cannot find the requested user                |
-|        4        | The System shows an error message with an explanation    |
-
+| Scenario S2.4.2 | Non-existent User                                     |
+| :-------------: | :---------------------------------------------------- |
+|  Precondition   | The Admin is logged in the system                     |
+|                 | The specified user does not exist in the system       |
+| Post condition  | An error message is shown                             |
+|      Step#      | Description                                           |
+|        1        | The Admin requests to delete a specific user          |
+|        2        | The System attempts to locate the user                |
+|        3        | The System cannot find the requested user             |
+|        4        | The System shows an error message with an explanation |
 
 ##### Scenario S2.4.3
 
-| Scenario S2.4.3 | Delete User Without Proper Authentication                |
-| :-------------: | :------------------------------------------------------- |
-|  Precondition   | The User is not logged in or does not have Admin rights  |
-| Post condition  | An error message is shown                                |
-|      Step#      | Description                                              |
-|        1        | The User attempts to delete a specific user              |
+| Scenario S2.4.3 | Delete User Without Proper Authentication                      |
+| :-------------: | :------------------------------------------------------------- |
+|  Precondition   | The User is not logged in or does not have Admin rights        |
+| Post condition  | An error message is shown                                      |
+|      Step#      | Description                                                    |
+|        1        | The User attempts to delete a specific user                    |
 |        2        | The System blocks the operation due to insufficient privileges |
-|        3        | The System shows an error message with an explanation    |
+|        3        | The System shows an error message with an explanation          |
 
 ---
-
 
 #### Use case 3.1, Network creation (UC3.1)
 
@@ -1427,73 +1498,68 @@ GeoControl is a software system designed for monitoring physical and environment
 
 #### Use case 6.1, UC6.1
 
-
-| Actors involved  | Admin, Operator, System                                   |
-| :--------------: | :------------------------------------------------------- |
+| Actors involved  | Admin, Operator, System                                     |
+| :--------------: | :---------------------------------------------------------- |
 |   Precondition   | The User is logged in the system as an Admin or an Operator |
-|                  | The specific sensor exists in the system                  |
-|  Post condition  | The sensor measurement is saved in the system             |
-| Nominal Scenario | S6.1.1                                                    |
-|     Variants     | NONE                                                      |
-|    Exceptions    | S6.1.2, S6.1.3, S6.1.4                                    |
-
+|                  | The specific sensor exists in the system                    |
+|  Post condition  | The sensor measurement is saved in the system               |
+| Nominal Scenario | S6.1.1                                                      |
+|     Variants     | NONE                                                        |
+|    Exceptions    | S6.1.2, S6.1.3, S6.1.4                                      |
 
 ##### Scenario S6.1.1
 
-| Scenario S6.1.1 | Successful Saving of Sensor Measurement                    |
-| :-------------: | :------------------------------------------------------- |
-|  Precondition   | The User is logged in the system as an Admin or an Operator |
-|                 | The specific sensor exists in the system                  |
-| Post condition  | The sensor measurement is saved in the system             |
-|                 | A confirmation message is shown                           |
-|      Step#      | Description                                              |
+| Scenario S6.1.1 | Successful Saving of Sensor Measurement                       |
+| :-------------: | :------------------------------------------------------------ |
+|  Precondition   | The User is logged in the system as an Admin or an Operator   |
+|                 | The specific sensor exists in the system                      |
+| Post condition  | The sensor measurement is saved in the system                 |
+|                 | A confirmation message is shown                               |
+|      Step#      | Description                                                   |
 |        1        | The User requests to save a measurement for a specific sensor |
-|        2        | The System prompts for the measurement data               |
-|        3        | The User provides the measurement data                    |
-|        4        | The System validates the data: all data is valid          |
-|        5        | The System saves the measurement in the database          |
-|        6        | The System shows a confirmation message                   |
-
+|        2        | The System prompts for the measurement data                   |
+|        3        | The User provides the measurement data                        |
+|        4        | The System validates the data: all data is valid              |
+|        5        | The System saves the measurement in the database              |
+|        6        | The System shows a confirmation message                       |
 
 ##### Scenario S6.1.2
 
-| Scenario S6.1.2 | Invalid or Incomplete Measurement Data                    |
-| :-------------: | :------------------------------------------------------- |
-|  Precondition   | The User is logged in the system as an Admin or an Operator |
-|                 | The specific sensor exists in the system                  |
-| Post condition  | An error message is shown                                 |
-|      Step#      | Description                                              |
-|        1        | The User requests to save a measurement for a specific sensor |
-|        2        | The System prompts for the measurement data               |
-|        3        | The User provides incomplete or invalid measurement data  |
+| Scenario S6.1.2 | Invalid or Incomplete Measurement Data                              |
+| :-------------: | :------------------------------------------------------------------ |
+|  Precondition   | The User is logged in the system as an Admin or an Operator         |
+|                 | The specific sensor exists in the system                            |
+| Post condition  | An error message is shown                                           |
+|      Step#      | Description                                                         |
+|        1        | The User requests to save a measurement for a specific sensor       |
+|        2        | The System prompts for the measurement data                         |
+|        3        | The User provides incomplete or invalid measurement data            |
 |        4        | The System validates the data: at least one invalid parameter found |
-|        5        | The System shows an error message with an explanation     |
-
+|        5        | The System shows an error message with an explanation               |
 
 ##### Scenario S6.1.3
 
-| Scenario S6.1.3 | Save Measurement Without Proper Authentication            |
-| :-------------: | :------------------------------------------------------- |
+| Scenario S6.1.3 | Save Measurement Without Proper Authentication                   |
+| :-------------: | :--------------------------------------------------------------- |
 |  Precondition   | The User is not logged in or does not have Admin/Operator rights |
-| Post condition  | An error message is shown                                 |
-|      Step#      | Description                                              |
-|        1        | The User attempts to save a measurement for a specific sensor |
-|        2        | The System blocks the operation due to insufficient privileges |
-|        3        | The System shows an error message with an explanation     |
-
+| Post condition  | An error message is shown                                        |
+|      Step#      | Description                                                      |
+|        1        | The User attempts to save a measurement for a specific sensor    |
+|        2        | The System blocks the operation due to insufficient privileges   |
+|        3        | The System shows an error message with an explanation            |
 
 ##### Scenario S6.1.4
 
-| Scenario S6.1.4 | Incorrect Sensor Path                                    |
-| :-------------: | :------------------------------------------------------- |
-|  Precondition   | The User is logged in the system as an Admin or an Operator |
-|                 | The specified sensor path is incorrect or does not exist  |
-| Post condition  | An error message is shown                                 |
-|      Step#      | Description                                              |
-|        1        | The User requests to save a measurement for a specific sensor |
+| Scenario S6.1.4 | Incorrect Sensor Path                                          |
+| :-------------: | :------------------------------------------------------------- |
+|  Precondition   | The User is logged in the system as an Admin or an Operator    |
+|                 | The specified sensor path is incorrect or does not exist       |
+| Post condition  | An error message is shown                                      |
+|      Step#      | Description                                                    |
+|        1        | The User requests to save a measurement for a specific sensor  |
 |        2        | The System attempts to locate the sensor at the specified path |
-|        3        | The System cannot find the sensor at the specified path   |
-|        4        | The System shows an error message with an explanation     |
+|        3        | The System cannot find the sensor at the specified path        |
+|        4        | The System shows an error message with an explanation          |
 
 ---
 
@@ -1773,16 +1839,16 @@ GeoControl is a software system designed for monitoring physical and environment
 
 ##### Scenario S6.6.1
 
-| Scenario S6.6.1 | Visualization of sensor statistics                                                                  |
-| :-------------: | :-------------------------------------------------------------------------------------------------- |
-|  Precondition   | The User is logged in the system                                                                    |
-|                 | The selected network exists in the system                                                           |
-| Post condition  | The statistics are displayed to the User                                                            |
-|      Step#      | Description                                                                                         |
-|        1        | The User requests to view statistics and selects the desired network                                |
-|        2        | The User selects one or more sensors within the network                                             |
-|        3        | The System processes the data and generates statistics  |
-|        4        | The System shows the statistics to the User                                                         |
+| Scenario S6.6.1 | Visualization of sensor statistics                                   |
+| :-------------: | :------------------------------------------------------------------- |
+|  Precondition   | The User is logged in the system                                     |
+|                 | The selected network exists in the system                            |
+| Post condition  | The statistics are displayed to the User                             |
+|      Step#      | Description                                                          |
+|        1        | The User requests to view statistics and selects the desired network |
+|        2        | The User selects one or more sensors within the network              |
+|        3        | The System processes the data and generates statistics               |
+|        4        | The System shows the statistics to the User                          |
 
 ##### Scenario S6.6.2
 
