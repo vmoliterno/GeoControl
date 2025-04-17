@@ -43,25 +43,24 @@ Consider the GeoControl project as described in the swagger, assume that you are
 |      Requirements Documents         |     80                            |
 | Design documents                          | 15                              |
 | Management documents                      | 8                               |
-| Implementazione token per ruoli utente    | 8                               |
-| Implementazione API utente                | 16                              |
-| Implementazione API network               | 12                              |
-| Implementazione API gateway               | 12                              |
-| Implementazione API sensor                | 8                               |
-| Implementazione API misurazioni           | 10                              |
-| Implementazione test utente               | 12                              |
-| Implementazione test network              | 10                              |
-| Implementazione test gateway              | 10                              |
-| Implementazione test sensor               | 8                               |
-| Implementazione test misurazioni          | 10                              |
-| Revisione del codice                      | 20                              |
-| Rimpiazzare SQLLite con MySQL             | 10                              |
-| Containerizzazione backend                | 20                              |
-| Creazione file Docker                     | 20                              |
+| Implementation token          | 8                               |
+| Implementation API utente                | 16                              |
+| Implementation API network               | 12                              |
+| Implementation API gateway               | 12                              |
+| Implementation API sensor                | 8                               |
+| Implementation API measurement           | 10                              |
+| Implementation test user               | 12                              |
+| Implementation test network              | 10                              |
+| Implementation test gateway              | 10                              |
+| Implementation test sensor               | 8                               |
+| Implementation test measurement          | 10                              |
+| Code review                     | 20                              |
+| Replacement SQLLite with MySQL             | 10                              |
+| Containerization backend                | 20                              |
+| File docker creation                     | 20                              |
 
 ###
-
-Insert here Gantt chart with above activities
+![gantt_chart](./images/gantt_chart.png)
 
 # Summary
 
