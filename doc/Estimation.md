@@ -1,8 +1,8 @@
 # Project Estimation
 
-Date:
+Date: 16/04/2025
 
-Version:
+Version: V1
 
 # Estimation approach
 
@@ -14,12 +14,12 @@ Consider the GeoControl project as described in the swagger, assume that you are
 
 |                                                                                                         | Estimate |
 | ------------------------------------------------------------------------------------------------------- | -------- |
-| NC = Estimated number of classes to be developed                                                        |          |
-| A = Estimated average size per class, in LOC                                                            |          |
-| S = Estimated size of project, in LOC (= NC \* A)                                                       |          |
-| E = Estimated effort, in person hours (here use productivity 10 LOC per person hour)                    |          |
-| C = Estimated cost, in euro (here use 1 person hour cost = 30 euro)                                     |          |
-| Estimated calendar time, in calendar weeks (Assume team of 4 people, 8 hours per day, 5 days per week ) |          |
+| NC = Estimated number of classes to be developed                                                        |   9       |
+| A = Estimated average size per class, in LOC                                                            |      100    |
+| S = Estimated size of project, in LOC (= NC \* A)                                                       |      900    |
+| E = Estimated effort, in person hours (here use productivity 10 LOC per person hour)                    |      90    |
+| C = Estimated cost, in euro (here use 1 person hour cost = 30 euro)                                     |  2700        |
+| Estimated calendar time, in calendar weeks (Assume team of 4 people, 8 hours per day, 5 days per week ) |    0,5625      |
 
 # Estimate by product decomposition
 
@@ -27,12 +27,12 @@ Consider the GeoControl project as described in the swagger, assume that you are
 
 | component name       | Estimated effort (person hours) |
 | -------------------- | ------------------------------- |
-| requirement document |                                 |
-| design document      |                                 |
-| code                 |                                 |
-| unit tests           |                                 |
-| api tests            |                                 |
-| management documents |                                 |
+| requirement document |                 80                |
+| design document      |              15                   |
+| code                 |      150                           |
+| unit tests           |          20                       |
+| api tests            |           90                      |
+| management documents |                 8                |
 
 # Estimate by activity decomposition
 
@@ -40,11 +40,27 @@ Consider the GeoControl project as described in the swagger, assume that you are
 
 | Activity name | Estimated effort (person hours) |
 | ------------- | ------------------------------- |
-|               |                                 |
+|      Requirements Documents         |     80                            |
+| Design documents                          | 15                              |
+| Management documents                      | 8                               |
+| Implementation token          | 8                               |
+| Implementation API utente                | 16                              |
+| Implementation API network               | 12                              |
+| Implementation API gateway               | 12                              |
+| Implementation API sensor                | 8                               |
+| Implementation API measurement           | 10                              |
+| Implementation test user               | 12                              |
+| Implementation test network              | 10                              |
+| Implementation test gateway              | 10                              |
+| Implementation test sensor               | 8                               |
+| Implementation test measurement          | 10                              |
+| Code review                     | 20                              |
+| Replacement SQLLite with MySQL             | 10                              |
+| Containerization backend                | 20                              |
+| File docker creation                     | 20                              |
 
 ###
-
-Insert here Gantt chart with above activities
+![gantt_chart](./images/gantt_chart.png)
 
 # Summary
 
@@ -52,6 +68,8 @@ Report here the results of the three estimation approaches. The estimates may di
 
 |                                    | Estimated effort | Estimated duration |
 | ---------------------------------- | ---------------- | ------------------ |
-| estimate by size                   |                  |
-| estimate by product decomposition  |                  |
-| estimate by activity decomposition |                  |
+| estimate by size                   |     90             |100
+| estimate by product decomposition  |         363         |400
+| estimate by activity decomposition |     305             |330
+
+The possible differences between the estimates may not be well accurate because they are based on the number of lines of code and do not take into account the difficulties and complexities of implementation.
