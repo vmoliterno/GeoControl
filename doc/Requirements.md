@@ -349,9 +349,9 @@ The use case diagram does not represent the hierarchy of users, but: what the us
 
 ##### FR2.2 User List
 
-| Actors involved  | Admin, Operator                            |
+| Actors involved  | Admin                            |
 | :--------------: | :----------------------------------------- |
-|   Precondition   | The Admin/Operator is logged in the system |
+|   Precondition   | The Admin is logged in the system |
 |  Post condition  | The list of all users is displayed         |
 | Nominal Scenario | S3.1                                       |
 |     Variants     | NONE                                       |
@@ -361,10 +361,10 @@ The use case diagram does not represent the hierarchy of users, but: what the us
 
 | Scenario S3.1  | Successful Viewing of All Users                       |
 | :------------: | :---------------------------------------------------- |
-|  Precondition  | The Admin/Operator is logged in the system            |
+|  Precondition  | The Admin is logged in the system            |
 | Post condition | The list of all users is displayed                    |
 |     Step#      | Description                                           |
-|       1        | The Admin/Operator requests to view all users         |
+|       1        | The Admin requests to view all users         |
 |       2        | The System retrieves the users data from the database |
 |       3        | The System displays the list of all users             |
 
@@ -372,7 +372,7 @@ The use case diagram does not represent the hierarchy of users, but: what the us
 
 | Scenario S3.2  | View All Users Without Proper Authentication                     |
 | :------------: | :--------------------------------------------------------------- |
-|  Precondition  | The User is not logged in or does not have Admin/Operator rights |
+|  Precondition  | The User is not logged in or does not have Admin rights |
 | Post condition | An error message is shown                                        |
 |     Step#      | Description                                                      |
 |       1        | The User attempts to view all users                              |
