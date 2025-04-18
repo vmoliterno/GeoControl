@@ -65,13 +65,13 @@ The business model is based on a B2B approach, in which software is sold as a cu
 
 ## Stakeholders
 
-|                   Stakeholder name                   |                                                                                                                           Description                                                                                                                           |
-| :--------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-|                        Admin                         |                                                                               User of the application who has full access to all resources, including user and network management                                                                               |
-|                       Operator                       |                                                     User of the application who can manage networks, gateways, sensors, and insert measurements, but does not have access to user-related functionalities.                                                      |
-|                        Viewer                        |                                       User of the application who can only consult data (read-only operations on networks, gateways, and sensors, as well as measurements), and does not have access to user information                                        |
-|                       Gateway                        | A physical device that connect the system and the enviroment  |
-| Union of Mountain Communities of the Piedmont region |                                                                                                                       Project commisioner                                                                                                                       |
+|                   Stakeholder name                   |                                                                                    Description                                                                                     |
+| :--------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+|                        Admin                         |                                        User of the application who has full access to all resources, including user and network management                                         |
+|                       Operator                       |               User of the application who can manage networks, gateways, sensors, and insert measurements, but does not have access to user-related functionalities.               |
+|                        Viewer                        | User of the application who can only consult data (read-only operations on networks, gateways, and sensors, as well as measurements), and does not have access to user information |
+|                       Gateway                        |                                                            A physical device that connect the system and the enviroment                                                            |
+| Union of Mountain Communities of the Piedmont region |                                                                                Project commisioner                                                                                 |
 
 ## Context Diagram and interfaces
 
@@ -84,11 +84,11 @@ The business model is based on a B2B approach, in which software is sold as a cu
 \<describe here each interface in the context diagram>
 
 | **Actors** | **Physical Interface** | **Logical Interface** |
-|------------|------------------------|------------------------|
-| Admin | PC | GUI |
-| Operator | PC | GUI |
-| Viewer | PC | GUI |
-| Gateway | Network interface | Internet |
+| ---------- | ---------------------- | --------------------- |
+| Admin      | PC                     | GUI                   |
+| Operator   | PC                     | GUI                   |
+| Viewer     | PC                     | GUI                   |
+| Gateway    | Network interface      | Internet              |
 
 ## Stories and personas
 
@@ -316,8 +316,6 @@ The use case diagram does not represent the hierarchy of users, but: what the us
 |       4        | The System validates the data: at least one invalid parameter found |
 |       5        | The System shows an error message with an explanation               |
 
----
-
 ##### Scenario S2.3
 
 | Scenario S2.3  | User Already Exists                                              |
@@ -349,35 +347,35 @@ The use case diagram does not represent the hierarchy of users, but: what the us
 
 ##### FR2.2 User List
 
-| Actors involved  | Admin                            |
-| :--------------: | :----------------------------------------- |
-|   Precondition   | The Admin is logged in the system |
-|  Post condition  | The list of all users is displayed         |
-| Nominal Scenario | S3.1                                       |
-|     Variants     | NONE                                       |
-|    Exceptions    | S3.2                                       |
+| Actors involved  | Admin                              |
+| :--------------: | :--------------------------------- |
+|   Precondition   | The Admin is logged in the system  |
+|  Post condition  | The list of all users is displayed |
+| Nominal Scenario | S3.1                               |
+|     Variants     | NONE                               |
+|    Exceptions    | S3.2                               |
 
 ##### Scenario S3.1
 
 | Scenario S3.1  | Successful Viewing of All Users                       |
 | :------------: | :---------------------------------------------------- |
-|  Precondition  | The Admin is logged in the system            |
+|  Precondition  | The Admin is logged in the system                     |
 | Post condition | The list of all users is displayed                    |
 |     Step#      | Description                                           |
-|       1        | The Admin requests to view all users         |
+|       1        | The Admin requests to view all users                  |
 |       2        | The System retrieves the users data from the database |
 |       3        | The System displays the list of all users             |
 
 ##### Scenario S3.2
 
-| Scenario S3.2  | View All Users Without Proper Authentication                     |
-| :------------: | :--------------------------------------------------------------- |
-|  Precondition  | The User is not logged in or does not have Admin rights |
-| Post condition | An error message is shown                                        |
-|     Step#      | Description                                                      |
-|       1        | The User attempts to view all users                              |
-|       2        | The System blocks the operation due to insufficient privileges   |
-|       3        | The System shows an error message with an explanation            |
+| Scenario S3.2  | View All Users Without Proper Authentication                   |
+| :------------: | :------------------------------------------------------------- |
+|  Precondition  | The User is not logged in or does not have Admin rights        |
+| Post condition | An error message is shown                                      |
+|     Step#      | Description                                                    |
+|       1        | The User attempts to view all users                            |
+|       2        | The System blocks the operation due to insufficient privileges |
+|       3        | The System shows an error message with an explanation          |
 
 ---
 
@@ -550,6 +548,8 @@ The use case diagram does not represent the hierarchy of users, but: what the us
 |       2        | The System detects that the User does not have the necessary authorization to perform the requested operation |
 |       3        | The System shows an error message with an explanation                                                         |
 
+---
+
 #### Use case 7, UC7
 
 ##### FR3.2 Network elimination
@@ -616,6 +616,8 @@ The use case diagram does not represent the hierarchy of users, but: what the us
 |       1        | The User requests to delete a Network                                                                         |
 |       2        | The System detects that the User does not have the necessary authorization to perform the requested operation |
 |       3        | The System shows an error message with an explanation                                                         |
+
+---
 
 #### Use case 8, UC8
 
@@ -698,6 +700,8 @@ The use case diagram does not represent the hierarchy of users, but: what the us
 |       2        | The System detects that the User does not have the necessary authorization to perform the requested operation |
 |       3        | The System shows an error message with an explanation                                                         |
 
+---
+
 #### Use case 9, UC9
 
 ##### FR3.4 View network details
@@ -744,6 +748,8 @@ The use case diagram does not represent the hierarchy of users, but: what the us
 |       1        | The User requests to view a Network                                                                                                                    |
 |       2        | The System detects that the User is not authenticated in the system, so he doesn't have the necessary authorization to perform the requested operation |
 |       3        | The System shows an error message with an explanation                                                                                                  |
+
+---
 
 #### Use case 10, UC10
 
@@ -792,6 +798,8 @@ The use case diagram does not represent the hierarchy of users, but: what the us
 |       1        | The User requests to view all Networks                                                                                                                 |
 |       2        | The System detects that the User is not authenticated in the system, so he doesn't have the necessary authorization to perform the requested operation |
 |       3        | The System shows an error message with an explanation                                                                                                  |
+
+---
 
 #### Use case 11, UC11
 
@@ -887,8 +895,8 @@ The use case diagram does not represent the hierarchy of users, but: what the us
 |                  | At least one Gateway must exist                             |
 |  Post condition  | Gateway removed from the system                             |
 | Nominal Scenario | Scenario 12.1                                               |
-|     Variants     | Scenario 12.2, Scenario 12.3                                |
-|    Exceptions    | Scenario 12.4, Scenario 12.5                                |
+|     Variants     | Scenario 12.2                                               |
+|    Exceptions    | Scenario 12.3, Scenario 12.4                                |
 
 ##### Scenario 12.1
 
@@ -908,23 +916,7 @@ The use case diagram does not represent the hierarchy of users, but: what the us
 
 ##### Scenario 12.2
 
-| Scenario 12.2  | Gateway removal with sensor reassignment                                                                   |
-| :------------: | :--------------------------------------------------------------------------------------------------------- |
-|  Precondition  | The User is logged in the system as an Admin or an Operator                                                |
-|                | At least one Gateway must exist with at least one sensor associated                                        |
-| Post condition | Gateway removed from the system, sensors disassociated from the Gateway                                    |
-|     Step#      | Description                                                                                                |
-|       1        | The User selects the network from which to choose the Gateway to remove                                    |
-|       2        | The User chooses which Gateway to delete from the selected network                                         |
-|       3        | The User requests to delete the selected Gateway, with the option to disassociate sensors from the Gateway |
-|       4        | The System displays a confirmation prompt containing the list of all sensors associated with the Gateway   |
-|       5        | The User confirms the operation                                                                            |
-|       6        | The System removes the Gateway from the system and removes the reference from the sensors                  |
-|       7        | The System notifies the User of the successful deletion                                                    |
-
-##### Scenario 12.3
-
-| Scenario 12.3  | Empty Gateway removal                                                   |
+| Scenario 12.2  | Empty Gateway removal                                                   |
 | :------------: | :---------------------------------------------------------------------- |
 |  Precondition  | The User is logged in the system as an Admin or an Operator             |
 |                | At least one Gateway must exist with no associated sensors              |
@@ -938,9 +930,9 @@ The use case diagram does not represent the hierarchy of users, but: what the us
 |       6        | The System removes the Gateway from the system                          |
 |       7        | The System notifies the User of the successful deletion                 |
 
-##### Scenario 12.4
+##### Scenario 12.3
 
-| Scenario 12.4  | Attempted Gateway removal with non-existent Gateway                     |
+| Scenario 12.3  | Attempted Gateway removal with non-existent Gateway                     |
 | :------------: | :---------------------------------------------------------------------- |
 |  Precondition  | The User is logged in the system as an Admin or an Operator             |
 |                | At least one Gateway must exist with at least one sensor associated     |
@@ -951,9 +943,9 @@ The use case diagram does not represent the hierarchy of users, but: what the us
 |       3        | The System cannot find the network or the Gateway to delete             |
 |       4        | The System displays an error message with the problem description       |
 
-##### Scenario 12.5
+##### Scenario 12.4
 
-| Scenario 12.5  | Attempted Gateway removal without proper authentication                             |
+| Scenario 12.4  | Attempted Gateway removal without proper authentication                             |
 | :------------: | :---------------------------------------------------------------------------------- |
 |  Precondition  | The User is not logged in or is logged as a Viewer                                  |
 | Post condition | Error message displayed                                                             |
