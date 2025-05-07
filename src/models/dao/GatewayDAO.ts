@@ -16,9 +16,7 @@ export class GatewayDAO {
   @Column({ nullable: true })
   description: string;
 
-  @ManyToOne(() => NetworkDAO, (network) => network.gateways, {
-    cascade: true, 
-  })
+  @ManyToOne(() => NetworkDAO, (network) => network.gateways)
   network: NetworkDAO;
 
   @OneToMany(()=> SensorDAO, (sensor) => sensor.gateway, { 
