@@ -1,5 +1,5 @@
 import { Entity, PrimaryColumn, Column, PrimaryGeneratedColumn } from "typeorm";
-//import { SensorDAO } from "@models/dao/SensorDAO";
+import { SensorDAO } from "@models/dao/SensorDAO";
 
 
 
@@ -16,8 +16,8 @@ export class MeasurementDAO {
     
     
 
-    /*@ManyToOne(() => SensorDAO, sensor => sensor.measurements)
-    sensor : SensorDAO*/
+    @ManyToOne(() => SensorDAO, sensor => sensor.measurements)
+    sensor : SensorDAO;
 
     
 
