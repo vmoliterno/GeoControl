@@ -1,4 +1,7 @@
 import { Entity, PrimaryColumn, Column, PrimaryGeneratedColumn } from "typeorm";
+//import { SensorDAO } from "@models/dao/SensorDAO";
+
+
 
 @Entity("measurements")
 export class MeasurementDAO {
@@ -11,14 +14,11 @@ export class MeasurementDAO {
     @Column({ nullable: true })
     isOutlier: boolean;
     
-    /*@ManyToOne(() => SensorDAO, sensor => sensor.measurements, { nullable: false })
-    @JoinColumn({ name: "sensorId" }) 
-    sensor: SensorDAO;*/
+    
 
     /*@ManyToOne(() => SensorDAO, sensor => sensor.measurements)
-    sensor:sensor*/
+    sensor : SensorDAO*/
 
-    @Column({ nullable: false })
-    sensorId: string;
+    
 
 }
