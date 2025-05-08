@@ -27,7 +27,7 @@ export class SensorDAO {
     })
     gateway: Promise<GatewayDAO>;
 
-    @OneToMany(() => MeasurementDAO, (measurement) => measurement.sensors, {
+    @OneToMany(() => MeasurementDAO, (measurement) => measurement.sensor, {
         cascade: true,
         eager: true,
         onDelete: "CASCADE",
