@@ -1,4 +1,5 @@
-import { Entity, PrimaryColumn, Column, PrimaryGeneratedColumn, OneToMany } from "typeorm";
+import { Entity, Column, PrimaryGeneratedColumn, OneToMany } from "typeorm";
+import { GatewayDAO } from "@models/dao/GatewayDAO";
 
 @Entity("networks")
 export class NetworkDAO {
@@ -13,10 +14,11 @@ export class NetworkDAO {
 
     @Column({nullable: true})
     description: string;
-/*
-    @OneToMany(() => GatewayDAO, (gateway) => gateway.network {
+
+    @OneToMany(() => GatewayDAO, (gateway) => gateway.network, {
     cascade: true,
-    eager: true,})
-    gateways: GatewayDAO[]
-*/
+    eager: true,
+    onDelete: "CASCADE",
+    })
+    gateways: GatewayDAO[];
 }
