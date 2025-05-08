@@ -16,8 +16,10 @@ export class MeasurementDAO {
     
     
 
-    @ManyToOne(() => SensorDAO, sensor => sensor.measurements)
-    sensor : SensorDAO;
+    @ManyToOne(() => SensorDAO, (sensor) => sensor.measurements,{
+        lazy: true
+    })
+    sensor : Promise<SensorDAO>;
 
     
 
