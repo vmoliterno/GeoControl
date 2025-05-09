@@ -3,6 +3,8 @@ import { MeasurementDAO } from "@models/dao/MeasurementDAO";
 import { Between, In, Repository } from "typeorm";
 import { sensorRepository } from "@repositories/SensorRepository";
 import { gatewayRepository } from "@repositories/GatewayRepository";
+import { SensorDAO } from "@models/dao/SensorDAO";
+import { create } from "domain";
 
 export class MeasurementRepository {
     private repo : Repository<MeasurementDAO>;
@@ -30,14 +32,20 @@ export class MeasurementRepository {
     async getMeasurementsByNetworkCode(networkCode:string,startDate:string,endDate:string):
      Promise<MeasurementDAO[]> {
         const gateways=await this.gatewayRepository.getGatewaysByNetworkCode(networkCode);
-        const sensors=await this.sensorRepository.getSensorsByGateways(gateways);
+        let sensors: SensorDAO[] = [];
+
+        for (const gateway of gateways) {
+            const sensorsOfGateway = await this.sensorRepository.getSensorsByGatewayMac(gateway.macAddress);
+            sensors = sensors.concat(sensorsOfGateway);
+        }
+
         const whereClause: any = {
-            sensor: In(sensors.map(sensor => sensor.id))  
+            sensor: In(sensors.map(sensor => sensor.id)),
+            createdAt: Between(startDate, endDate)  
         };
-        whereClause.createdAt = Between(startDate, endDate);
         
         const measurements = await this.repo.find({
-        where: whereClause
+            where: whereClause
         });
 
         return measurements;
@@ -49,7 +57,12 @@ export class MeasurementRepository {
     async getOutliersByNetworkCode(networkCode:string,startDate:string,endDate:string,sensorMacs?:string[]):
     Promise<MeasurementDAO[]> {
         const gateways=await this.gatewayRepository.getGatewaysByNetworkCode(networkCode);
-        let sensors=await this.sensorRepository.getSensorsByGateways(gateways);
+        let sensors: SensorDAO[] = [];
+
+        for (const gateway of gateways) {
+            const sensorsOfGateway = await this.sensorRepository.getSensorsByGatewayMac(gateway.macAddress);
+            sensors = sensors.concat(sensorsOfGateway);
+        }
 
         if (sensorMacs && sensorMacs.length > 0) {
             sensors = sensors.filter(sensor => sensorMacs.includes(sensor.macAddress));
@@ -62,7 +75,7 @@ export class MeasurementRepository {
         };
         
         const measurements = await this.repo.find({
-        where: whereClause
+            where: whereClause
         });
 
         return measurements;
@@ -79,7 +92,7 @@ export class MeasurementRepository {
         };
         
         const measurements = await this.repo.find({
-        where: whereClause
+            where: whereClause
         });
 
         return measurements;
@@ -95,7 +108,7 @@ export class MeasurementRepository {
         };
         
         const measurements = await this.repo.find({
-        where: whereClause
+            where: whereClause
         });
 
         return measurements;
