@@ -3,12 +3,15 @@ import { Repository } from "typeorm";
 import { SensorDAO } from "@models/dao/SensorDAO";
 import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
 import { GatewayDAO } from "@models/dao/GatewayDAO";
+import { GatewayRepository } from "@repositories/GatewayRepository";
 
 export class SensorRepository {
     private repo: Repository<SensorDAO>;
+    private gatewayRepo: GatewayRepository;
 
     constructor() {
         this.repo = AppDataSource.getRepository(SensorDAO);
+        this.gatewayRepo = new GatewayRepository();
     }
 
     async getAllSensorsByGateway(gatewayMac: string): Promise<SensorDAO[]> {
