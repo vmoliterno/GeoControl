@@ -76,7 +76,7 @@ export class MeasurementRepository {
         let sensors: SensorDAO[] = [];
         
         for (const gateway of gateways) {
-            const sensorsOfGateway = await this.sensorRepository.getSensorsByGatewayMac(gateway.macAddress);
+            const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
             //const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
             sensors = sensors.concat(sensorsOfGateway);
         }
@@ -111,7 +111,7 @@ export class MeasurementRepository {
         let sensors: SensorDAO[] = [];
 
         for (const gateway of gateways) {
-            const sensorsOfGateway = await this.sensorRepository.getSensorsByGatewayMac(gateway.macAddress);
+            const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
             //const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
 
             sensors = sensors.concat(sensorsOfGateway);
@@ -137,12 +137,11 @@ export class MeasurementRepository {
 
     //non so se le whereClause sono giuste
 
-    async getMeasurementsBySensorMac(networkCode:string,gatewayMac:string,sensorMac:string,
-        startDate:string,endDate:string): Promise<MeasurementDAO[]> {
+    async getMeasurementsBySensorMac(string,sensorMac:string,startDate:string,endDate:string): Promise<MeasurementDAO[]> {
         //devo convertire la data in UTC??
         const startDateUTC = parseISODateParamToUTC(startDate);
         const endDateUTC = parseISODateParamToUTC(endDate);
-        const sensor= await this.sensorRepository.getSensorByMac(networkCode,gatewayMac,sensorMac);
+        const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
         // const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
 
         const whereClause: any = {
@@ -158,12 +157,11 @@ export class MeasurementRepository {
         return measurements;
     }
 
-    async getOutliersBySensorMac(networkCode:string,gatewayMac:string,sensorMac:string,
-        startDate:string,endDate:string): Promise<MeasurementDAO[]> {
+    async getOutliersBySensorMac(sensorMac:string,startDate:string,endDate:string): Promise<MeasurementDAO[]> {
         //devo convertire la data in UTC??
         const startDateUTC = parseISODateParamToUTC(startDate);
         const endDateUTC = parseISODateParamToUTC(endDate);
-        const sensor= await this.sensorRepository.getSensorByMac(networkCode,gatewayMac,sensorMac);
+        const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
         // const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
 
         const whereClause: any = {
