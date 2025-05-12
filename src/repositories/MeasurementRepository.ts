@@ -15,13 +15,12 @@ export class MeasurementRepository {
         this.repo = AppDataSource.getRepository(MeasurementDAO);
     }
 
-    async storeMeasurement(networkCode:string,gatewayMac:string, sensorMac:string,
-        value?:number, createdAt?:Date
+    async storeMeasurement(sensorMac:string,value?:number, createdAt?:Date
     ): Promise<MeasurementDAO> {
-        const sensor= await this.sensorRepository.getSensorByMac(networkCode,gatewayMac,sensorMac);
+        //const sensor= await this.sensorRepository.getSensorByMac(networkCode,gatewayMac,sensorMac);
         //secondo il sensorRepository di edo: e tolgo gli altri parametri
-        // const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
-        const measurements=await this.getAllMeasurementsOfSensor(networkCode,gatewayMac,sensorMac);
+        const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
+        const measurements=await this.getAllMeasurementsOfSensor(sensor.macAddress);
         let outlier=false;
         if(measurements.length===0){
             const stats:StatsDTO=computeMeasurementsStats(measurements);
@@ -41,10 +40,10 @@ export class MeasurementRepository {
         
     }
 
-    async getAllMeasurementsOfSensor(networkCode:string,gatewayMac:string,sensorMac:string): 
+    async getAllMeasurementsOfSensor(sensorMac:string): 
     Promise<MeasurementDAO[]> {
-        const sensor= await this.sensorRepository.getSensorByMac(networkCode,gatewayMac,sensorMac);
-        // const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
+        //const sensor= await this.sensorRepository.getSensorByMac(networkCode,gatewayMac,sensorMac);
+        const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
         const whereClause: any = {
             sensor: sensor.id,
         };
@@ -56,9 +55,11 @@ export class MeasurementRepository {
         return measurements;
     }
 
-    //tolto lo storeMeasurement poi gli altri metodi restituisono sempre le stats
+    //tolto lo storeMeasurement poi gli altri metodi restituisono sempre le stats, cioè 
+    // il MeasurmentsDTO
 
-    async getMeasurementsByNetworkCode(networkCode:string,startDate:string,endDate:string):
+    async getMeasurementsByNetworkCode(networkCode:string,startDate:string,endDate:string
+        ,sensorMacs?:string[]):
      Promise<MeasurementDAO[]> {
         //devo convertire la data in UTC??
         const startDateUTC = parseISODateParamToUTC(startDate);
@@ -70,6 +71,10 @@ export class MeasurementRepository {
             const sensorsOfGateway = await this.sensorRepository.getSensorsByGatewayMac(gateway.macAddress);
             //const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
             sensors = sensors.concat(sensorsOfGateway);
+        }
+
+        if (sensorMacs && sensorMacs.length > 0) {
+            sensors = sensors.filter(sensor => sensorMacs.includes(sensor.macAddress));
         }
 
         const whereClause: any = {
