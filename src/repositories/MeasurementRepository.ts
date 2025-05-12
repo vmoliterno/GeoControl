@@ -19,6 +19,8 @@ export class MeasurementRepository {
         value?:number, createdAt?:Date
     ): Promise<MeasurementDAO> {
         const sensor= await this.sensorRepository.getSensorByMac(networkCode,gatewayMac,sensorMac);
+        //secondo il sensorRepository di edo: e tolgo gli altri parametri
+        // const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
         const measurements=await this.getAllMeasurementsOfSensor(networkCode,gatewayMac,sensorMac);
         let outlier=false;
         if(measurements.length===0){
@@ -42,6 +44,7 @@ export class MeasurementRepository {
     async getAllMeasurementsOfSensor(networkCode:string,gatewayMac:string,sensorMac:string): 
     Promise<MeasurementDAO[]> {
         const sensor= await this.sensorRepository.getSensorByMac(networkCode,gatewayMac,sensorMac);
+        // const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
         const whereClause: any = {
             sensor: sensor.id,
         };
@@ -65,6 +68,7 @@ export class MeasurementRepository {
         
         for (const gateway of gateways) {
             const sensorsOfGateway = await this.sensorRepository.getSensorsByGatewayMac(gateway.macAddress);
+            //const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
             sensors = sensors.concat(sensorsOfGateway);
         }
 
@@ -90,10 +94,13 @@ export class MeasurementRepository {
         const startDateUTC = parseISODateParamToUTC(startDate);
         const endDateUTC = parseISODateParamToUTC(endDate);
         const gateways=await this.gatewayRepository.getGatewaysByNetworkCode(networkCode);
+        
         let sensors: SensorDAO[] = [];
 
         for (const gateway of gateways) {
             const sensorsOfGateway = await this.sensorRepository.getSensorsByGatewayMac(gateway.macAddress);
+            //const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
+
             sensors = sensors.concat(sensorsOfGateway);
         }
 
@@ -123,6 +130,8 @@ export class MeasurementRepository {
         const startDateUTC = parseISODateParamToUTC(startDate);
         const endDateUTC = parseISODateParamToUTC(endDate);
         const sensor= await this.sensorRepository.getSensorByMac(networkCode,gatewayMac,sensorMac);
+        // const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
+
         const whereClause: any = {
             sensor: sensor.id,
             //createdAt: Between(startDate, endDate)
@@ -142,6 +151,8 @@ export class MeasurementRepository {
         const startDateUTC = parseISODateParamToUTC(startDate);
         const endDateUTC = parseISODateParamToUTC(endDate);
         const sensor= await this.sensorRepository.getSensorByMac(networkCode,gatewayMac,sensorMac);
+        // const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
+
         const whereClause: any = {
             sensor: sensor.id,
             isOutlier: true,
