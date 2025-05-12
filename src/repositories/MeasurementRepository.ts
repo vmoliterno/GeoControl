@@ -23,6 +23,7 @@ export class MeasurementRepository {
         const measurements=await this.getAllMeasurementsOfSensor(sensor.macAddress);
         let outlier=false;
         if(measurements.length!==0){
+            //controllo se il valore è outlier
             const stats:StatsDTO=computeMeasurementsStats(measurements);
             outlier= isOutlier(value,stats);
         
@@ -43,8 +44,7 @@ export class MeasurementRepository {
                 value: value? value : 0,
                 isOutlier: outlier,
                 sensor: sensor
-            })
-          
+            })         
         
     }
 
@@ -137,7 +137,7 @@ export class MeasurementRepository {
 
     //non so se le whereClause sono giuste
 
-    async getMeasurementsBySensorMac(string,sensorMac:string,startDate:string,endDate:string): Promise<MeasurementDAO[]> {
+    async getMeasurementsBySensorMac(sensorMac:string,startDate:string,endDate:string): Promise<MeasurementDAO[]> {
         //devo convertire la data in UTC??
         const startDateUTC = parseISODateParamToUTC(startDate);
         const endDateUTC = parseISODateParamToUTC(endDate);
