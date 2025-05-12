@@ -22,21 +22,29 @@ export class MeasurementRepository {
         const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
         const measurements=await this.getAllMeasurementsOfSensor(sensor.macAddress);
         let outlier=false;
-        if(measurements.length===0){
+        if(measurements.length!==0){
             const stats:StatsDTO=computeMeasurementsStats(measurements);
             outlier= isOutlier(value,stats);
+        
+            //devo ricontrollare ad ogni inserimento se il valore è outlier
+            for (const m of measurements) {
+                const correctOutlier = isOutlier(m.value, stats);
+                if (m.isOutlier !== correctOutlier) {
+                    m.isOutlier = correctOutlier;
+                    await this.repo.update(m.id, { isOutlier: correctOutlier });
+                }
+            }
         }
         
         //devo convertire la data in UTC??
-        const data=createdAt? parseISODateParamToUTC(createdAt) : parseISODateParamToUTC(new Date());
-        if(sensor){
-            return this.repo.save({
-                createdAt: data,
+        const timeStamp=parseISODateParamToUTC(createdAt ?? new Date());
+        return this.repo.save({
+                createdAt: timeStamp,
                 value: value? value : 0,
                 isOutlier: outlier,
                 sensor: sensor
             })
-        }  
+          
         
     }
 
