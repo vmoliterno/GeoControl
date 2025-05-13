@@ -62,11 +62,10 @@ export class NetworkRepository {
 
         if(network !== undefined){
             await this.repo.update(
-                network.id,
-                {
-                code: newCode || network.code,
-                name: newName || network.name,
-                description: newDescription || network.description,
+                network.id, {
+                    code: newCode || network.code,
+                    name: newName || network.name,
+                    description: newDescription || network.description,
                 }
             );
         }
