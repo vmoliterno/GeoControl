@@ -57,6 +57,9 @@ export class MeasurementRepository {
         };
         
         const measurements = await this.repo.find({
+            relations: {
+                sensor: true
+            },
             where: whereClause
         });
 
@@ -96,6 +99,9 @@ export class MeasurementRepository {
         }
         
         const measurements = await this.repo.find({
+            relations: {
+                sensor: true
+            },
             where: whereClause
         });
 
@@ -138,6 +144,9 @@ export class MeasurementRepository {
         }
         
         const measurements = await this.repo.find({
+            relations: {
+                sensor: true
+            },
             where: whereClause
         });
 
@@ -160,6 +169,9 @@ export class MeasurementRepository {
         };
         
         const measurements = await this.repo.find({
+            relations: {
+                sensor: true
+            },
             where: whereClause
         });
 
@@ -181,6 +193,9 @@ export class MeasurementRepository {
         };
         
         const measurements = await this.repo.find({
+            relations: {
+                sensor: true
+            },
             where: whereClause
         });
 
