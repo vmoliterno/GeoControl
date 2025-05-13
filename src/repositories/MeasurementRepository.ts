@@ -80,16 +80,20 @@ export class MeasurementRepository {
             //const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
             sensors = sensors.concat(sensorsOfGateway);
         }
-
-        if (sensorMacs && sensorMacs.length > 0) {
-            sensors = sensors.filter(sensor => sensorMacs.includes(sensor.macAddress));
-        }
-
+        const validSensorMacs = sensors.map(sensor => sensor.macAddress);
+        const filteredSensorMacs = sensorMacs?.filter(mac => validSensorMacs.includes(mac));
         const whereClause: any = {
             sensor: In(sensors.map(sensor => sensor.id)),
             //createdAt: Between(startDate, endDate)  
             createdAt: Between(startDateUTC, endDateUTC)
         };
+
+        if (filteredSensorMacs && filteredSensorMacs.length > 0) {
+            //sensors = sensors.filter(sensor => sensorMacs.includes(sensor.macAddress));
+            const filteredSensorIds = sensors.filter(sensor => filteredSensorMacs?.includes(sensor.macAddress))
+            .map(sensor => sensor.id);
+            whereClause.sensor = In(filteredSensorIds);
+        }
         
         const measurements = await this.repo.find({
             where: whereClause
@@ -117,16 +121,21 @@ export class MeasurementRepository {
             sensors = sensors.concat(sensorsOfGateway);
         }
 
-        if (sensorMacs && sensorMacs.length > 0) {
-            sensors = sensors.filter(sensor => sensorMacs.includes(sensor.macAddress));
-        }
-
+        const validSensorMacs = sensors.map(sensor => sensor.macAddress);
+        const filteredSensorMacs = sensorMacs?.filter(mac => validSensorMacs.includes(mac));
         const whereClause: any = {
             sensor: In(sensors.map(sensor => sensor.id)),
             isOutlier: true,
-            //createdAt: Between(startDate, endDate)
+            //createdAt: Between(startDate, endDate)  
             createdAt: Between(startDateUTC, endDateUTC)
         };
+
+        if (filteredSensorMacs && filteredSensorMacs.length > 0) {
+            //sensors = sensors.filter(sensor => sensorMacs.includes(sensor.macAddress));
+            const filteredSensorIds = sensors.filter(sensor => filteredSensorMacs?.includes(sensor.macAddress))
+            .map(sensor => sensor.id);
+            whereClause.sensor = In(filteredSensorIds);
+        }
         
         const measurements = await this.repo.find({
             where: whereClause
