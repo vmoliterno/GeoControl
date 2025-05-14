@@ -5,9 +5,8 @@ import { SensorRepository } from "@repositories/SensorRepository";
 import { GatewayRepository } from "@repositories/GatewayRepository";
 import { SensorDAO } from "@models/dao/SensorDAO";
 import { parseISODateParamToUTC } from "@utils";
-import { computeMeasurementsStats } from "@services/statsService";
+import { computeMeasurementsStats,isOutlier } from "@services/statsService";
 import {Stats as StatsDTO} from "@models/dto/Stats";
-import { isOutlier } from "@services/isOutlierService";
 
 export class MeasurementRepository {
     private repo : Repository<MeasurementDAO>;

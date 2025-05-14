@@ -3,6 +3,10 @@ import { User as UserDTO } from "@dto/User";
 import { UserDAO } from "@models/dao/UserDAO";
 import { ErrorDTO } from "@models/dto/ErrorDTO";
 import { UserType } from "@models/UserType";
+import { Measurement as MeasurementDTO } from "@dto/Measurement";
+import { MeasurementDAO } from "@models/dao/MeasurementDAO";
+import { Measurements as MeasurementsDTO } from "@dto/Measurements";
+import { Stats as StatsDTO } from "@dto/Stats";
 
 export function createErrorDTO(
   code: number,
@@ -47,4 +51,47 @@ function removeNullAttributes<T>(dto: T): Partial<T> {
         (!Array.isArray(value) || value.length > 0)
     )
   ) as Partial<T>;
+}
+
+function createMeasurmentDTO(
+  createdAt: Date,
+  value: number,
+  isOutlier?: boolean
+): MeasurementDTO {
+  return removeNullAttributes({
+    createdAt,
+    value,
+    isOutlier
+  }) as MeasurementDTO;
+}
+
+function createMeasurmentsDTO(
+  sensorMacAddress: string,
+  stats?: StatsDTO,
+  measurments?: Array<MeasurementDTO>
+): MeasurementsDTO {
+  return removeNullAttributes({
+    sensorMacAddress,
+    stats,
+    measurments
+  }) as MeasurementsDTO;
+}
+
+function mapMeasurmentDAOToDTO(measurement: MeasurementDAO): MeasurementDTO {
+  return createMeasurmentDTO(measurement.createdAt,measurement.value,measurement.isOutlier);
+}
+
+//devo mettere l'async perche' il measurement.sensor e' una promise
+//e quindi devo aspettare che venga risolta per ottenere il macAddress
+export async function mapMeasurementsToDTO(sensorMac:string,measurements:MeasurementDAO[],stats:StatsDTO):Promise<MeasurementsDTO>{
+  if(measurements.length===0){
+    return {
+      sensorMacAddress: sensorMac,
+      stats: undefined,
+      measurements: []
+    }
+  }
+  const mappedMeasurements=measurements.map((measurement) => mapMeasurmentDAOToDTO(measurement));
+  
+  return createMeasurmentsDTO(sensorMac,stats,mappedMeasurements);
 }
