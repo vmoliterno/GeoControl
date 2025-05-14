@@ -19,8 +19,8 @@ export class NetworkRepository {
 
     async createNetwork(
         code: string,
-        name: string,
-        description: string
+        name?: string,
+        description?: string
     ): Promise<NetworkDAO> {
         throwConflictIfFound(
           await this.repo.find({ where: { code } }),
@@ -28,11 +28,10 @@ export class NetworkRepository {
           `Network with code '${code}' already exists`
         );
 
-
         return this.repo.save({
             code: code,
-            name: name,
-            description: description
+            name: name || undefined,
+            description: description || undefined
         });
     }
 
