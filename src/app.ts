@@ -3,6 +3,7 @@ import swaggerUi from "swagger-ui-express";
 import YAML from "yamljs";
 import { CONFIG } from "@config";
 import { errorHandler } from "@middlewares/errorMiddleware";
+import { dataValidator } from "@middlewares/validationMiddleware";
 import authenticationRouter from "@routes/authenticationRoutes";
 import userRouter from "@routes/userRoutes";
 import gatewayRouter from "@routes/gatewayRoutes";
@@ -29,5 +30,6 @@ app.use(CONFIG.ROUTES.V1_GATEWAYS, gatewayRouter);
 app.use(CONFIG.ROUTES.V1_SENSORS, sensorRouter);
 app.use(measurementRouter);
 
+app.use(dataValidator);
 //This must always be the last middleware added
 app.use(errorHandler);
