@@ -1,6 +1,8 @@
 import { Token as TokenDTO } from "@dto/Token";
 import { User as UserDTO } from "@dto/User";
 import { UserDAO } from "@models/dao/UserDAO";
+import { Sensor as SensorDTO } from "@dto/Sensor";
+import { SensorDAO } from "@models/dao/SensorDAO";
 import { ErrorDTO } from "@models/dto/ErrorDTO";
 import { UserType } from "@models/UserType";
 
@@ -36,6 +38,32 @@ export function createUserDTO(
 
 export function mapUserDAOToDTO(userDAO: UserDAO): UserDTO {
   return createUserDTO(userDAO.username, userDAO.type);
+}
+
+export function createSensorDTO(
+  macAddress: string,
+  name?: string,
+  description?: string,  
+  variable?: string,
+  unit?: string
+): SensorDTO {
+  return removeNullAttributes({
+    macAddress,
+    name,
+    description,
+    variable,
+    unit
+  }) as SensorDTO;
+}
+
+export function mapSensorDAOToDTO(sensorDAO: SensorDAO): SensorDTO {
+  return createSensorDTO(
+    sensorDAO.macAddress,
+    sensorDAO.name,
+    sensorDAO.description,
+    sensorDAO.variable,
+    sensorDAO.unit
+  );
 }
 
 function removeNullAttributes<T>(dto: T): Partial<T> {
