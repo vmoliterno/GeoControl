@@ -46,7 +46,7 @@ export class SensorRepository {
 
         return this.repo.save({
             macAddress: macAddress,
-            gateway: gateway,
+            gateway: Promise.resolve(gateway),
             name: name || undefined,
             description: description || undefined,
             variable: variable || undefined,
