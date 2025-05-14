@@ -36,3 +36,15 @@ export function computeMeasurementsStats(measurements:MeasurementDAO[]):StatsDTO
   };
     
 }
+
+export function isOutlier(
+  value: number,
+  stats: StatsDTO
+): boolean {
+    if (value === undefined || value === null) {
+        return false;
+    }
+  const { upperThreshold, lowerThreshold } = stats;
+
+  return value > upperThreshold || value < lowerThreshold;
+}
