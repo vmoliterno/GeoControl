@@ -4,7 +4,9 @@ import { Network as NetworkDTO } from "@dto/Network";
 import {NetworkDAO} from "@dao/NetworkDAO"
 import { UserDAO } from "@models/dao/UserDAO";
 import { ErrorDTO } from "@models/dto/ErrorDTO";
+import { Gateway as GatewayDTO } from "@models/dto/Gateway";
 import { UserType } from "@models/UserType";
+import { GatewayDAO } from "@models/dao/GatewayDAO";
 
 export function createErrorDTO(
   code: number,
@@ -54,15 +56,17 @@ function removeNullAttributes<T>(dto: T): Partial<T> {
 export function createNetworkDTO(
   code: string,
   name?: string,
-  description?: string
+  description?: string,
+  gateways?: GatewayDTO[]
 ): NetworkDTO {
   return removeNullAttributes({
     code,
     name,
-    description
+    description, 
+    gateways
   }) as NetworkDTO;
 }
 
 export function mapNetworkDAOToDTO(networkDAO: NetworkDAO): NetworkDTO {
-  return createNetworkDTO(networkDAO.code, networkDAO.name, networkDAO.code);
+  return createNetworkDTO(networkDAO.code, networkDAO.name, networkDAO.code, networkDAO.gateways);
 }
