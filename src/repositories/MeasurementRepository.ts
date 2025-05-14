@@ -11,16 +11,20 @@ import { isOutlier } from "@services/isOutlierService";
 
 export class MeasurementRepository {
     private repo : Repository<MeasurementDAO>;
+    private sensorRepository: SensorRepository;
+    private gatewayRepository: GatewayRepository;
     constructor() {
         this.repo = AppDataSource.getRepository(MeasurementDAO);
+        this.sensorRepository = new SensorRepository();
+        this.gatewayRepository = new GatewayRepository();
     }
 
     async storeMeasurement(sensorMac:string,value?:number, createdAt?:Date
     ): Promise<MeasurementDAO> {
         //const sensor= await this.sensorRepository.getSensorByMac(networkCode,gatewayMac,sensorMac);
         //secondo il sensorRepository di edo: e tolgo gli altri parametri
-        const sensorRepository = new SensorRepository();
-        const sensor= await sensorRepository.getSensorByMac(sensorMac);
+        
+        const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
         const measurements=await this.getAllMeasurementsOfSensor(sensor.id);
         let outlier=false;
         if(measurements.length!==0){
@@ -76,9 +80,9 @@ export class MeasurementRepository {
         
         const gateways=await this.gatewayRepository.getGatewaysByNetworkCode(networkCode);
         let sensors: SensorDAO[] = [];
-        const sensorRepository = new SensorRepository();
+        
         for (const gateway of gateways) {
-            const sensorsOfGateway = await sensorRepository.getAllSensorsByGateway(gateway.macAddress);
+            const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
             //const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
             sensors = sensors.concat(sensorsOfGateway);
         }
@@ -122,9 +126,9 @@ export class MeasurementRepository {
         const gateways=await this.gatewayRepository.getGatewaysByNetworkCode(networkCode);
         
         let sensors: SensorDAO[] = [];
-        const sensorRepository = new SensorRepository();
+        
         for (const gateway of gateways) {
-            const sensorsOfGateway =await sensorRepository.getAllSensorsByGateway(gateway.macAddress);
+            const sensorsOfGateway =await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
             //const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
 
             sensors = sensors.concat(sensorsOfGateway);
@@ -166,8 +170,7 @@ export class MeasurementRepository {
 
     async getMeasurementsBySensorMac(sensorMac:string,startDate?:string,endDate?:string): Promise<MeasurementDAO[]> {
         //devo convertire la data in UTC??
-        const sensorRepository = new SensorRepository();
-       const sensor= await sensorRepository.getSensorByMac(sensorMac);
+       const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
         // const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
 
         const whereClause: any = {
@@ -194,8 +197,8 @@ export class MeasurementRepository {
 
     async getOutliersBySensorMac(sensorMac:string,startDate?:string,endDate?:string): Promise<MeasurementDAO[]> {
         //devo convertire la data in UTC??
-        const sensorRepository = new SensorRepository();
-        const sensor= await sensorRepository.getSensorByMac(sensorMac);
+        
+        const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
         // const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
 
         const whereClause: any = {
