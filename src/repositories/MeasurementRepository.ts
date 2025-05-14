@@ -1,8 +1,8 @@
 import { AppDataSource } from "@database";
 import { MeasurementDAO } from "@models/dao/MeasurementDAO";
 import { Between, In, Repository } from "typeorm";
-import { sensorRepository } from "@repositories/SensorRepository";
-import { gatewayRepository } from "@repositories/GatewayRepository";
+import { SensorRepository } from "@repositories/SensorRepository";
+import { GatewayRepository } from "@repositories/GatewayRepository";
 import { SensorDAO } from "@models/dao/SensorDAO";
 import { parseISODateParamToUTC } from "@utils";
 import { computeMeasurementsStats } from "@services/statsService";
@@ -19,7 +19,8 @@ export class MeasurementRepository {
     ): Promise<MeasurementDAO> {
         //const sensor= await this.sensorRepository.getSensorByMac(networkCode,gatewayMac,sensorMac);
         //secondo il sensorRepository di edo: e tolgo gli altri parametri
-        const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
+        const sensorRepository = new SensorRepository();
+        const sensor= await sensorRepository.getSensorByMac(sensorMac);
         const measurements=await this.getAllMeasurementsOfSensor(sensor.id);
         let outlier=false;
         if(measurements.length!==0){
@@ -40,15 +41,15 @@ export class MeasurementRepository {
         //devo convertire la data in UTC??
         const timeStamp=parseISODateParamToUTC(createdAt ?? new Date());
         return this.repo.save({
-                createdAt: timeStamp,
-                value: value? value : 0,
+                createdAt: timeStamp,  
+                value: value?? 0,
                 isOutlier: outlier,
-                sensor: sensor
-            })         
+                sensor: Promise.resolve(sensor)
+        })         
         
     }
 
-    async getAllMeasurementsOfSensor(sensorId:string): 
+    async getAllMeasurementsOfSensor(sensorId:number): 
     Promise<MeasurementDAO[]> {
           
         const whereClause: any = {
@@ -75,9 +76,9 @@ export class MeasurementRepository {
         
         const gateways=await this.gatewayRepository.getGatewaysByNetworkCode(networkCode);
         let sensors: SensorDAO[] = [];
-        
+        const sensorRepository = new SensorRepository();
         for (const gateway of gateways) {
-            const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
+            const sensorsOfGateway = await sensorRepository.getAllSensorsByGateway(gateway.macAddress);
             //const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
             sensors = sensors.concat(sensorsOfGateway);
         }
@@ -121,9 +122,9 @@ export class MeasurementRepository {
         const gateways=await this.gatewayRepository.getGatewaysByNetworkCode(networkCode);
         
         let sensors: SensorDAO[] = [];
-
+        const sensorRepository = new SensorRepository();
         for (const gateway of gateways) {
-            const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
+            const sensorsOfGateway =await sensorRepository.getAllSensorsByGateway(gateway.macAddress);
             //const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
 
             sensors = sensors.concat(sensorsOfGateway);
@@ -165,7 +166,8 @@ export class MeasurementRepository {
 
     async getMeasurementsBySensorMac(sensorMac:string,startDate?:string,endDate?:string): Promise<MeasurementDAO[]> {
         //devo convertire la data in UTC??
-       const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
+        const sensorRepository = new SensorRepository();
+       const sensor= await sensorRepository.getSensorByMac(sensorMac);
         // const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
 
         const whereClause: any = {
@@ -194,7 +196,8 @@ export class MeasurementRepository {
         //devo convertire la data in UTC??
         const startDateUTC = parseISODateParamToUTC(startDate);
         const endDateUTC = parseISODateParamToUTC(endDate);
-        const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
+        const sensorRepository = new SensorRepository();
+        const sensor= await sensorRepository.getSensorByMac(sensorMac);
         // const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
 
         const whereClause: any = {
