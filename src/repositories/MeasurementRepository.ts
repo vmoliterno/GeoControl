@@ -194,8 +194,6 @@ export class MeasurementRepository {
 
     async getOutliersBySensorMac(sensorMac:string,startDate?:string,endDate?:string): Promise<MeasurementDAO[]> {
         //devo convertire la data in UTC??
-        const startDateUTC = parseISODateParamToUTC(startDate);
-        const endDateUTC = parseISODateParamToUTC(endDate);
         const sensorRepository = new SensorRepository();
         const sensor= await sensorRepository.getSensorByMac(sensorMac);
         // const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
