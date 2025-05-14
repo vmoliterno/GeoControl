@@ -6,13 +6,13 @@ import { UserDAO } from "@models/dao/UserDAO";
 import { Sensor as SensorDTO } from "@dto/Sensor";
 import { SensorDAO } from "@models/dao/SensorDAO";
 import { ErrorDTO } from "@models/dto/ErrorDTO";
-import { Gateway as GatewayDTO } from "@models/dto/Gateway";
 import { UserType } from "@models/UserType";
-import { GatewayDAO } from "@models/dao/GatewayDAO";
 import { Measurement as MeasurementDTO } from "@dto/Measurement";
 import { MeasurementDAO } from "@models/dao/MeasurementDAO";
 import { Measurements as MeasurementsDTO } from "@dto/Measurements";
 import { Stats as StatsDTO } from "@dto/Stats";
+import { GatewayDAO } from "@models/dao/GatewayDAO";  
+import { Gateway as GatewayDTO } from "@dto/Gateway";
 
 export function createErrorDTO(
   code: number,
@@ -22,13 +22,13 @@ export function createErrorDTO(
   return removeNullAttributes({
     code,
     name,
-    message
+    message,
   }) as ErrorDTO;
 }
 
 export function createTokenDTO(token: string): TokenDTO {
   return removeNullAttributes({
-    token: token
+    token: token,
   }) as TokenDTO;
 }
 
@@ -40,7 +40,7 @@ export function createUserDTO(
   return removeNullAttributes({
     username,
     type,
-    password
+    password,
   }) as UserDTO;
 }
 
@@ -103,6 +103,29 @@ export function mapNetworkDAOToDTO(networkDAO: NetworkDAO): NetworkDTO {
   return createNetworkDTO(networkDAO.code, networkDAO.name, networkDAO.code, networkDAO.gateways);
 }
 
+export function createGatewayDTO(
+  macAddress?: string,
+  name?: string,
+  description?: string,
+  sensors?: Array<any>
+): any {
+  return removeNullAttributes({
+    macAddress,
+    name,
+    description,
+    sensors,
+  });
+}
+
+export function mapGatewayDAOToDTO(gatewayDAO: GatewayDAO): GatewayDTO {
+  return createGatewayDTO(
+    gatewayDAO.macAddress,
+    gatewayDAO.name,
+    gatewayDAO.description,
+    gatewayDAO.sensors
+  );
+}
+
 function createMeasurmentDTO(
   createdAt: Date,
   value: number,
@@ -111,7 +134,7 @@ function createMeasurmentDTO(
   return removeNullAttributes({
     createdAt,
     value,
-    isOutlier
+    isOutlier,
   }) as MeasurementDTO;
 }
 
@@ -123,25 +146,35 @@ function createMeasurmentsDTO(
   return removeNullAttributes({
     sensorMacAddress,
     stats,
-    measurments
+    measurments,
   }) as MeasurementsDTO;
 }
 
 function mapMeasurmentDAOToDTO(measurement: MeasurementDAO): MeasurementDTO {
-  return createMeasurmentDTO(measurement.createdAt,measurement.value,measurement.isOutlier);
+  return createMeasurmentDTO(
+    measurement.createdAt,
+    measurement.value,
+    measurement.isOutlier
+  );
 }
 
 //devo mettere l'async perche' il measurement.sensor e' una promise
 //e quindi devo aspettare che venga risolta per ottenere il macAddress
-export async function mapMeasurementsToDTO(sensorMac:string,measurements:MeasurementDAO[],stats:StatsDTO):Promise<MeasurementsDTO>{
-  if(measurements.length===0){
+export async function mapMeasurementsToDTO(
+  sensorMac: string,
+  measurements: MeasurementDAO[],
+  stats: StatsDTO
+): Promise<MeasurementsDTO> {
+  if (measurements.length === 0) {
     return {
       sensorMacAddress: sensorMac,
       stats: undefined,
-      measurements: []
-    }
+      measurements: [],
+    };
   }
-  const mappedMeasurements=measurements.map((measurement) => mapMeasurmentDAOToDTO(measurement));
-  
-  return createMeasurmentsDTO(sensorMac,stats,mappedMeasurements);
+  const mappedMeasurements = measurements.map((measurement) =>
+    mapMeasurmentDAOToDTO(measurement)
+  );
+
+  return createMeasurmentsDTO(sensorMac, stats, mappedMeasurements);
 }

@@ -77,7 +77,7 @@ export class MeasurementRepository {
      Promise<MeasurementDAO[]> {
         //devo convertire la data in UTC??
         
-        const gateways=await this.gatewayRepository.getGatewaysByNetworkCode(networkCode);
+        const gateways=await this.gatewayRepository.getAllGatewaysByNetwork(networkCode);
         let sensors: SensorDAO[] = [];
         
         for (const gateway of gateways) {
@@ -122,7 +122,7 @@ export class MeasurementRepository {
     Promise<MeasurementDAO[]> {
         //devo convertire la data in UTC??
         
-        const gateways=await this.gatewayRepository.getGatewaysByNetworkCode(networkCode);
+        const gateways=await this.gatewayRepository.getAllGatewaysByNetwork(networkCode);
         
         let sensors: SensorDAO[] = [];
         
