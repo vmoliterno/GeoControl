@@ -62,7 +62,7 @@ export class SensorRepository {
         );
     }
 
-    //macAddress is needed to find whic sensor update
+    //macAddress is needed to find which sensor update
     async updateSensor(
         macAddress: string,
         newMacAddress?: string,
