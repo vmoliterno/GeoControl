@@ -1,59 +1,129 @@
 import { CONFIG } from "@config";
+import { getMeasurementsByNetworkCode, getMeasurementsBySensorMac, getOutliersByNetworkCode,
+   getOutliersBySensorMac, getStatsByNetworkCode, getStatsBySensorMac,
+    storeMeasurement } from "@controllers/measurementController";
+import { authenticateUser } from "@middlewares/authMiddleware";
 import AppError from "@models/errors/AppError";
+import { UserType } from "@models/UserType";
 import { Router } from "express";
+
 
 const router = Router();
 
 // Store a measurement for a sensor (Admin & Operator)
 router.post(
   CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/measurements",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
+  authenticateUser([UserType.Admin, UserType.Operator]),
+  async (req, res, next) => {
+    //throw new AppError("Method not implemented", 500);
+    try{
+      const input = req.body;
+      await storeMeasurement(req.params.sensorMac, input[0].value as number,
+        input[0].createdAt as string);
+      res.status(201).send();
+    }
+    catch (error) {
+      next(error);
+    }
   }
 );
 
 // Retrieve measurements for a specific sensor
 router.get(
   CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/measurements",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
+  async (req, res, next) => {
+    //throw new AppError("Method not implemented", 500);
+    try{
+      res.status(200).json(
+        await getMeasurementsBySensorMac(req.params.sensorMac, req.query.startDate as string,
+           req.query.endDate as string)
+        );
+    }
+    catch (error) {
+      next(error);
+    }
   }
 );
 
 // Retrieve statistics for a specific sensor
-router.get(CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/stats", (req, res, next) => {
-  throw new AppError("Method not implemented", 500);
+router.get(CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/stats", async (req, res, next) => {
+  //throw new AppError("Method not implemented", 500);
+  try{
+    res.status(200).json(
+      await getStatsBySensorMac(req.params.sensorMac, req.query.startDate as string,
+         req.query.endDate as string)
+      );
+  }
+  catch (error) {
+    next(error);
+  }
 });
 
 // Retrieve only outliers for a specific sensor
 router.get(
   CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/outliers",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
+  async (req, res, next) => {
+    //throw new AppError("Method not implemented", 500);
+    try{
+      res.status(200).json(
+        await getOutliersBySensorMac(req.params.sensorMac, req.query.startDate as string,
+           req.query.endDate as string)
+        );
+    }
+    catch (error) {
+      next(error);
+    }
   }
 );
 
 // Retrieve measurements for a set of sensors of a specific network
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/measurements",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
+  async(req, res, next) => {
+    //throw new AppError("Method not implemented", 500);
+    try{
+      res.status(200).json(
+        await getMeasurementsByNetworkCode(req.params.networkCode, req.query.startDate as string,
+           req.query.endDate as string,req.query.sensorMacs as string[])
+        );
+    }
+    catch (error) {
+      next(error);
+    }
   }
 );
 
 // Retrieve statistics for a set of sensors of a specific network
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/stats",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
+  async (req, res, next) => {
+    //throw new AppError("Method not implemented", 500);
+    try{
+      res.status(200).json(
+        await getStatsByNetworkCode(req.params.networkCode, req.query.startDate as string,
+           req.query.endDate as string,req.query.sensorMacs as string[])
+        );
+    }
+    catch (error) {
+      next(error);
+    }
   }
 );
 
 // Retrieve only outliers for a set of sensors of a specific network
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/outliers",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
+  async (req, res, next) => {
+    //throw new AppError("Method not implemented", 500);
+    try{
+      res.status(200).json(
+        await getOutliersByNetworkCode(req.params.networkCode, req.query.startDate as string,
+           req.query.endDate as string,req.query.sensorMacs as string[])
+        );
+    }
+    catch (error) {
+      next(error);
+    }
   }
 );
 

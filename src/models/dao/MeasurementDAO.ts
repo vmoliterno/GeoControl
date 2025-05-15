@@ -1,4 +1,4 @@
-import { Entity, PrimaryColumn, Column, PrimaryGeneratedColumn, ManyToOne } from "typeorm";
+import { Entity, PrimaryColumn, Column, PrimaryGeneratedColumn, ManyToOne, JoinColumn } from "typeorm";
 import { SensorDAO } from "@models/dao/SensorDAO";
 
 
@@ -19,6 +19,7 @@ export class MeasurementDAO {
     @ManyToOne(() => SensorDAO, (sensor) => sensor.measurements,{
         lazy: true
     })
+    @JoinColumn({ name: "sensorId" })
     sensor : Promise<SensorDAO>;
 
 }

@@ -86,7 +86,7 @@ export async function getOutliersByNetworkCode(networkCode:string,startDate?:str
     return result;
 }
 
-export async function storeMeasurement(sensorMac:string,value?:number, createdAt?:Date
+export async function storeMeasurement(sensorMac:string,value?:number, createdAt?:string
 ): Promise<void> {
     const measurementRepo = new MeasurementRepository();
     await measurementRepo.storeMeasurement(sensorMac,value,createdAt);

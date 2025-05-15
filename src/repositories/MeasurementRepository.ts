@@ -18,17 +18,17 @@ export class MeasurementRepository {
         this.gatewayRepository = new GatewayRepository();
     }
 
-    async storeMeasurement(sensorMac:string,value?:number, createdAt?:Date
+    async storeMeasurement(sensorMac:string,value?:number, createdAt?:string
     ): Promise<MeasurementDAO> {
         //const sensor= await this.sensorRepository.getSensorByMac(networkCode,gatewayMac,sensorMac);
         //secondo il sensorRepository di edo: e tolgo gli altri parametri
         
         const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
-        const measurements=await this.getAllMeasurementsOfSensor(sensor.id);
+        const measurements=await this.getAllMeasurementsOfSensor(sensorMac);
         let outlier=false;
         if(measurements.length!==0){
             //controllo se il valore è outlier
-            const stats:StatsDTO=computeMeasurementsStats(measurements);
+            const stats:StatsDTO=computeMeasurementsStats(measurements,value);
             outlier= isOutlier(value,stats);
         
             //devo ricontrollare ad ogni inserimento se il valore è outlier
@@ -42,21 +42,23 @@ export class MeasurementRepository {
         }
         
         //devo convertire la data in UTC??
-        const timeStamp=parseISODateParamToUTC(createdAt ?? new Date());
+        //const timeStamp=parseISODateParamToUTC(createdAt ?? new Date());
+        const timeStamp = createdAt ? parseISODateParamToUTC(createdAt) : new Date();
         return this.repo.save({
-                createdAt: timeStamp,  
-                value: value?? 0,
+                createdAt: timeStamp,
+                value: value ?? 0,
                 isOutlier: outlier,
                 sensor: Promise.resolve(sensor)
-        })         
-        
+        });
     }
 
-    async getAllMeasurementsOfSensor(sensorId:number): 
+    async getAllMeasurementsOfSensor(sensorMac:string):
     Promise<MeasurementDAO[]> {
-          
+
         const whereClause: any = {
-            sensor: sensorId,
+            sensor: {
+                macAddress: sensorMac,
+            },
         };
         
         const measurements = await this.repo.find({

@@ -2,8 +2,11 @@ import { MeasurementDAO } from "@models/dao/MeasurementDAO";
 import { Stats as StatsDTO } from "@models/dto/Stats";
 
 
-export function computeMeasurementsStats(measurements:MeasurementDAO[]):StatsDTO{
+export function computeMeasurementsStats(measurements:MeasurementDAO[],value?:number):StatsDTO{
     const values= measurements.map((measurement) => measurement.value);
+    if(value!==undefined && value!==null){
+        values.push(value);
+    }
     const n=values.length;
 
     if(n===0){
