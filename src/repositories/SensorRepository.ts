@@ -43,15 +43,18 @@ export class SensorRepository {
 
         //mi serve la funzione per prendere l'id del gateway dal MAC
         const gateway = await this.gatewayRepo.getGatewayByMac(gatewayMac);
+        console.log("gateway trovato:",gateway.id);
 
-        return this.repo.save({
-            macAddress: macAddress,
-            gateway: Promise.resolve(gateway),
-            name: name || undefined,
-            description: description || undefined,
-            variable: variable || undefined,
-            unit: unit || undefined, 
-        });
+        const sensor = new SensorDAO();
+
+        sensor.macAddress = macAddress;
+        sensor.gateway = gateway;
+        sensor.name = name || undefined;
+        sensor.description = description || undefined;
+        sensor.variable = variable || undefined;
+        sensor.unit = unit || undefined;
+        
+        return await this.repo.save(sensor);
     }
 
     async getSensorByMac(macAddress: string): Promise<SensorDAO> {
