@@ -15,6 +15,8 @@ export class SensorRepository {
     }
 
     async getAllSensorsByGateway(gatewayMac: string): Promise<SensorDAO[]> {
+        await this.gatewayRepo.getGatewayByMac(gatewayMac);
+
         return this.repo.find({
             relations: {
                 gateway: true,    
@@ -81,18 +83,24 @@ export class SensorRepository {
             `Sensor with macAddress '${macAddress}' not found`
         );
 
-        if(sensor !== undefined){
-            await this.repo.update(
-                sensor.id,
-                {
-                macAddress: newMacAddress || sensor.macAddress,
-                name: name || sensor.name,
-                description: description || sensor.description,
-                variable: variable || sensor.variable,
-                unit: unit || sensor.unit
-                }
+        if(newMacAddress){
+            throwConflictIfFound(
+                await this.repo.find({ where: { macAddress: newMacAddress } }),
+                () => true,
+                `Sensor with macAddress '${newMacAddress}' already exists`
             );
         }
+
+        await this.repo.update(
+            sensor.id,
+            {
+            macAddress: newMacAddress || sensor.macAddress,
+            name: name || sensor.name,
+            description: description || sensor.description,
+            variable: variable || sensor.variable,
+            unit: unit || sensor.unit
+            }
+        );
         
     }
 
