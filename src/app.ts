@@ -17,6 +17,8 @@ export const app = express();
 app.use(express.json());
 app.use(cors());
 
+app.use(dataValidator);
+
 app.use(
   CONFIG.ROUTES.V1_SWAGGER,
   swaggerUi.serve,
@@ -30,6 +32,5 @@ app.use(CONFIG.ROUTES.V1_GATEWAYS, gatewayRouter);
 app.use(CONFIG.ROUTES.V1_SENSORS, sensorRouter);
 app.use(measurementRouter);
 
-app.use(dataValidator);
 //This must always be the last middleware added
 app.use(errorHandler);
