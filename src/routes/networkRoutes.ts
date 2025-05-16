@@ -1,4 +1,4 @@
-import { createNetwork, getAllNetworks, getNetworkByCode } from "@controllers/networkController";
+import { createNetwork, getAllNetworks, getNetworkByCode, updateNetwork } from "@controllers/networkController";
 import { authenticateUser } from "@middlewares/authMiddleware";
 import { UserType } from "@models/UserType";
 import { NetworkFromJSON } from "@models/dto/Network";
@@ -52,6 +52,17 @@ router.get("/:networkCode", (req, res, next) => {
 });
 */
 // Update a network (Admin & Operator)
+router.patch(
+  "/:networkCode",
+  authenticateUser([UserType.Admin, UserType.Operator]),
+  async (req, res, next) => {
+    try {
+      res.status(204).json(await updateNetwork(req.params.networkCode));
+    } catch (error) {
+      next(error);
+    }
+  }
+);
 /*
 router.patch("/:networkCode", (req, res, next) => {
   throw new AppError("Method not implemented", 500);
