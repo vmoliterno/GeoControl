@@ -2,6 +2,7 @@ import { AppDataSource } from "@database";
 import { Repository } from "typeorm";
 import { NetworkDAO } from "@dao/NetworkDAO";
 import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
+import { GatewayDAO } from "@models/dao/GatewayDAO";
 
 
 export class NetworkRepository {
@@ -20,7 +21,8 @@ export class NetworkRepository {
     async createNetwork(
         code: string,
         name?: string,
-        description?: string
+        description?: string,
+        gateways?: GatewayDAO[]
     ): Promise<NetworkDAO> {
         throwConflictIfFound(
           await this.repo.find({ where: { code } }),
@@ -31,7 +33,8 @@ export class NetworkRepository {
         return this.repo.save({
             code: code,
             name: name || undefined,
-            description: description || undefined
+            description: description || undefined,
+            gateways: gateways || undefined
         });
     }
 
