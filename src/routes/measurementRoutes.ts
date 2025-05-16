@@ -18,8 +18,10 @@ router.post(
     //throw new AppError("Method not implemented", 500);
     try{
       const input = req.body;
-      await storeMeasurement(req.params.sensorMac, input[0].value as number,
-        input[0].createdAt as string);
+      for(const entry of input){
+      await storeMeasurement(req.params.sensorMac, entry.value as number,
+        entry.createdAt as string);
+      }
       res.status(201).send();
     }
     catch (error) {

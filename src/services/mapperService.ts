@@ -169,7 +169,7 @@ export async function mapMeasurementsToDTO(
     return {
       sensorMacAddress: sensorMac,
       stats: undefined,
-      measurements: [],
+      measurements: undefined,
     };
   }
   const mappedMeasurements = measurements.map((measurement) =>

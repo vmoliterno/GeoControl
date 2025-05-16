@@ -17,9 +17,9 @@ export class MeasurementDAO {
     
 
     @ManyToOne(() => SensorDAO, (sensor) => sensor.measurements,{
-        lazy: true
+        //lazy: true
     })
     @JoinColumn({ name: "sensorId" })
-    sensor : Promise<SensorDAO>;
+    sensor : SensorDAO;
 
 }

@@ -11,22 +11,12 @@ export async function getMeasurementsByNetworkCode(networkCode:string,startDate?
     const measurementRepo = new MeasurementRepository();
     const measurements=await measurementRepo.getMeasurementsByNetworkCode(networkCode,startDate,endDate,sensorMacs);
 
-    const sensorsMeasurements: Record<string, MeasurementDAO[]> = {};
-
-    for (const m of measurements) {
-        const mac = await m.sensor.then((sensor) => sensor.macAddress);
-        if (!sensorsMeasurements[mac]) {
-            sensorsMeasurements[mac] = [];
-        }
-        sensorsMeasurements[mac].push(m);
-    }
-
     // Mappatura in MeasurementsDTO[]
     const result: MeasurementsDTO[] = [];
-    for (const mac in sensorsMeasurements) {
-        const sensorMeasurements = sensorsMeasurements[mac];
-        const stats = computeMeasurementsStats(sensorMeasurements);
-        const measurements = await mapMeasurementsToDTO(mac,sensorMeasurements, stats);
+    for (const m of measurements) {
+        //const sensorMeasurements = sensorsMeasurements[mac];
+        const stats = computeMeasurementsStats(m.measurements);
+        const measurements = await mapMeasurementsToDTO(m.sensorMacs,m.measurements, stats);
         result.push(measurements);
     }
 
@@ -38,24 +28,13 @@ export async function getStatsByNetworkCode(networkCode:string,startDate?:string
  Promise<{sensorMac:string,stats:StatsDTO}[]> {
     const measurementRepo = new MeasurementRepository();
     const measurements=await measurementRepo.getMeasurementsByNetworkCode(networkCode,startDate,endDate,sensorMacs);
-
-    const sensorsMeasurements: Record<string, MeasurementDAO[]> = {};
-
-    for (const m of measurements) {
-        const mac = await m.sensor.then((sensor) => sensor.macAddress);
-        if (!sensorsMeasurements[mac]) {
-            sensorsMeasurements[mac] = [];
-        }
-        sensorsMeasurements[mac].push(m);
-    }
-
     
     // Mappatura in StatsDTO[]
     const result: {sensorMac:string, stats:StatsDTO}[] = [];
-    for (const mac in sensorsMeasurements) {
-        const sensorMeasurements = sensorsMeasurements[mac];
-        const stats = computeMeasurementsStats(sensorMeasurements);
-        result.push({sensorMac:mac,stats:stats});
+    for (const m of measurements) {
+        //const sensorMeasurements = sensorsMeasurements[mac];
+        const stats = computeMeasurementsStats(m.measurements);
+        result.push({sensorMac:m.sensorMacs,stats:stats});
     }
 
   return result;
@@ -64,22 +43,16 @@ export async function getStatsByNetworkCode(networkCode:string,startDate?:string
 export async function getOutliersByNetworkCode(networkCode:string,startDate?:string,endDate?:string,
     sensorMacs?:string[]):Promise<MeasurementsDTO[]> {
     const measurementRepo = new MeasurementRepository();
-    const measurements=await measurementRepo.getOutliersByNetworkCode(networkCode,startDate,endDate,sensorMacs);
-    const sensorsMeasurements: Record<string, MeasurementDAO[]> = {};
-    for (const m of measurements) {
-        const mac = await m.sensor.then((sensor) => sensor.macAddress);
-        if (!sensorsMeasurements[mac]) {
-            sensorsMeasurements[mac] = [];
-        }
-        sensorsMeasurements[mac].push(m);
-    }
-
+    //const measurements=await measurementRepo.getOutliersByNetworkCode(networkCode,startDate,endDate,sensorMacs);
+    const measurements=await measurementRepo.getMeasurementsByNetworkCode(networkCode,startDate,endDate,sensorMacs);
+    
     // Mappatura in MeasurementsDTO[]
-    const result: MeasurementsDTO[] = [];
-    for (const mac in sensorsMeasurements) {
-        const sensorMeasurements = sensorsMeasurements[mac];
-        const stats = computeMeasurementsStats(sensorMeasurements);
-        const measurements = await mapMeasurementsToDTO(mac,sensorMeasurements, stats);
+    const result: MeasurementsDTO[]=[];
+    for (const m of measurements) {
+        //const sensorMeasurements = sensorsMeasurements[mac];
+        const outliers=m.measurements.filter(m=>m.isOutlier);
+        const stats = computeMeasurementsStats(m.measurements);
+        const measurements = await mapMeasurementsToDTO(m.sensorMacs,outliers, stats);
         result.push(measurements);
     }
 
@@ -110,7 +83,9 @@ export async function getStatsBySensorMac(sensorMac:string,startDate?:string,end
 export async function getOutliersBySensorMac(sensorMac:string,startDate?:string,endDate?:string):
     Promise<MeasurementsDTO> {
         const measurementRepo = new MeasurementRepository();
-        const measurements=await measurementRepo.getOutliersBySensorMac(sensorMac,startDate,endDate)
+        //const measurements=await measurementRepo.getOutliersBySensorMac(sensorMac,startDate,endDate)
+        const measurements=await measurementRepo.getMeasurementsBySensorMac(sensorMac,startDate,endDate)
         const stats:StatsDTO=computeMeasurementsStats(measurements);
-        return mapMeasurementsToDTO(sensorMac,measurements,stats);
+        const outliers=measurements.filter(m=>m.isOutlier);
+        return mapMeasurementsToDTO(sensorMac,outliers,stats);
     }
