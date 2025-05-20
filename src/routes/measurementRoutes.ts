@@ -19,8 +19,8 @@ router.post(
     try{
       const input = req.body;
       for(const entry of input){
-      await storeMeasurement(req.params.sensorMac, entry.value as number,
-        entry.createdAt as string);
+      await storeMeasurement(req.params.networkCode,req.params.gatewayMac,req.params.sensorMac,
+         entry.value as number,entry.createdAt as string);
       }
       res.status(201).send();
     }
@@ -38,8 +38,8 @@ router.get(
     //throw new AppError("Method not implemented", 500);
     try{
       res.status(200).json(
-        await getMeasurementsBySensorMac(req.params.sensorMac, req.query.startDate as string,
-           req.query.endDate as string)
+        await getMeasurementsBySensorMac(req.params.networkCode,req.params.gatewayMac,req.params.sensorMac, 
+          req.query.startDate as string,req.query.endDate as string)
         );
     }
     catch (error) {
@@ -55,8 +55,8 @@ router.get(CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/stats",
   //throw new AppError("Method not implemented", 500);
   try{
     res.status(200).json(
-      await getStatsBySensorMac(req.params.sensorMac, req.query.startDate as string,
-         req.query.endDate as string)
+      await getStatsBySensorMac(req.params.networkCode,req.params.gatewayMac,req.params.sensorMac,
+         req.query.startDate as string,req.query.endDate as string)
       );
   }
   catch (error) {
@@ -72,8 +72,8 @@ router.get(
     //throw new AppError("Method not implemented", 500);
     try{
       res.status(200).json(
-        await getOutliersBySensorMac(req.params.sensorMac, req.query.startDate as string,
-           req.query.endDate as string)
+        await getOutliersBySensorMac(req.params.networkCode,req.params.gatewayMac,req.params.sensorMac,
+           req.query.startDate as string,req.query.endDate as string)
         );
     }
     catch (error) {

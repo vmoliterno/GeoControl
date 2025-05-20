@@ -59,32 +59,38 @@ export async function getOutliersByNetworkCode(networkCode:string,startDate?:str
     return result;
 }
 
-export async function storeMeasurement(sensorMac:string,value?:number, createdAt?:string
+export async function storeMeasurement(networkCode:string,gatewayMac:string,sensorMac:string,value?:number, createdAt?:string
 ): Promise<void> {
     const measurementRepo = new MeasurementRepository();
-    await measurementRepo.storeMeasurement(sensorMac,value,createdAt);
+    await measurementRepo.storeMeasurement(networkCode,gatewayMac,sensorMac,value,createdAt);
 }
 
-export async function getMeasurementsBySensorMac(sensorMac:string,startDate?:string,endDate?:string):
+export async function getMeasurementsBySensorMac(networkCode:string,gatewayMac:string,sensorMac:string,
+    startDate?:string,endDate?:string):
  Promise<MeasurementsDTO> {
     const measurementRepo = new MeasurementRepository();
-    const measurements=await measurementRepo.getMeasurementsBySensorMac(sensorMac,startDate,endDate)
+    const measurements=await measurementRepo.getMeasurementsBySensorMac(networkCode,gatewayMac,
+        sensorMac,startDate,endDate)
     const stats:StatsDTO=computeMeasurementsStats(measurements);
     return mapMeasurementsToDTO(sensorMac,measurements,stats);
 }
 
-export async function getStatsBySensorMac(sensorMac:string,startDate?:string,endDate?:string):
+export async function getStatsBySensorMac(networkCode:string,gatewayMac:string,sensorMac:string,
+    startDate?:string,endDate?:string):
  Promise<StatsDTO> {
     const measurementRepo = new MeasurementRepository();
-    const measurements=await measurementRepo.getMeasurementsBySensorMac(sensorMac,startDate,endDate)
+    const measurements=await measurementRepo.getMeasurementsBySensorMac(networkCode,gatewayMac,sensorMac,
+        startDate,endDate)
     return computeMeasurementsStats(measurements);
 }
 
-export async function getOutliersBySensorMac(sensorMac:string,startDate?:string,endDate?:string):
+export async function getOutliersBySensorMac(networkCode:string,gatewayMac:string,sensorMac:string,
+    startDate?:string,endDate?:string):
     Promise<MeasurementsDTO> {
         const measurementRepo = new MeasurementRepository();
         //const measurements=await measurementRepo.getOutliersBySensorMac(sensorMac,startDate,endDate)
-        const measurements=await measurementRepo.getMeasurementsBySensorMac(sensorMac,startDate,endDate)
+        const measurements=await measurementRepo.getMeasurementsBySensorMac(networkCode,gatewayMac,sensorMac,
+            startDate,endDate)
         const stats:StatsDTO=computeMeasurementsStats(measurements);
         const outliers=measurements.filter(m=>m.isOutlier);
         return mapMeasurementsToDTO(sensorMac,outliers,stats);

@@ -21,12 +21,14 @@ export class MeasurementRepository {
         this.networkRepository=new NetworkRepository();
     }
 
-    async storeMeasurement(sensorMac:string,value?:number, createdAt?:string
+    async storeMeasurement(networkCode:string,gatewayMac:string,sensorMac:string,value?:number,
+         createdAt?:string
     ): Promise<MeasurementDAO> {
-               
+        const network=await this.networkRepository.getNetworkByCode(networkCode);
+        const gateway=await this.gatewayRepository.getGatewayByMac(gatewayMac);       
         const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
         //const measurements=await this.getAllMeasurementsOfSensor(sensorMac);
-        const measurements=await this.getMeasurementsBySensorMac(sensorMac);
+        const measurements=await this.getMeasurementsBySensorMac(networkCode,gatewayMac,sensorMac);
         let outlier=false;
         if(measurements.length!==0){
             //controllo se il valore è outlier
@@ -166,7 +168,9 @@ export class MeasurementRepository {
         return result;
     }
 
-    async getMeasurementsBySensorMac(sensorMac:string,startDate?:string,endDate?:string): Promise<MeasurementDAO[]> {
+    async getMeasurementsBySensorMac(networkCode:string,gatewayMac:string,sensorMac:string,startDate?:string,endDate?:string): Promise<MeasurementDAO[]> {
+        const network=await this.networkRepository.getNetworkByCode(networkCode);
+        const gateway=await this.gatewayRepository.getGatewayByMac(gatewayMac);
         const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
         const whereClause: any = {
             sensor:{
@@ -190,8 +194,9 @@ export class MeasurementRepository {
         return measurements;
     }
 
-    async getOutliersBySensorMac(sensorMac:string,startDate?:string,endDate?:string): Promise<MeasurementDAO[]> {
-        
+    async getOutliersBySensorMac(networkCode:string,gatewayMac:string,sensorMac:string,startDate?:string,endDate?:string): Promise<MeasurementDAO[]> {
+        const network=await this.networkRepository.getNetworkByCode(networkCode);
+        const gateway=await this.gatewayRepository.getGatewayByMac(gatewayMac);
         const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
         const whereClause: any = {
             sensor:{
