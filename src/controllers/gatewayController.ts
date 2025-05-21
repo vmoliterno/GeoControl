@@ -2,7 +2,6 @@ import { Gateway as GatewayDTO } from "@dto/Gateway";
 import { GatewayRepository } from "@repositories/GatewayRepository";
 import { NetworkRepository } from "@repositories/NetworkRepository";
 import { mapGatewayDAOToDTO } from "@services/mapperService";
-import { NotFound } from "express-openapi-validator/dist/openapi.validator";
 
 /**
  * Retrieves all gateways associated with a given network code.
@@ -14,10 +13,7 @@ export async function getAllGatewaysByNetwork(
   networkCode: string
 ): Promise<GatewayDTO[]> {
   const networkRepo = new NetworkRepository();
-  const network = await networkRepo.getNetworkByCode(networkCode);
-  if (!network) {
-    throw new Error(`Network with code '${networkCode}' not found`);
-  }
+  await networkRepo.getNetworkByCode(networkCode);
   const gatewayRepo = new GatewayRepository();
   return (await gatewayRepo.getAllGatewaysByNetwork(networkCode)).map(
     mapGatewayDAOToDTO
@@ -35,10 +31,7 @@ export async function getGateway(
   gatewayMac: string
 ): Promise<GatewayDTO> {
   const networkRepo = new NetworkRepository();
-  const network = await networkRepo.getNetworkByCode(networkCode);
-  if (!network) {
-    throw new Error(`Network with code '${networkCode}' not found`);
-  }
+  await networkRepo.getNetworkByCode(networkCode);
   const gatewayRepo = new GatewayRepository();
   const gateway = await gatewayRepo.getGatewayByMac(networkCode, gatewayMac);
   return mapGatewayDAOToDTO(gateway);
@@ -56,10 +49,7 @@ export async function createGateway(
   gatewayDto: GatewayDTO
 ): Promise<GatewayDTO> {
   const networkRepo = new NetworkRepository();
-  const network = await networkRepo.getNetworkByCode(networkCode);
-  if (!network) {
-    throw new Error(`Network with code '${networkCode}' not found`);
-  }
+  await networkRepo.getNetworkByCode(networkCode);
   const gatewayRepo = new GatewayRepository();
   const gateway = await gatewayRepo.createGateway(
     networkCode,
@@ -85,10 +75,7 @@ export async function updateGateway(
   gatewayDto: GatewayDTO
 ): Promise<GatewayDTO> {
   const networkRepo = new NetworkRepository();
-  const network = await networkRepo.getNetworkByCode(networkCode);
-  if (!network) { 
-    throw new Error(`Network with code '${networkCode}' not found`);
-  }
+  await networkRepo.getNetworkByCode(networkCode);
   const gatewayRepo = new GatewayRepository();
   const gateway = await gatewayRepo.updateGateway(
     networkCode,
@@ -110,13 +97,8 @@ export async function deleteGateway(
   networkCode: string,
   gatewayMac: string
 ): Promise<void> {
-  // TODO: Add validation for networkCode and gateway
   const networkRepo = new NetworkRepository();
-  const network = await networkRepo.getNetworkByCode(networkCode);
-  if (!network) {
-    throw new Error(`Network with code '${networkCode}' not found`);
-  }
-  // TODO: add parameters validation in gatewayDto
+  await networkRepo.getNetworkByCode(networkCode);
   const gatewayRepo = new GatewayRepository();
   await gatewayRepo.deleteGateway(networkCode, gatewayMac);
 }
