@@ -1,4 +1,4 @@
-import { createNetwork, getAllNetworks, getNetworkByCode, updateNetwork } from "@controllers/networkController";
+import { createNetwork, deleteNetwork, getAllNetworks, getNetworkByCode, updateNetwork } from "@controllers/networkController";
 import { authenticateUser } from "@middlewares/authMiddleware";
 import { UserType } from "@models/UserType";
 import { NetworkFromJSON } from "@models/dto/Network";
@@ -69,6 +69,19 @@ router.patch("/:networkCode", (req, res, next) => {
 });
 */
 // Delete a network (Admin & Operator)
+router.delete(
+  "/:networkCode",
+  authenticateUser([UserType.Admin, UserType.Operator]),
+  async (req, res, next) => {
+    try {
+      await deleteNetwork(req.params.networkCode);
+      res.status(204).send();
+    } catch (error) {
+      next(error);
+    }
+
+  }
+);
 /*
 router.delete("/:networkCode", (req, res, next) => {
   throw new AppError("Method not implemented", 500);
