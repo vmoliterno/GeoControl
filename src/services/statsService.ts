@@ -10,14 +10,15 @@ export function computeMeasurementsStats(measurements:MeasurementDAO[],value?:nu
     const n=values.length;
 
     if(n===0){
-        return {
+        /*return {
             mean:0,
             variance:0,
             upperThreshold:0,
             lowerThreshold:0,
             startDate:undefined,
             endDate:undefined
-        }
+        }*/
+       return undefined;
     }
 
     const mean=values.reduce((acc, value) => acc + value, 0)/n;

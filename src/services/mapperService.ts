@@ -165,7 +165,14 @@ export async function mapMeasurementsToDTO(
   measurements: MeasurementDAO[],
   stats: StatsDTO
 ): Promise<MeasurementsDTO> {
-  if (measurements.length === 0) {
+  if(measurements===undefined){
+    return{
+      sensorMacAddress:sensorMac,
+      stats:stats,
+      measurements:undefined
+    }
+  }
+  else if (measurements.length === 0) {
     return {
       sensorMacAddress: sensorMac,
       stats: undefined,
