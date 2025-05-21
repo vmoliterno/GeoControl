@@ -1,7 +1,8 @@
 const OpenApiValidator = require("express-openapi-validator");
+const path = require("path");
 
 export const dataValidator = OpenApiValidator.middleware({
-    apiSpec: "../../doc/swagger_v1.yaml",
+    apiSpec: path.join(__dirname, "../../doc/swagger_v1.yaml"),
     validateRequests: true,
     validateResponses: true,
   });
