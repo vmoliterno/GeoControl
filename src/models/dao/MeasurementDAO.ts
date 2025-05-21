@@ -16,8 +16,8 @@ export class MeasurementDAO {
     
     
 
-    @ManyToOne(() => SensorDAO, (sensor) => sensor.measurements,{
-        //lazy: true
+    @ManyToOne(() => SensorDAO, (sensor) => sensor.measurements, {
+        onDelete: "CASCADE"
     })
     @JoinColumn({ name: "sensorId" })
     sensor : SensorDAO;
