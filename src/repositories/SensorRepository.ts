@@ -3,7 +3,6 @@ import { Repository } from "typeorm";
 import { SensorDAO } from "@models/dao/SensorDAO";
 import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
 import { GatewayDAO } from "@models/dao/GatewayDAO";
-import { GatewayRepository } from "@repositories/GatewayRepository";
 
 export class SensorRepository {
     private repo: Repository<SensorDAO>;
