@@ -43,7 +43,8 @@ export async function getStatsByNetworkCode(
   startDate?: string,
   endDate?: string,
   sensorMacs?: string[]
-): Promise<{ sensorMac: string; stats: StatsDTO }[]> {
+)//: Promise<{ sensorMac: string; stats: StatsDTO }[]>
+:Promise<MeasurementsDTO[]> {
   await checkPath(networkCode);
   const measurementRepo = new MeasurementRepository();
   const measurements = await measurementRepo.getMeasurementsByNetworkCode(
@@ -53,15 +54,22 @@ export async function getStatsByNetworkCode(
     sensorMacs
   );
 
-  // Mappatura in StatsDTO[]
-  const result: { sensorMac: string; stats: StatsDTO }[] = [];
+
+  // Mappatura in MeasurementsDTO[]
+  const result: MeasurementsDTO[] = [];
   for (const m of measurements) {
     //const sensorMeasurements = sensorsMeasurements[mac];
     const stats = computeMeasurementsStats(m.measurements);
-    result.push({ sensorMac: m.sensorMacs, stats: stats });
+    const measurements = await mapMeasurementsToDTO(
+      m.sensorMacs,
+      undefined,
+      stats
+    );
+    result.push(measurements);
   }
 
   return result;
+
 }
 
 export async function getOutliersByNetworkCode(
