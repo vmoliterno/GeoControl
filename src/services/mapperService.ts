@@ -100,7 +100,7 @@ export function createNetworkDTO(
 }
 
 export function mapNetworkDAOToDTO(networkDAO: NetworkDAO): NetworkDTO {
-  return createNetworkDTO(networkDAO.code, networkDAO.name, networkDAO.code, networkDAO.gateways);
+  return createNetworkDTO(networkDAO.code, networkDAO.name, networkDAO.description, networkDAO.gateways);
 }
 
 export function createGatewayDTO(
