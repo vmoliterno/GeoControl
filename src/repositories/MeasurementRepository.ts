@@ -7,28 +7,32 @@ import { SensorDAO } from "@models/dao/SensorDAO";
 import { parseISODateParamToUTC } from "@utils";
 import { computeMeasurementsStats,isOutlier } from "@services/statsService";
 import {Stats as StatsDTO} from "@models/dto/Stats";
+import { NetworkRepository } from "./NetworkRepository";
 
 export class MeasurementRepository {
     private repo : Repository<MeasurementDAO>;
     private sensorRepository: SensorRepository;
     private gatewayRepository: GatewayRepository;
+    private networkRepository: NetworkRepository
     constructor() {
         this.repo = AppDataSource.getRepository(MeasurementDAO);
         this.sensorRepository = new SensorRepository();
         this.gatewayRepository = new GatewayRepository();
+        this.networkRepository=new NetworkRepository();
     }
 
-    async storeMeasurement(sensorMac:string,value?:number, createdAt?:Date
+    async storeMeasurement(networkCode:string,gatewayMac:string,sensorMac:string,value?:number,
+         createdAt?:string
     ): Promise<MeasurementDAO> {
-        //const sensor= await this.sensorRepository.getSensorByMac(networkCode,gatewayMac,sensorMac);
-        //secondo il sensorRepository di edo: e tolgo gli altri parametri
-        
+        const network=await this.networkRepository.getNetworkByCode(networkCode);
+        const gateway=await this.gatewayRepository.getGatewayByMac(gatewayMac);       
         const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
-        const measurements=await this.getAllMeasurementsOfSensor(sensor.id);
+        //const measurements=await this.getAllMeasurementsOfSensor(sensorMac);
+        const measurements=await this.getMeasurementsBySensorMac(networkCode,gatewayMac,sensorMac);
         let outlier=false;
         if(measurements.length!==0){
             //controllo se il valore è outlier
-            const stats:StatsDTO=computeMeasurementsStats(measurements);
+            const stats:StatsDTO=computeMeasurementsStats(measurements,value);
             outlier= isOutlier(value,stats);
         
             //devo ricontrollare ad ogni inserimento se il valore è outlier
@@ -41,42 +45,20 @@ export class MeasurementRepository {
             }
         }
         
-        //devo convertire la data in UTC??
-        const timeStamp=parseISODateParamToUTC(createdAt ?? new Date());
+        const timeStamp = createdAt ? parseISODateParamToUTC(createdAt) : new Date();
         return this.repo.save({
-                createdAt: timeStamp,  
-                value: value?? 0,
+                createdAt: timeStamp,
+                value: value ?? 0,
                 isOutlier: outlier,
-                sensor: Promise.resolve(sensor)
-        })         
-        
-    }
-
-    async getAllMeasurementsOfSensor(sensorId:number): 
-    Promise<MeasurementDAO[]> {
-          
-        const whereClause: any = {
-            sensor: sensorId,
-        };
-        
-        const measurements = await this.repo.find({
-            relations: {
-                sensor: true
-            },
-            where: whereClause
+                sensor: sensor
         });
-
-        return measurements;
     }
 
-    //tolto lo storeMeasurement poi gli altri metodi restituisono sempre le stats, cioè 
-    // il MeasurmentsDTO
 
     async getMeasurementsByNetworkCode(networkCode:string,startDate?:string,endDate?:string
         ,sensorMacs?:string[]):
-     Promise<MeasurementDAO[]> {
-        //devo convertire la data in UTC??
-        
+     Promise<{sensorMacs:string;measurements:MeasurementDAO[]}[]> {
+        const network=await this.networkRepository.getNetworkByCode(networkCode);
         const gateways=await this.gatewayRepository.getAllGatewaysByNetwork(networkCode);
         let sensors: SensorDAO[] = [];
         
@@ -86,23 +68,17 @@ export class MeasurementRepository {
             sensors = sensors.concat(sensorsOfGateway);
         }
         const validSensorMacs = sensors.map(sensor => sensor.macAddress);
-        const filteredSensorMacs = sensorMacs?.filter(mac => validSensorMacs.includes(mac));
-        const whereClause: any = {
-            sensor: In(sensors.map(sensor => sensor.id)),
-            //createdAt: Between(startDate, endDate)  
-            //createdAt: Between(startDateUTC, endDateUTC)
+        const filteredSensorMacs = sensorMacs? validSensorMacs.filter(mac => sensorMacs.includes(mac)) : validSensorMacs;
+        let whereClause: any = {
+            sensor: {
+                macAddress:In(filteredSensorMacs)
+            }
         };
+
         if (startDate && endDate) {
             const startDateUTC = parseISODateParamToUTC(startDate);
             const endDateUTC = parseISODateParamToUTC(endDate);
             whereClause.createdAt = Between(startDateUTC, endDateUTC);
-        }
-
-        if (filteredSensorMacs && filteredSensorMacs.length > 0) {
-            //sensors = sensors.filter(sensor => sensorMacs.includes(sensor.macAddress));
-            const filteredSensorIds = sensors.filter(sensor => filteredSensorMacs?.includes(sensor.macAddress))
-            .map(sensor => sensor.id);
-            whereClause.sensor = In(filteredSensorIds);
         }
         
         const measurements = await this.repo.find({
@@ -110,72 +86,51 @@ export class MeasurementRepository {
                 sensor: true
             },
             where: whereClause
-        });
+        });      
 
-        return measurements;
+        //return measurements;
+        const grouped: Record<string, MeasurementDAO[]> = {};
+        for (const m of measurements) {
+            const mac = m.sensor.macAddress;
+            if (!grouped[mac]) {
+            grouped[mac] = [];
+            }
+            grouped[mac].push(m);
+        }
+
+        const result: { sensorMacs: string; measurements: MeasurementDAO[] }[] = [];
+
+        for (const mac of filteredSensorMacs) {
+            result.push({
+            sensorMacs: mac,
+            measurements: grouped[mac] ?? [] // array vuoto se non ci sono misurazioni
+            });
+        }
+
+        return result;
+
     }
 
-    //il metodo getStatsByNetworkCode lo implemento nel controller dove uso i services per calcolare le stats
-    //faccio attenzione al ritorno (sensorMAC+stats)
-
     async getOutliersByNetworkCode(networkCode:string,startDate?:string,endDate?:string,sensorMacs?:string[]):
-    Promise<MeasurementDAO[]> {
-        //devo convertire la data in UTC??
-        
+    Promise<{sensorMacs:string;measurements:MeasurementDAO[]}[]> { 
+        const network=await this.networkRepository.getNetworkByCode(networkCode);       
         const gateways=await this.gatewayRepository.getAllGatewaysByNetwork(networkCode);
         
         let sensors: SensorDAO[] = [];
         
         for (const gateway of gateways) {
             const sensorsOfGateway =await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
-            //const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
-
             sensors = sensors.concat(sensorsOfGateway);
         }
 
         const validSensorMacs = sensors.map(sensor => sensor.macAddress);
-        const filteredSensorMacs = sensorMacs?.filter(mac => validSensorMacs.includes(mac));
+        const filteredSensorMacs = sensorMacs? validSensorMacs.filter(mac => sensorMacs.includes(mac)) : validSensorMacs;
         const whereClause: any = {
-            sensor: In(sensors.map(sensor => sensor.id)),
+            sensor: {
+                macAddress:In(filteredSensorMacs),
+            },
             isOutlier: true,
-            //createdAt: Between(startDate, endDate)  
-            //createdAt: Between(startDateUTC, endDateUTC)
-        };
-
-        if (startDate && endDate) {
-            const startDateUTC = parseISODateParamToUTC(startDate);
-            const endDateUTC = parseISODateParamToUTC(endDate);
-            whereClause.createdAt = Between(startDateUTC, endDateUTC);
-        }
-
-        if (filteredSensorMacs && filteredSensorMacs.length > 0) {
-            //sensors = sensors.filter(sensor => sensorMacs.includes(sensor.macAddress));
-            const filteredSensorIds = sensors.filter(sensor => filteredSensorMacs?.includes(sensor.macAddress))
-            .map(sensor => sensor.id);
-            whereClause.sensor = In(filteredSensorIds);
-        }
-        
-        const measurements = await this.repo.find({
-            relations: {
-                sensor: true
-            },
-            where: whereClause
-        });
-
-        return measurements;
-    }
-
-    //non so se le whereClause sono giuste
-
-    async getMeasurementsBySensorMac(sensorMac:string,startDate?:string,endDate?:string): Promise<MeasurementDAO[]> {
-        //devo convertire la data in UTC??
-       const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
-        // const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
-
-        const whereClause: any = {
-            sensor: sensor.id,
-            //createdAt: Between(startDate, endDate)
-            //createdAt: Between(startDateUTC, endDateUTC)
+           
         };
 
         if (startDate && endDate) {
@@ -191,20 +146,63 @@ export class MeasurementRepository {
             where: whereClause
         });
 
-        return measurements;
+        //return measurements;
+        const grouped: Record<string, MeasurementDAO[]> = {};
+        for (const m of measurements) {
+            const mac = m.sensor.macAddress;
+            if (!grouped[mac]) {
+            grouped[mac] = [];
+            }
+            grouped[mac].push(m);
+        }
+
+        const result: { sensorMacs: string; measurements: MeasurementDAO[] }[] = [];
+        
+        for (const mac of filteredSensorMacs) {
+            result.push({
+            sensorMacs: mac,
+            measurements: grouped[mac] ?? [] // array vuoto se non ci sono misurazioni
+            });
+        }
+
+        return result;
     }
 
-    async getOutliersBySensorMac(sensorMac:string,startDate?:string,endDate?:string): Promise<MeasurementDAO[]> {
-        //devo convertire la data in UTC??
-        
+    async getMeasurementsBySensorMac(networkCode:string,gatewayMac:string,sensorMac:string,startDate?:string,endDate?:string): Promise<MeasurementDAO[]> {
+        const network=await this.networkRepository.getNetworkByCode(networkCode);
+        const gateway=await this.gatewayRepository.getGatewayByMac(gatewayMac);
         const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
-        // const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
-
         const whereClause: any = {
-            sensor: sensor.id,
+            sensor:{
+                macAddress:sensorMac,
+            }
+        };
+
+        if (startDate && endDate) {
+            const startDateUTC = parseISODateParamToUTC(startDate);
+            const endDateUTC = parseISODateParamToUTC(endDate);
+            whereClause.createdAt = Between(startDateUTC, endDateUTC);
+        }
+        
+        const measurements = await this.repo.find({
+            relations: {
+                sensor: true
+            },
+            where: whereClause
+        });
+
+        return measurements;
+    }
+
+    async getOutliersBySensorMac(networkCode:string,gatewayMac:string,sensorMac:string,startDate?:string,endDate?:string): Promise<MeasurementDAO[]> {
+        const network=await this.networkRepository.getNetworkByCode(networkCode);
+        const gateway=await this.gatewayRepository.getGatewayByMac(gatewayMac);
+        const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
+        const whereClause: any = {
+            sensor:{
+                macAddress:sensorMac,
+            },
             isOutlier: true,
-            //createdAt: Between(startDate, endDate)
-            //createdAt: Between(startDateUTC, endDateUTC)
         };
 
         if (startDate && endDate) {
