@@ -57,7 +57,7 @@ router.patch(
   authenticateUser([UserType.Admin, UserType.Operator]),
   async (req, res, next) => {
     try {
-      res.status(204).json(await updateNetwork(req.params.networkCode));
+      res.status(204).json(await updateNetwork(req.params.networkCode, req.body.code, req.body.name, req.body.description));
     } catch (error) {
       next(error);
     }
