@@ -24,8 +24,9 @@ const router = Router({ mergeParams: true });
 // Get all sensors (Any authenticated user)
 router.get("", async (req: Request<SensorRequestParams>, res, next) => {
   try {
+    const networkCode = req.params.networkCode;
     const gatewayMac = req.params.gatewayMac;
-    res.status(200).json(await getAllSensors(gatewayMac));
+    res.status(200).json(await getAllSensors(networkCode, gatewayMac));
   } catch(error) {
     next(error);
   }
@@ -35,8 +36,9 @@ router.get("", async (req: Request<SensorRequestParams>, res, next) => {
 router.post("", authenticateUser([UserType.Admin,UserType.Operator]), 
 async (req: Request<SensorRequestParams>, res, next) => {
   try {
+    const networkCode = req.params.networkCode;
     const gatewayMac = req.params.gatewayMac;
-    await createSensor(gatewayMac, SensorFromJSON(req.body));
+    await createSensor(networkCode, gatewayMac, SensorFromJSON(req.body));
     res.status(201).send();
   } catch(error) {
     next(error);
@@ -44,9 +46,13 @@ async (req: Request<SensorRequestParams>, res, next) => {
 });
 
 // Get a specific sensor (Any authenticated user)
-router.get("/:sensorMac", async (req, res, next) => {
+router.get("/:sensorMac", 
+async (req: Request<SensorRequestParams>, res, next) => {
   try {
-    res.status(200).json(await getSensor(req.params.sensorMac));
+    const networkCode = req.params.networkCode;
+    const gatewayMac = req.params.gatewayMac;
+    const sensorMac = req.params.sensorMac;
+    res.status(200).json(await getSensor(networkCode, gatewayMac, sensorMac));
   } catch(error) {
     next(error);
   }
@@ -54,9 +60,12 @@ router.get("/:sensorMac", async (req, res, next) => {
 
 // Update a sensor (Admin & Operator)
 router.patch("/:sensorMac", authenticateUser([UserType.Admin,UserType.Operator]),
-async (req, res, next) => {
+async (req: Request<SensorRequestParams>, res, next) => {
   try {
-    await updateSensor(req.params.sensorMac, SensorFromJSON(req.body));
+    const networkCode = req.params.networkCode;
+    const gatewayMac = req.params.gatewayMac;
+    const sensorMac = req.params.sensorMac;
+    await updateSensor(networkCode, gatewayMac, sensorMac, SensorFromJSON(req.body));
     res.status(204).send();
   } catch(error) {
     next(error);
@@ -65,9 +74,12 @@ async (req, res, next) => {
 
 // Delete a sensor (Admin & Operator)
 router.delete("/:sensorMac", authenticateUser([UserType.Admin,UserType.Operator]),
-async (req, res, next) => {
+async (req: Request<SensorRequestParams>, res, next) => {
   try {
-    await deleteSensor(req.params.sensorMac);
+    const networkCode = req.params.networkCode;
+    const gatewayMac = req.params.gatewayMac;
+    const sensorMac = req.params.sensorMac;
+    await deleteSensor(networkCode, gatewayMac, sensorMac);
     res.status(204).send();
   } catch(error) {
     next(error);

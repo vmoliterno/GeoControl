@@ -27,7 +27,7 @@ export async function createSensor(networkCode: string, gatewayMac: string, sens
 export async function getSensor(networkCode: string, gatewayMac: string, macAddress: string): Promise<SensorDTO> {
     await checkPath(networkCode, gatewayMac);
     const sensorRepo = new SensorRepository();
-    return mapSensorDAOToDTO(await sensorRepo.getSensorByMac(macAddress));
+    return mapSensorDAOToDTO(await sensorRepo.getSensorByMac(gatewayMac, macAddress));
 }
 
 export async function updateSensor(networkCode: string, gatewayMac: string, macAddress: string, sensorDto: SensorDTO): Promise<void> {
@@ -46,7 +46,7 @@ export async function updateSensor(networkCode: string, gatewayMac: string, macA
 export async function deleteSensor(networkCode: string, gatewayMac: string, macAddress: string): Promise<void> {
     await checkPath(networkCode, gatewayMac);
     const sensorRepo = new SensorRepository();
-    await sensorRepo.deleteSensor(macAddress); 
+    await sensorRepo.deleteSensor(gatewayMac, macAddress); 
 }
 
 async function checkPath(
