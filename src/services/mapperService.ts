@@ -100,7 +100,9 @@ export function createNetworkDTO(
 }
 
 export function mapNetworkDAOToDTO(networkDAO: NetworkDAO): NetworkDTO {
-  return createNetworkDTO(networkDAO.code, networkDAO.name, networkDAO.description, networkDAO.gateways);
+  return createNetworkDTO(networkDAO.code, networkDAO.name, networkDAO.description, 
+     networkDAO.gateways.map((g)=>mapGatewayDAOToDTO(g))
+  );
 }
 
 export function createGatewayDTO(
@@ -122,7 +124,7 @@ export function mapGatewayDAOToDTO(gatewayDAO: GatewayDAO): GatewayDTO {
     gatewayDAO.macAddress,
     gatewayDAO.name,
     gatewayDAO.description,
-    gatewayDAO.sensors
+    gatewayDAO.sensors.map((s)=>mapSensorDAOToDTO(s))
   );
 }
 
