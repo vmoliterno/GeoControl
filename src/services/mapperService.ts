@@ -100,7 +100,7 @@ export function createNetworkDTO(
 }
 
 export function mapNetworkDAOToDTO(networkDAO: NetworkDAO): NetworkDTO {
-  return createNetworkDTO(networkDAO.code, networkDAO.name, networkDAO.code, networkDAO.gateways);
+  return createNetworkDTO(networkDAO.code, networkDAO.name, networkDAO.description, networkDAO.gateways);
 }
 
 export function createGatewayDTO(
@@ -165,11 +165,18 @@ export async function mapMeasurementsToDTO(
   measurements: MeasurementDAO[],
   stats: StatsDTO
 ): Promise<MeasurementsDTO> {
-  if (measurements.length === 0) {
+  if(measurements===undefined){
+    return{
+      sensorMacAddress:sensorMac,
+      stats:stats,
+      measurements:undefined
+    }
+  }
+  else if (measurements.length === 0) {
     return {
       sensorMacAddress: sensorMac,
       stats: undefined,
-      measurements: [],
+      measurements: undefined,
     };
   }
   const mappedMeasurements = measurements.map((measurement) =>
