@@ -1,13 +1,10 @@
 import { AppDataSource } from "@database";
 import { MeasurementDAO } from "@models/dao/MeasurementDAO";
 import { Between, In, Repository } from "typeorm";
-import { SensorRepository } from "@repositories/SensorRepository";
-import { GatewayRepository } from "@repositories/GatewayRepository";
 import { SensorDAO } from "@models/dao/SensorDAO";
 import { parseISODateParamToUTC } from "@utils";
 import { computeMeasurementsStats,isOutlier } from "@services/statsService";
 import {Stats as StatsDTO} from "@models/dto/Stats";
-import { NetworkRepository } from "./NetworkRepository";
 import { findOrThrowNotFound } from "@utils";
 import { GatewayDAO } from "@models/dao/GatewayDAO";
 
@@ -18,14 +15,12 @@ export class MeasurementRepository {
     private sensorRepository: Repository<SensorDAO>;
     //private gatewayRepository: GatewayRepository;
     private gatewayRepository: Repository<GatewayDAO>;
-    private networkRepository: NetworkRepository
     constructor() {
         this.repo = AppDataSource.getRepository(MeasurementDAO);
         //this.sensorRepository = new SensorRepository();
         this.sensorRepository=AppDataSource.getRepository(SensorDAO);
         //this.gatewayRepository = new GatewayRepository();
         this.gatewayRepository=AppDataSource.getRepository(GatewayDAO);
-        this.networkRepository=new NetworkRepository();
     }
 
     async storeMeasurement(sensorMac:string,value?:number,
