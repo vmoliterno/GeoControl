@@ -32,5 +32,6 @@ app.use(CONFIG.ROUTES.V1_GATEWAYS, gatewayRouter);
 app.use(CONFIG.ROUTES.V1_SENSORS, sensorRouter);
 app.use(measurementRouter);
 
+app.use(dataValidator);
 //This must always be the last middleware added
 app.use(errorHandler);
