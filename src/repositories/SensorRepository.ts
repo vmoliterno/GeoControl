@@ -3,15 +3,14 @@ import { Repository } from "typeorm";
 import { SensorDAO } from "@models/dao/SensorDAO";
 import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
 import { GatewayDAO } from "@models/dao/GatewayDAO";
-import { GatewayRepository } from "@repositories/GatewayRepository";
 
 export class SensorRepository {
     private repo: Repository<SensorDAO>;
-    private gatewayRepo: GatewayRepository;
+    private gatewayRepo: Repository<GatewayDAO>;
 
     constructor() {
         this.repo = AppDataSource.getRepository(SensorDAO);
-        this.gatewayRepo = new GatewayRepository();
+        this.gatewayRepo = AppDataSource.getRepository(GatewayDAO);
     }
 
     async getAllSensorsByGateway(gatewayMac: string): Promise<SensorDAO[]> {
@@ -41,28 +40,46 @@ export class SensorRepository {
             `Sensor with macAddress '${macAddress}' already exists`
         );
 
-        //mi serve la funzione per prendere l'id del gateway dal MAC
-        const gateway = await this.gatewayRepo.getGatewayByMac(gatewayMac);
+        const gateway = findOrThrowNotFound(
+            await this.gatewayRepo.find({where: {macAddress: gatewayMac} }),
+            () => true,
+            `Gateway with macAddress '${gatewayMac}' not found`
+        )
 
-        return this.repo.save({
-            macAddress: macAddress,
-            gateway: Promise.resolve(gateway),
-            name: name || undefined,
-            description: description || undefined,
-            variable: variable || undefined,
-            unit: unit || undefined, 
-        });
+        const sensor = new SensorDAO();
+
+        sensor.macAddress = macAddress;
+        sensor.gateway = gateway;
+        sensor.name = name || undefined;
+        sensor.description = description || undefined;
+        sensor.variable = variable || undefined;
+        sensor.unit = unit || undefined;
+        
+        return await this.repo.save(sensor);
     }
 
-    async getSensorByMac(macAddress: string): Promise<SensorDAO> {
+    async getSensorByMac(
+        gatewayMac: string,
+        macAddress: string
+    ): Promise<SensorDAO> {
         return findOrThrowNotFound(
-            await this.repo.find({ where: { macAddress } }),
+            await this.repo.find({
+            relations: {
+                gateway: true,    
+            },
+            where: {
+                macAddress,
+                gateway: {
+                    macAddress: gatewayMac,
+                },
+            },
+            }),
             () => true,
             `Sensor with macAddress '${macAddress}' not found`
         );
     }
 
-    //macAddress is needed to find whic sensor update
+    //macAddress is needed to find which sensor update
     async updateSensor(
         macAddress: string,
         newMacAddress?: string,
@@ -78,23 +95,29 @@ export class SensorRepository {
             `Sensor with macAddress '${macAddress}' not found`
         );
 
-        if(sensor !== undefined){
-            await this.repo.update(
-                sensor.id,
-                {
-                macAddress: newMacAddress || sensor.macAddress,
-                name: name || sensor.name,
-                description: description || sensor.description,
-                variable: variable || sensor.variable,
-                unit: unit || sensor.unit
-                }
+        if(newMacAddress){
+            throwConflictIfFound(
+                await this.repo.find({ where: { macAddress: newMacAddress } }),
+                () => true,
+                `Sensor with macAddress '${newMacAddress}' already exists`
             );
         }
+
+        await this.repo.update(
+            sensor.id,
+            {
+            macAddress: newMacAddress || sensor.macAddress,
+            name: name || sensor.name,
+            description: description || sensor.description,
+            variable: variable || sensor.variable,
+            unit: unit || sensor.unit
+            }
+        );
         
     }
 
-    async deleteSensor(macAddress: string): Promise<void> {
-        await this.repo.remove(await this.getSensorByMac(macAddress));
+    async deleteSensor(gatewayMac:string, macAddress: string): Promise<void> {
+        await this.repo.remove(await this.getSensorByMac(gatewayMac, macAddress));
     }
 
 }

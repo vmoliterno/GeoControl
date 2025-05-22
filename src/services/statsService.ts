@@ -2,19 +2,23 @@ import { MeasurementDAO } from "@models/dao/MeasurementDAO";
 import { Stats as StatsDTO } from "@models/dto/Stats";
 
 
-export function computeMeasurementsStats(measurements:MeasurementDAO[]):StatsDTO{
+export function computeMeasurementsStats(measurements:MeasurementDAO[],value?:number):StatsDTO{
     const values= measurements.map((measurement) => measurement.value);
+    if(value!==undefined && value!==null){
+        values.push(value);
+    }
     const n=values.length;
 
     if(n===0){
-        return {
+        /*return {
             mean:0,
             variance:0,
             upperThreshold:0,
             lowerThreshold:0,
             startDate:undefined,
             endDate:undefined
-        }
+        }*/
+       return undefined;
     }
 
     const mean=values.reduce((acc, value) => acc + value, 0)/n;
