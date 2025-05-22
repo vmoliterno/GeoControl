@@ -1,34 +1,41 @@
 import { AppDataSource } from "@database";
 import { MeasurementDAO } from "@models/dao/MeasurementDAO";
 import { Between, In, Repository } from "typeorm";
-import { SensorRepository } from "@repositories/SensorRepository";
-import { GatewayRepository } from "@repositories/GatewayRepository";
 import { SensorDAO } from "@models/dao/SensorDAO";
 import { parseISODateParamToUTC } from "@utils";
 import { computeMeasurementsStats,isOutlier } from "@services/statsService";
 import {Stats as StatsDTO} from "@models/dto/Stats";
-import { NetworkRepository } from "./NetworkRepository";
+import { findOrThrowNotFound } from "@utils";
+import { GatewayDAO } from "@models/dao/GatewayDAO";
+
 
 export class MeasurementRepository {
     private repo : Repository<MeasurementDAO>;
-    private sensorRepository: SensorRepository;
-    private gatewayRepository: GatewayRepository;
-    private networkRepository: NetworkRepository
+    //private sensorRepository: SensorRepository;
+    private sensorRepository: Repository<SensorDAO>;
+    //private gatewayRepository: GatewayRepository;
+    private gatewayRepository: Repository<GatewayDAO>;
     constructor() {
         this.repo = AppDataSource.getRepository(MeasurementDAO);
-        this.sensorRepository = new SensorRepository();
-        this.gatewayRepository = new GatewayRepository();
-        this.networkRepository=new NetworkRepository();
+        //this.sensorRepository = new SensorRepository();
+        this.sensorRepository=AppDataSource.getRepository(SensorDAO);
+        //this.gatewayRepository = new GatewayRepository();
+        this.gatewayRepository=AppDataSource.getRepository(GatewayDAO);
     }
 
-    async storeMeasurement(networkCode:string,gatewayMac:string,sensorMac:string,value?:number,
+    async storeMeasurement(sensorMac:string,value?:number,
          createdAt?:string
     ): Promise<MeasurementDAO> {
-        const network=await this.networkRepository.getNetworkByCode(networkCode);
-        const gateway=await this.gatewayRepository.getGatewayByMac(gatewayMac);       
-        const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
+        //const network=await this.networkRepository.getNetworkByCode(networkCode);
+        //const gateway=await this.gatewayRepository.getGatewayByMac(gatewayMac);       
+        //const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
+        const sensor=findOrThrowNotFound(
+                    await this.sensorRepository.find({ where: { macAddress:sensorMac } }),
+                    () => true,
+                    `Sensor with macAddress '${sensorMac}' not found`
+                );
         //const measurements=await this.getAllMeasurementsOfSensor(sensorMac);
-        const measurements=await this.getMeasurementsBySensorMac(networkCode,gatewayMac,sensorMac);
+        const measurements=await this.getMeasurementsBySensorMac(sensorMac);
         let outlier=false;
         if(measurements.length!==0){
             //controllo se il valore è outlier
@@ -58,13 +65,33 @@ export class MeasurementRepository {
     async getMeasurementsByNetworkCode(networkCode:string,startDate?:string,endDate?:string
         ,sensorMacs?:string[]):
      Promise<{sensorMacs:string;measurements:MeasurementDAO[]}[]> {
-        const network=await this.networkRepository.getNetworkByCode(networkCode);
-        const gateways=await this.gatewayRepository.getAllGatewaysByNetwork(networkCode);
+        //const network=await this.networkRepository.getNetworkByCode(networkCode);
+        //const gateways=await this.gatewayRepository.getAllGatewaysByNetwork(networkCode);
+        const gateways=await this.gatewayRepository.find({
+            relations: {
+                network: true,    
+            },
+            where: {
+                network: {
+                    code: networkCode,
+                },
+            },
+        });
+
         let sensors: SensorDAO[] = [];
         
         for (const gateway of gateways) {
-            const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
             //const sensorsOfGateway = await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
+            const sensorsOfGateway=await this.sensorRepository.find({
+                relations: {
+                    gateway: true,    
+                },
+                where: {
+                    gateway: {
+                        macAddress: gateway.macAddress,
+                    },
+                },
+            })
             sensors = sensors.concat(sensorsOfGateway);
         }
         const validSensorMacs = sensors.map(sensor => sensor.macAddress);
@@ -113,13 +140,32 @@ export class MeasurementRepository {
 
     async getOutliersByNetworkCode(networkCode:string,startDate?:string,endDate?:string,sensorMacs?:string[]):
     Promise<{sensorMacs:string;measurements:MeasurementDAO[]}[]> { 
-        const network=await this.networkRepository.getNetworkByCode(networkCode);       
-        const gateways=await this.gatewayRepository.getAllGatewaysByNetwork(networkCode);
-        
+        //const network=await this.networkRepository.getNetworkByCode(networkCode);       
+        //const gateways=await this.gatewayRepository.getAllGatewaysByNetwork(networkCode);
+        const gateways=await this.gatewayRepository.find({
+            relations: {
+                network: true,    
+            },
+            where: {
+                network: {
+                    code: networkCode,
+                },
+            },
+        });
         let sensors: SensorDAO[] = [];
         
         for (const gateway of gateways) {
-            const sensorsOfGateway =await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
+            //const sensorsOfGateway =await this.sensorRepository.getAllSensorsByGateway(gateway.macAddress);
+            const sensorsOfGateway=await this.sensorRepository.find({
+            relations: {
+                gateway: true,    
+            },
+            where: {
+                gateway: {
+                    macAddress: gateway.macAddress,
+                    },
+                },
+            })
             sensors = sensors.concat(sensorsOfGateway);
         }
 
@@ -168,10 +214,10 @@ export class MeasurementRepository {
         return result;
     }
 
-    async getMeasurementsBySensorMac(networkCode:string,gatewayMac:string,sensorMac:string,startDate?:string,endDate?:string): Promise<MeasurementDAO[]> {
-        const network=await this.networkRepository.getNetworkByCode(networkCode);
-        const gateway=await this.gatewayRepository.getGatewayByMac(gatewayMac);
-        const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
+    async getMeasurementsBySensorMac(sensorMac:string,startDate?:string,endDate?:string): Promise<MeasurementDAO[]> {
+        //const network=await this.networkRepository.getNetworkByCode(networkCode);
+        //const gateway=await this.gatewayRepository.getGatewayByMac(gatewayMac);
+        //const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
         const whereClause: any = {
             sensor:{
                 macAddress:sensorMac,
@@ -194,10 +240,15 @@ export class MeasurementRepository {
         return measurements;
     }
 
-    async getOutliersBySensorMac(networkCode:string,gatewayMac:string,sensorMac:string,startDate?:string,endDate?:string): Promise<MeasurementDAO[]> {
-        const network=await this.networkRepository.getNetworkByCode(networkCode);
-        const gateway=await this.gatewayRepository.getGatewayByMac(gatewayMac);
-        const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
+    async getOutliersBySensorMac(sensorMac:string,startDate?:string,endDate?:string): Promise<MeasurementDAO[]> {
+        //const network=await this.networkRepository.getNetworkByCode(networkCode);
+        //const gateway=await this.gatewayRepository.getGatewayByMac(gatewayMac);
+        //const sensor= await this.sensorRepository.getSensorByMac(sensorMac);
+        const sensor=findOrThrowNotFound(
+                    await this.sensorRepository.find({ where: { macAddress:sensorMac } }),
+                    () => true,
+                    `Sensor with macAddress '${sensorMac}' not found`
+                );
         const whereClause: any = {
             sensor:{
                 macAddress:sensorMac,

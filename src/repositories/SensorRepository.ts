@@ -3,20 +3,17 @@ import { Repository } from "typeorm";
 import { SensorDAO } from "@models/dao/SensorDAO";
 import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
 import { GatewayDAO } from "@models/dao/GatewayDAO";
-import { GatewayRepository } from "@repositories/GatewayRepository";
 
 export class SensorRepository {
     private repo: Repository<SensorDAO>;
-    private gatewayRepo: GatewayRepository;
+    private gatewayRepo: Repository<GatewayDAO>;
 
     constructor() {
         this.repo = AppDataSource.getRepository(SensorDAO);
-        this.gatewayRepo = new GatewayRepository();
+        this.gatewayRepo = AppDataSource.getRepository(GatewayDAO);
     }
 
     async getAllSensorsByGateway(gatewayMac: string): Promise<SensorDAO[]> {
-        await this.gatewayRepo.getGatewayByMac(gatewayMac);
-
         return this.repo.find({
             relations: {
                 gateway: true,    
@@ -43,9 +40,11 @@ export class SensorRepository {
             `Sensor with macAddress '${macAddress}' already exists`
         );
 
-        //mi serve la funzione per prendere l'id del gateway dal MAC
-        const gateway = await this.gatewayRepo.getGatewayByMac(gatewayMac);
-        console.log("gateway trovato:",gateway.id);
+        const gateway = findOrThrowNotFound(
+            await this.gatewayRepo.find({where: {macAddress: gatewayMac} }),
+            () => true,
+            `Gateway with macAddress '${gatewayMac}' not found`
+        )
 
         const sensor = new SensorDAO();
 
@@ -59,9 +58,22 @@ export class SensorRepository {
         return await this.repo.save(sensor);
     }
 
-    async getSensorByMac(macAddress: string): Promise<SensorDAO> {
+    async getSensorByMac(
+        gatewayMac: string,
+        macAddress: string
+    ): Promise<SensorDAO> {
         return findOrThrowNotFound(
-            await this.repo.find({ where: { macAddress } }),
+            await this.repo.find({
+            relations: {
+                gateway: true,    
+            },
+            where: {
+                macAddress,
+                gateway: {
+                    macAddress: gatewayMac,
+                },
+            },
+            }),
             () => true,
             `Sensor with macAddress '${macAddress}' not found`
         );
@@ -104,8 +116,8 @@ export class SensorRepository {
         
     }
 
-    async deleteSensor(macAddress: string): Promise<void> {
-        await this.repo.remove(await this.getSensorByMac(macAddress));
+    async deleteSensor(gatewayMac:string, macAddress: string): Promise<void> {
+        await this.repo.remove(await this.getSensorByMac(gatewayMac, macAddress));
     }
 
 }

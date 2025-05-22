@@ -22,7 +22,9 @@ export class SensorDAO {
     @Column({ nullable: true })
     unit: string;
 
-    @ManyToOne(() => GatewayDAO, (gateway) => gateway.sensors)
+    @ManyToOne(() => GatewayDAO, (gateway) => gateway.sensors, {
+        onDelete: "CASCADE"
+    })
     @JoinColumn({ name: "gatewayId" })
     gateway: GatewayDAO;
 

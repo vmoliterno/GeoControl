@@ -32,14 +32,8 @@ router.post(
   authenticateUser([UserType.Admin, UserType.Operator]),
   async (req, res, next) => {
     try {
-      res
-        .status(201)
-        .json(
-          await gw.createGateway(
-            req.params.networkCode,
-            GatewayFromJSON(req.body)
-          )
-        );
+      await gw.createGateway(req.params.networkCode, GatewayFromJSON(req.body));
+      res.status(201).send();
     } catch (error) {
       next(error);
     }
@@ -52,7 +46,11 @@ router.get(
   authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]),
   async (req, res, next) => {
     try {
-      res.status(200).json(await gw.getGateway(req.params.networkCode, req.params.gatewayMac));
+      res
+        .status(200)
+        .json(
+          await gw.getGateway(req.params.networkCode, req.params.gatewayMac)
+        );
     } catch (error) {
       next(error);
     }

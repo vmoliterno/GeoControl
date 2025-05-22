@@ -16,7 +16,9 @@ export class GatewayDAO {
   @Column({ nullable: true })
   description: string;
 
-  @ManyToOne(() => NetworkDAO, (network) => network.gateways)
+  @ManyToOne(() => NetworkDAO, (network) => network.gateways, {
+    onDelete: "CASCADE"
+  })
   @JoinColumn({ name: "NetworkId" })
   network: NetworkDAO;
 
