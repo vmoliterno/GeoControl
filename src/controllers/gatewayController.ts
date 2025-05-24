@@ -74,6 +74,7 @@ export async function updateGateway(
   newGatewayMAC: string,
   gatewayDto: GatewayDTO
 ): Promise<GatewayDTO> {
+  console.log("update gateway controoller");
   const networkRepo = new NetworkRepository();
   await networkRepo.getNetworkByCode(networkCode);
   const gatewayRepo = new GatewayRepository();
