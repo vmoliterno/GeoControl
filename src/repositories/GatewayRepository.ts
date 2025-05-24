@@ -79,11 +79,7 @@ export class GatewayRepository {
     name?: string,
     description?: string
   ): Promise<GatewayDAO> {
-    console.log("start getGatewayByMac");
     const gateway = await this.getGatewayByMac(networkCode, macAddress);
-        console.log("end getGatewayByMac");
-
-
     if (newMacAddress) {
       throwConflictIfFound(
         await this.repo.find({ where: { macAddress: newMacAddress } }),
