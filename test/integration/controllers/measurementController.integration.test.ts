@@ -99,16 +99,6 @@ describe("measurementController integration", () => {
             getNetworkByCode: jest.fn().mockResolvedValue(fakeNetworkDAO),
         }));
         
-        /*
-        (GatewayRepository as jest.Mock).mockImplementation(() => ({
-        getGatewayByMac: jest.fn().mockResolvedValue(fakeGatewayDAO),
-        }));
-        
-        (SensorRepository as jest.Mock).mockImplementation(() => ({
-        getSensorByMac: jest.fn().mockResolvedValue(fake),
-        }));
-        */
-        
         (MeasurementRepository as jest.Mock).mockImplementation(() => ({
             getMeasurementsByNetworkCode: jest.fn().mockResolvedValue([
                 {
@@ -240,16 +230,6 @@ describe("measurementController integration", () => {
             getNetworkByCode: jest.fn().mockResolvedValue(fakeNetworkDAO),
         }));
         
-        /*
-        (GatewayRepository as jest.Mock).mockImplementation(() => ({
-        getGatewayByMac: jest.fn().mockResolvedValue(fakeGatewayDAO),
-        }));
-        
-        (SensorRepository as jest.Mock).mockImplementation(() => ({
-        getSensorByMac: jest.fn().mockResolvedValue(fake),
-        }));
-        */
-        
         (MeasurementRepository as jest.Mock).mockImplementation(() => ({
             getMeasurementsByNetworkCode: jest.fn().mockResolvedValue([
                 {
@@ -301,126 +281,129 @@ describe("measurementController integration", () => {
         ]);
     });
     
-    /* FIX NEL CONTROLLER?
     it("get outliers of a network: mapperService integration", async () => {
-    // Mock Network
-    const fakeNetworkDAO: NetworkDAO = {
-    id: 1,
-    code: "NET1",
-    name: undefined,
-    description: undefined,
-    gateways: undefined,
-    };
-    
-    // Mock Gateway
-    const fakeGatewayDAO: GatewayDAO = {
-    id: 1,
-    macAddress: "00:1A:2B:3C:4D:5E",
-    name: undefined,
-    description: undefined,
-    network: fakeNetworkDAO,
-    sensors: undefined,
-    };
-    
-    // Mock Sensors
-    const fakeSensor1DAO: SensorDAO = {
-    id: 1,
-    macAddress: "71:B1:CE:01:C6:A9",
-    name: undefined,
-    description: undefined,
-    variable: undefined,
-    unit: undefined,
-    gateway: fakeGatewayDAO,
-    measurements: undefined,
-    };
-    
-    const fakeSensor2DAO: SensorDAO = {
-    id: 2,
-    macAddress: "81:B2:CA:11:D6:A8",
-    name: undefined,
-    description: undefined,
-    variable: undefined,
-    unit: undefined,
-    gateway: fakeGatewayDAO,
-    measurements: undefined,
-    };
-    
-    // Mock Measurements
-    const fakeMeasurement1DAO: MeasurementDAO = {
-    id: 1,
-    createdAt: new Date("2025-02-18T16:00:00Z"),
-    value: 30.5,
-    isOutlier: false,
-    sensor: fakeSensor1DAO,
-    };
-    
-    const fakeMeasurement2DAO: MeasurementDAO = {
-    id: 2,
-    createdAt: new Date("2025-02-18T17:00:00Z"),
-    value: 23.5,
-    isOutlier: false,
-    sensor: fakeSensor2DAO,
-    };
-    
-    const fakeMeasurement3DAO: MeasurementDAO = {
-    id: 3,
-    createdAt: new Date("2025-02-18T18:00:00Z"),
-    value: 40.5,
-    isOutlier: true,
-    sensor: fakeSensor2DAO,
-    };
-    
-    const expectedDTO = {
-    createdAt: fakeMeasurement3DAO.createdAt,
-    value: fakeMeasurement3DAO.value,
-    isOutlier: fakeMeasurement3DAO.isOutlier,
-    };
-    
-    (NetworkRepository as jest.Mock).mockImplementation(() => ({
-    getNetworkByCode: jest.fn().mockResolvedValue(fakeNetworkDAO),
-    }));
-    
-    (MeasurementRepository as jest.Mock).mockImplementation(() => ({
-    getMeasurementsByNetworkCode: jest.fn().mockResolvedValue([
-    {
-    sensorMacs: fakeSensor1DAO.macAddress,
-    measurements: [fakeMeasurement1DAO],
-    },
-    {
-    sensorMacs: fakeSensor2DAO.macAddress,
-    measurements: [fakeMeasurement2DAO, fakeMeasurement3DAO],
-    },
-    ]),
-    }));
-    
-    // Mock computeMeasurementsStats
-    (computeMeasurementsStats as jest.Mock).mockImplementation((measurements) => ({
-    startDate:undefined,
-    endDate:undefined,
-    mean: 27.0,
-    variance: 7.56,
-    upperThreshold: 28.95,
-    lowerThreshold: 17.95,
-    }));
-    
-    const result = await measurementController.getOutliersByNetworkCode("NET1");
-    
-    expect(result).toEqual([
-    {
-    sensorMacAddress: fakeSensor2DAO.macAddress,
-    measurements: [expectedDTO],
-    stats: {
-    startDate:undefined,
-    endDate:undefined,
-    mean: 27.0,
-    variance: 7.56,
-    upperThreshold: 28.95,
-    lowerThreshold: 17.95,
-    },
-    },
-    ]);
+        // Mock Network
+        const fakeNetworkDAO: NetworkDAO = {
+            id: 1,
+            code: "NET1",
+            name: undefined,
+            description: undefined,
+            gateways: undefined,
+        };
+        
+        // Mock Gateway
+        const fakeGatewayDAO: GatewayDAO = {
+            id: 1,
+            macAddress: "00:1A:2B:3C:4D:5E",
+            name: undefined,
+            description: undefined,
+            network: fakeNetworkDAO,
+            sensors: undefined,
+        };
+        
+        // Mock Sensors
+        const fakeSensor1DAO: SensorDAO = {
+            id: 1,
+            macAddress: "71:B1:CE:01:C6:A9",
+            name: undefined,
+            description: undefined,
+            variable: undefined,
+            unit: undefined,
+            gateway: fakeGatewayDAO,
+            measurements: undefined,
+        };
+        
+        const fakeSensor2DAO: SensorDAO = {
+            id: 2,
+            macAddress: "81:B2:CA:11:D6:A8",
+            name: undefined,
+            description: undefined,
+            variable: undefined,
+            unit: undefined,
+            gateway: fakeGatewayDAO,
+            measurements: undefined,
+        };
+        
+        // Mock Measurements
+        const fakeMeasurement1DAO: MeasurementDAO = {
+            id: 1,
+            createdAt: new Date("2025-02-18T16:00:00Z"),
+            value: 30.5,
+            isOutlier: false,
+            sensor: fakeSensor1DAO,
+        };
+        
+        const fakeMeasurement2DAO: MeasurementDAO = {
+            id: 2,
+            createdAt: new Date("2025-02-18T17:00:00Z"),
+            value: 23.5,
+            isOutlier: false,
+            sensor: fakeSensor2DAO,
+        };
+        
+        const fakeMeasurement3DAO: MeasurementDAO = {
+            id: 3,
+            createdAt: new Date("2025-02-18T18:00:00Z"),
+            value: 40.5,
+            isOutlier: true,
+            sensor: fakeSensor2DAO,
+        };
+        
+        const expectedDTO = {
+            createdAt: fakeMeasurement3DAO.createdAt,
+            value: fakeMeasurement3DAO.value,
+            isOutlier: fakeMeasurement3DAO.isOutlier,
+        };
+        
+        (NetworkRepository as jest.Mock).mockImplementation(() => ({
+            getNetworkByCode: jest.fn().mockResolvedValue(fakeNetworkDAO),
+        }));
+        
+        (MeasurementRepository as jest.Mock).mockImplementation(() => ({
+            getMeasurementsByNetworkCode: jest.fn().mockResolvedValue([
+                {
+                    sensorMacs: fakeSensor1DAO.macAddress,
+                    measurements: [fakeMeasurement1DAO],
+                },
+                {
+                    sensorMacs: fakeSensor2DAO.macAddress,
+                    measurements: [fakeMeasurement2DAO, fakeMeasurement3DAO],
+                },
+            ]),
+        }));
+        
+        // Mock computeMeasurementsStats
+        (computeMeasurementsStats as jest.Mock).mockImplementation((measurements) => ({
+            startDate:undefined,
+            endDate:undefined,
+            mean: 27.0,
+            variance: 7.56,
+            upperThreshold: 28.95,
+            lowerThreshold: 17.95,
+        }));
+        
+        const result = await measurementController.getOutliersByNetworkCode("NET1");
+        
+        expect(result).toEqual([
+            {
+                sensorMacAddress: fakeSensor1DAO.macAddress,
+                measurements: undefined,
+                stats: undefined,
+            },
+            {
+                sensorMacAddress: fakeSensor2DAO.macAddress,
+                measurements: [expectedDTO],
+                stats: {
+                    startDate:undefined,
+                    endDate:undefined,
+                    mean: 27.0,
+                    variance: 7.56,
+                    upperThreshold: 28.95,
+                    lowerThreshold: 17.95,
+                },
+            },
+        ]);
     });
-    */
     
     it("storeMeasurement", async () => {
         // Mock Network
