@@ -143,12 +143,12 @@ function createMeasurmentDTO(
 function createMeasurmentsDTO(
   sensorMacAddress: string,
   stats?: StatsDTO,
-  measurments?: Array<MeasurementDTO>
+  measurements?: Array<MeasurementDTO>
 ): MeasurementsDTO {
   return removeNullAttributes({
     sensorMacAddress,
     stats,
-    measurments,
+    measurements,
   }) as MeasurementsDTO;
 }
 
