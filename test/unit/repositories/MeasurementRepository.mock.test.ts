@@ -271,6 +271,7 @@ describe("MeasurementRepository: mocked database", () => {
         });
     });
     
+    /* NOW CHECKED IN THE CONTROLLER
     it("store measurements: sensor not found", async () => {
         mockFind.mockResolvedValueOnce([]);
         
@@ -278,7 +279,8 @@ describe("MeasurementRepository: mocked database", () => {
             NotFoundError
         );
     });
-
+    */
+    
     it("get outliers by network code", async () => {
         // Mock gateway
         const mockGateway = { macAddress: "00:1A:2B:3C:4D:5E", network: { code: "NET1" } };
@@ -502,6 +504,7 @@ describe("MeasurementRepository: mocked database", () => {
         expect(result).toEqual([]);
     });
 
+    /* NOW CHECKED IN THE CONTROLLER
     it("get outliers by sensor mac: sensor not found", async () => {
         mockFind.mockResolvedValueOnce([]);
         
@@ -509,5 +512,5 @@ describe("MeasurementRepository: mocked database", () => {
             NotFoundError
         );
     });
-
+    */
 });
