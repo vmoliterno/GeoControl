@@ -9,7 +9,8 @@ export class MeasurementDAO {
     id: number;
     @Column({ nullable: false })
     createdAt: Date;
-    @Column({ nullable: false })
+    @Column({ type: "float", nullable: false })
+    //@Column({ nullable: false })
     value: number;
     @Column({ nullable: true })
     isOutlier: boolean;
