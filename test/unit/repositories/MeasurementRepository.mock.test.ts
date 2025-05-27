@@ -273,22 +273,22 @@ describe("MeasurementRepository: mocked database", () => {
     
     /* NOW CHECKED IN THE CONTROLLER
     it("store measurements: sensor not found", async () => {
-        mockFind.mockResolvedValueOnce([]);
-        
-        await expect(repo.storeMeasurement("fakeSensor")).rejects.toThrow(
-            NotFoundError
-        );
+    mockFind.mockResolvedValueOnce([]);
+    
+    await expect(repo.storeMeasurement("fakeSensor")).rejects.toThrow(
+    NotFoundError
+    );
     });
     */
     
     it("get outliers by network code", async () => {
         // Mock gateway
         const mockGateway = { macAddress: "00:1A:2B:3C:4D:5E", network: { code: "NET1" } };
-
+        
         // Mock sensors
         const mockSensor1 = { macAddress: "71:B1:CE:01:C6:A9", gateway: mockGateway };
         const mockSensor2 = { macAddress: "71:B1:CE:01:C6:B0", gateway: mockGateway };
-
+        
         // Mock measurements (only outliers)
         const mockMeasurement1 = {
             createdAt: new Date("2025-02-18T16:00:00Z"),
@@ -302,15 +302,15 @@ describe("MeasurementRepository: mocked database", () => {
             isOutlier: true,
             sensor: { macAddress: "71:B1:CE:01:C6:B0" },
         };
-
+        
         // Mock repository calls
         mockFind
-            .mockResolvedValueOnce([mockGateway]) // Gateways
-            .mockResolvedValueOnce([mockSensor1, mockSensor2]) // Sensors
-            .mockResolvedValueOnce([mockMeasurement1, mockMeasurement2]); // Measurements
+        .mockResolvedValueOnce([mockGateway]) // Gateways
+        .mockResolvedValueOnce([mockSensor1, mockSensor2]) // Sensors
+        .mockResolvedValueOnce([mockMeasurement1, mockMeasurement2]); // Measurements
         
         const result = await repo.getOutliersByNetworkCode("NET1");
-
+        
         expect(result).toEqual([
             {
                 sensorMacs: "71:B1:CE:01:C6:A9",
@@ -321,17 +321,17 @@ describe("MeasurementRepository: mocked database", () => {
                 measurements: [mockMeasurement2],
             },
         ]);
-
+        
         expect(mockFind).toHaveBeenNthCalledWith(1, {
             relations: { network: true },
             where: { network: { code: "NET1" } },
         });
-
+        
         expect(mockFind).toHaveBeenNthCalledWith(2, {
             relations: { gateway: true },
             where: { gateway: { macAddress: mockGateway.macAddress } },
         });
-
+        
         expect(mockFind).toHaveBeenNthCalledWith(3, {
             relations: { sensor: true },
             where: {
@@ -340,14 +340,14 @@ describe("MeasurementRepository: mocked database", () => {
             },
         });
     });
-
+    
     it("get outliers by network code: with optional parameters", async () => {
         // Mock gateway
         const mockGateway = { macAddress: "00:1A:2B:3C:4D:5E", network: { code: "NET1" } };
-
+        
         // Mock sensor
         const mockSensor = { macAddress: "71:B1:CE:01:C6:A9", gateway: mockGateway };
-
+        
         // Mock measurements
         const mockMeasurement1 = {
             createdAt: new Date("2025-02-18T16:00:00Z"),
@@ -360,27 +360,27 @@ describe("MeasurementRepository: mocked database", () => {
             value: 30.0,
             isOutlier: true,
             sensor: { macAddress: "71:B1:CE:01:C6:A9" },
-              };
-
+        };
+        
         mockFind
-            .mockResolvedValueOnce([mockGateway]) // Gateways
-            .mockResolvedValueOnce([mockSensor]) // Sensors
-            .mockResolvedValueOnce([mockMeasurement1]); // Measurements
-
+        .mockResolvedValueOnce([mockGateway]) // Gateways
+        .mockResolvedValueOnce([mockSensor]) // Sensors
+        .mockResolvedValueOnce([mockMeasurement1]); // Measurements
+        
         const repo = new MeasurementRepository();
         const result = await repo.getOutliersByNetworkCode(
             "NET1",
             "2025-02-18T15:00:00Z",
             "2025-02-18T17:00:00Z"
         );
-
+        
         expect(result).toEqual([
             {
                 sensorMacs: mockSensor.macAddress,
                 measurements: [mockMeasurement1],
             },
         ]);
-
+        
         expect(mockFind).toHaveBeenNthCalledWith(3, {
             relations: { sensor: true },
             where: {
@@ -393,19 +393,19 @@ describe("MeasurementRepository: mocked database", () => {
             },
         });
     });
-
+    
     it("get measurements by sensor mac", async () => {
         // Mock Sensor
         const mockSensor = new SensorDAO();
         mockSensor.macAddress = "71:B1:CE:01:C6:A9";
-
+        
         // Mock Measurements
         const mockMeasurement1 = new MeasurementDAO();
         mockMeasurement1.createdAt = new Date("2025-02-18T16:00:00Z");
         mockMeasurement1.value = 21.8567;
         mockMeasurement1.isOutlier = false;
         mockMeasurement1.sensor = mockSensor;
-
+        
         const mockMeasurement2 = new MeasurementDAO();
         mockMeasurement2.createdAt = new Date("2025-02-18T17:00:00Z");
         mockMeasurement2.value = 22.5;
@@ -414,11 +414,11 @@ describe("MeasurementRepository: mocked database", () => {
         
         // Mock repository call
         mockFind.mockResolvedValueOnce([mockMeasurement1, mockMeasurement2]);
-
+        
         const result = await repo.getMeasurementsBySensorMac(mockSensor.macAddress);
-
+        
         expect(result).toEqual([mockMeasurement1, mockMeasurement2]);
-
+        
         expect(mockFind).toHaveBeenCalledWith({
             relations: { sensor: true },
             where: {
@@ -428,18 +428,61 @@ describe("MeasurementRepository: mocked database", () => {
             },
         });
     });
-
+    
+    it("get measurements by sensor mac: with optional parameters", async () => {
+        // Mock Sensor
+        const mockSensor = new SensorDAO();
+        mockSensor.macAddress = "71:B1:CE:01:C6:A9";
+        
+        // Mock Measurements
+        const mockMeasurement1 = new MeasurementDAO();
+        mockMeasurement1.createdAt = new Date("2025-02-18T16:00:00Z");
+        mockMeasurement1.value = 21.8567;
+        mockMeasurement1.isOutlier = false;
+        mockMeasurement1.sensor = mockSensor;
+        
+        const mockMeasurement2 = new MeasurementDAO();
+        mockMeasurement2.createdAt = new Date("2025-02-18T17:00:00Z");
+        mockMeasurement2.value = 22.5;
+        mockMeasurement2.isOutlier = true;
+        mockMeasurement2.sensor = mockSensor;
+        
+        // Mock repository call
+        mockFind.mockResolvedValueOnce([mockMeasurement1, mockMeasurement2]);
+        
+        const result = await repo.getMeasurementsBySensorMac(
+            mockSensor.macAddress,
+            "2025-02-18T15:00:00Z",
+            "2025-02-18T18:00:00Z"
+        );
+        
+        expect(result).toEqual([mockMeasurement1, mockMeasurement2]);
+        
+        expect(mockFind).toHaveBeenCalledWith({
+            relations: { sensor: true },
+            where: {
+                sensor: {
+                    macAddress: mockSensor.macAddress,
+                },
+                createdAt: Between(
+                    new Date("2025-02-18T15:00:00Z"),
+                    new Date("2025-02-18T18:00:00Z")
+                ),
+            },
+        });
+    });
+    
     it("get measurements by sensor mac: no measurements", async () => {
         // Mock Sensor
         const mockSensor = new SensorDAO();
         mockSensor.macAddress = "71:B1:CE:01:C6:A9";
         
         mockFind.mockResolvedValueOnce([]);
-
+        
         const result = await repo.getMeasurementsBySensorMac(mockSensor.macAddress);
-
+        
         expect(result).toEqual([]);
-
+        
         expect(mockFind).toHaveBeenCalledWith({
             relations: { sensor: true },
             where: {
@@ -449,38 +492,38 @@ describe("MeasurementRepository: mocked database", () => {
             },
         });
     });
-
+    
     it("get outliers by sensor mac", async () => {
         // Mock Sensor
         const mockSensor = new SensorDAO();
         mockSensor.macAddress = "71:B1:CE:01:C6:A9";
-
+        
         // Mock Measurements
         const mockMeasurement1 = new MeasurementDAO();
         mockMeasurement1.createdAt = new Date("2025-02-18T16:00:00Z");
         mockMeasurement1.value = 21.8567;
         mockMeasurement1.isOutlier = false;
         mockMeasurement1.sensor = mockSensor;
-
+        
         const mockMeasurement2 = new MeasurementDAO();
         mockMeasurement2.createdAt = new Date("2025-02-18T17:00:00Z");
         mockMeasurement2.value = 22.5;
         mockMeasurement2.isOutlier = true;
         mockMeasurement2.sensor = mockSensor;
-
+        
         // Mock repository calls
         mockFind
-            .mockResolvedValueOnce([mockSensor]) // Sensors
-            .mockResolvedValueOnce([mockMeasurement2]); // Measurements
+        .mockResolvedValueOnce([mockSensor]) // Sensors
+        .mockResolvedValueOnce([mockMeasurement2]); // Measurements
         
         const result = await repo.getOutliersBySensorMac(mockSensor.macAddress);
-
+        
         expect(result).toEqual([mockMeasurement2]);
-
+        
         expect(mockFind).toHaveBeenNthCalledWith(1, {
             where: { macAddress: mockSensor.macAddress },
         });
-
+        
         expect(mockFind).toHaveBeenNthCalledWith(2, {
             relations: { sensor: true },
             where: {
@@ -489,28 +532,76 @@ describe("MeasurementRepository: mocked database", () => {
             },
         });
     });
-
+    
+    it("get outliers by sensor mac: with optional parameters", async () => {
+        // Mock Sensor
+        const mockSensor = new SensorDAO();
+        mockSensor.macAddress = "71:B1:CE:01:C6:A9";
+        
+        // Mock Measurements (only outliers)
+        const mockMeasurement1 = new MeasurementDAO();
+        mockMeasurement1.createdAt = new Date("2025-02-18T16:00:00Z");
+        mockMeasurement1.value = 25.5;
+        mockMeasurement1.isOutlier = true;
+        mockMeasurement1.sensor = mockSensor;
+        
+        const mockMeasurement2 = new MeasurementDAO();
+        mockMeasurement2.createdAt = new Date("2025-02-18T18:00:00Z"); // Outside range
+        mockMeasurement2.value = 30.0;
+        mockMeasurement2.isOutlier = true;
+        mockMeasurement2.sensor = mockSensor;
+        
+        // Mock repository calls
+        mockFind
+        .mockResolvedValueOnce([mockSensor]) // Sensors
+        .mockResolvedValueOnce([mockMeasurement1]); // Measurements (filtered by date)
+        
+        const result = await repo.getOutliersBySensorMac(
+            mockSensor.macAddress,
+            "2025-02-18T15:00:00Z",
+            "2025-02-18T17:00:00Z"
+        );
+        
+        expect(result).toEqual([mockMeasurement1]);
+        
+        expect(mockFind).toHaveBeenNthCalledWith(1, {
+            where: { macAddress: mockSensor.macAddress },
+        });
+        
+        expect(mockFind).toHaveBeenNthCalledWith(2, {
+            relations: { sensor: true },
+            where: {
+                sensor: { macAddress: mockSensor.macAddress },
+                isOutlier: true,
+                createdAt: Between(
+                    new Date("2025-02-18T15:00:00Z"),
+                    new Date("2025-02-18T17:00:00Z")
+                ),
+            },
+        });
+    });
+    
     it("get outliers by sensor mac: no measurements", async () => {
         // Mock Sensor
         const mockSensor = new SensorDAO();
         mockSensor.macAddress = "71:B1:CE:01:C6:A9";
         
         mockFind
-            .mockResolvedValueOnce([mockSensor]) // Sensors;
-            .mockResolvedValueOnce([]);
-
+        .mockResolvedValueOnce([mockSensor]) // Sensors;
+        .mockResolvedValueOnce([]);
+        
         const result = await repo.getOutliersBySensorMac(mockSensor.macAddress);
-
+        
         expect(result).toEqual([]);
     });
-
+    
     /* NOW CHECKED IN THE CONTROLLER
     it("get outliers by sensor mac: sensor not found", async () => {
-        mockFind.mockResolvedValueOnce([]);
-        
-        await expect(repo.getOutliersBySensorMac("fakeSensor")).rejects.toThrow(
-            NotFoundError
-        );
+    mockFind.mockResolvedValueOnce([]);
+    
+    await expect(repo.getOutliersBySensorMac("fakeSensor")).rejects.toThrow(
+    NotFoundError
+    );
     });
     */
 });
