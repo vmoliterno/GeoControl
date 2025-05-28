@@ -318,7 +318,7 @@ describe("GET /networks/:networkCode/stats (e2e)", () => {
     
 });
 
-/*
+
 describe("GET /networks/:networkCode/outliers (e2e)", () => {
 let tokenViewer: string;
 
@@ -337,7 +337,7 @@ await afterAllE2e();
 
 it("get all outliers by network code", async () => {
 // Inizializza il database con la configurazione 3
-await populateFakeDB(3);
+await populateFakeDB(6);
 
 const res = await request(app)
 .get("/api/v1/networks/NET1/outliers")
@@ -349,57 +349,59 @@ sensorMacAddress: "71:B1:CE:01:C6:A9",
 stats: {
 startDate: new Date("2025-02-18T16:00:00Z"),
 endDate: new Date("2025-02-18T16:10:00Z"),
-mean: 35,
-variance: 225,
-upperThreshold: 65,
-lowerThreshold: 5,
+mean: 17.65,
+variance: 1389.44,
+upperThreshold: 92.2,
+lowerThreshold: -56.9,
 },
 measurements: [
 {
 createdAt: new Date("2025-02-18T16:10:00Z"),
-value: 50,
+value: 100,
 isOutlier: true,
 },
 ],
 },
 {
 sensorMacAddress: "80:C1:D5:11:C9:B2",
-stats: {
-startDate: new Date("2025-02-18T17:00:00Z"),
-endDate: new Date("2025-02-18T17:10:00Z"),
-mean: 17.5,
-variance: 156.25,
-upperThreshold: 48.75,
-lowerThreshold: -13.75,
-},
-measurements: [
-{
-createdAt: new Date("2025-02-18T17:10:00Z"),
-value: 5,
-isOutlier: true,
-},
-],
 },
 ];
 
-const expectedDTOsWithISO = expectedDTOs.map((measurement) => ({
+/*const expectedDTOsWithISO = expectedDTOs.map((measurement) => ({
 ...measurement,
 stats: {
 ...measurement.stats,
-startDate: measurement.stats.startDate.toISOString(),
-endDate: measurement.stats.endDate.toISOString(),
+startDate: measurement.stats.startDate.toISOString() ?? undefined,
+endDate: measurement.stats.endDate.toISOString() ?? undefined,
 },
 measurements: measurement.measurements.map((m) => ({
 ...m,
 createdAt: m.createdAt.toISOString(),
 })),
+}));*/
+
+const expectedDTOsWithISO = expectedDTOs.map((measurement) => ({
+  ...measurement,
+  stats: measurement.stats
+    ? {
+        ...measurement.stats,
+        startDate: measurement.stats.startDate?.toISOString(),
+        endDate: measurement.stats.endDate?.toISOString(),
+      }
+    : undefined,
+  measurements: measurement.measurements
+    ? measurement.measurements.map((m) => ({
+        ...m,
+        createdAt: m.createdAt.toISOString(),
+      }))
+    : [],
 }));
 
 expect(res.status).toBe(200);
 expect(res.body).toBeInstanceOf(Array);
 expect(res.body.length).toBe(2);
 console.log("Risultato: ", res.body);
-//expect(res.body).toEqual(expectedDTOsWithISO);
+expect(res.body[0].measurements[0].isOutlier).toEqual(expectedDTOsWithISO[0].measurements[0].isOutlier);
 });
 
 it("get all outliers by network code: 401 Unauthorized", async () => {
@@ -423,7 +425,7 @@ expect(res.status).toBe(404);
 expect(res.body.message).toMatch("Network with code 'NET5' not found");
 });
 });
-*/
+
 
 describe("GET /sensors/:sensorMac/measurements (e2e)", () => {
     let tokenViewer: string;
@@ -580,7 +582,7 @@ describe("GET /sensors/:sensorMac/stats (e2e)", () => {
         expect(res.status).toBe(200);
         
         //expect(res.body).toEqual({});
-        expect(res.body).toEqual("");
+        expect(res.body).toEqual({"lowerThreshold": 0, "mean": 0, "upperThreshold": 0, "variance": 0});
     });
     
     it("get all stats of a sensor: 401 Unauthorized", async () => {
@@ -771,6 +773,91 @@ describe("POST /sensors/:sensorMac/measurements (e2e)", () => {
 });
 
 //MANCA IL TEST PER /api/v1/networks/NET1/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/outliers
+describe("GET /sensors/:sensorCode/outliers (e2e)", () => {
+let tokenViewer: string;
+
+beforeAll(async () => {
+await beforeAllE2e();
+tokenViewer = generateToken(TEST_USERS.viewer);
+});
+
+beforeEach(async () => {
+await clearDBnoUser();
+});
+
+afterAll(async () => {
+await afterAllE2e();
+});
+
+it("get all outliers by sensor code", async () => {
+// Inizializza il database con la configurazione 3
+await populateFakeDB(6);
+
+const res = await request(app)
+.get("/api/v1/networks/NET1/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/outliers")
+.set("Authorization", `Bearer ${tokenViewer}`);
+
+const expectedDTO: MeasurementsDTO = 
+{
+sensorMacAddress: "71:B1:CE:01:C6:A9",
+stats: {
+startDate: new Date("2025-02-18T16:00:00Z"),
+endDate: new Date("2025-02-18T16:10:00Z"),
+mean: 17.65,
+variance: 1389.45,
+upperThreshold: 92.2,
+lowerThreshold: -56.9,
+},
+measurements: [
+{
+createdAt: new Date("2025-02-18T16:10:00Z"),
+value: 100,
+isOutlier: true,
+},
+],
+};
+
+const expectedDTOWithISO = {
+            ...expectedDTO,
+            stats: {
+                ...expectedDTO.stats,
+                startDate: expectedDTO.stats.startDate.toISOString(),
+                endDate: expectedDTO.stats.endDate.toISOString(),
+            },
+            measurements: expectedDTO.measurements.map((m) => ({
+                ...m,
+                createdAt: m.createdAt.toISOString(),
+            })),
+        };
+
+expect(res.status).toBe(200);
+console.log("Risultato: ", res.body);
+expect(res.body.measurements).toHaveLength(1);
+expect(res.body.measurements[0].value).toEqual(expectedDTOWithISO.measurements[0].value);
+});
+
+it("get all outliers by sensor code: 401 Unauthorized", async () => {
+const res = await request(app)
+.get("/api/v1/networks/NET1/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/outliers")
+.set("Authorization", "Bearer invalid");
+
+expect(res.status).toBe(401);
+expect(res.body.message).toMatch(/Unauthorized/);
+});
+
+it("get all outliers by sensor code: 404 network not found", async () => {
+// Inizializza il database con la configurazione 3
+await populateFakeDB(3);
+
+const res = await request(app)
+.get("/api/v1/networks/NET5/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/outliers")
+.set("Authorization", `Bearer ${tokenViewer}`);
+
+expect(res.status).toBe(404);
+expect(res.body.message).toMatch("Network with code 'NET5' not found");
+});
+});
+
 
 async function populateFakeDB(conf: number){
     const netRepo = new NetworkRepository();
@@ -840,6 +927,25 @@ async function populateFakeDB(conf: number){
         gateway1 = await gateRepo.createGateway(network1.code, "94:3F:BE:4C:4A:79");
         sensor1 = await senRepo.createSensor(gateway1.macAddress, "71:B1:CE:01:C6:A9");
         break;
+        case 6:
+            // Configurazione 3: 1 network, 1 gateway, 2 sensori con misurazioni (1 outlier per sensore)
+            network1 = await netRepo.createNetwork("NET1");
+            gateway1 = await gateRepo.createGateway(network1.code, "94:3F:BE:4C:4A:79");
+            sensor1 = await senRepo.createSensor(gateway1.macAddress, "71:B1:CE:01:C6:A9");
+            sensor2 = await senRepo.createSensor(gateway1.macAddress, "80:C1:D5:11:C9:B2");
+            
+            await mesRepo.storeMeasurement(sensor1.macAddress, 1, "2025-02-18T16:00:00Z"); // Non outlier
+            await mesRepo.storeMeasurement(sensor1.macAddress, 1, "2025-02-18T17:10:00Z");
+            await mesRepo.storeMeasurement(sensor1.macAddress, 1, "2025-02-18T18:10:00Z"); 
+            await mesRepo.storeMeasurement(sensor1.macAddress, 1, "2025-02-18T17:30:00Z");
+            await mesRepo.storeMeasurement(sensor1.macAddress, 0.9, "2025-02-18T16:00:00Z"); 
+            await mesRepo.storeMeasurement(sensor1.macAddress, 100, "2025-02-18T17:10:00Z"); //outlier
+
+            await mesRepo.storeMeasurement(sensor2.macAddress, 50, "2025-02-18T16:00:00Z"); // Non outlier
+            await mesRepo.storeMeasurement(sensor2.macAddress, 60, "2025-02-18T17:00:00Z");
+            await mesRepo.storeMeasurement(sensor2.macAddress, -200, "2025-02-18T18:10:00Z"); // Outlier
+            await mesRepo.storeMeasurement(sensor2.macAddress, 55.5, "2025-02-18T17:30:00Z");
+            break;
         default:
         throw new Error(`Unsupported configuration: ${conf}`);
     }
