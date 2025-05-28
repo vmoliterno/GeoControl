@@ -21,7 +21,7 @@ router.get("", (req, res, next) => {
 });
 */
 // Create a new network (Admin & Operator)
-router.post("", authenticateUser([UserType.Admin]), async (req, res, next) => {
+router.post("", authenticateUser([UserType.Admin,  UserType.Operator]), async (req, res, next) => {
   try {
     await createNetwork(NetworkFromJSON(req.body));
     res.status(201).send();
