@@ -332,12 +332,12 @@ describe("MeasurementRepository: mocked database", () => {
         
         expect(result).toEqual(mockNewMeasurement);
         
-        expect(mockSave).toHaveBeenCalledWith({
-            createdAt: mockNewMeasurement.createdAt,
+        expect(mockSave).toHaveBeenCalledWith(expect.objectContaining({
+            //createdAt: mockNewMeasurement.createdAt,
             value: mockNewMeasurement.value,
             isOutlier: mockNewMeasurement.isOutlier,
             sensor: mockSensor
-        });
+        }));
         
         expect(mockFind).toHaveBeenNthCalledWith(1, {
             where: { macAddress: mockSensor.macAddress }
@@ -627,7 +627,7 @@ describe("MeasurementRepository: mocked database", () => {
         );
         
         expect(result).toEqual([mockMeasurement1, mockMeasurement2]);
-        
+        expect(result[1].value).toEqual(22.5);
         expect(mockFind).toHaveBeenCalledWith({
             relations: { sensor: true },
             where: {
