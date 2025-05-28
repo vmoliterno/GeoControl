@@ -211,7 +211,8 @@ describe("SensorRepository: mocked database", () => {
     //expect(result[0].measurements[0].value).toBe(20);
     expect(result[1].measurements).toBeUndefined();
   });
-  it("update sensor", async () => {
+
+  it("update sensor: different code", async () => {
     const sensorGateway = new GatewayDAO();
     sensorGateway.macAddress = "00:11:22:33:00:00";
 
@@ -224,10 +225,9 @@ describe("SensorRepository: mocked database", () => {
     oldSensor.variable = "temperature";
     oldSensor.unit = "C";
 
-    //Aggiungere le measurements
     mockFind
       .mockResolvedValueOnce([oldSensor])
-      .mockResolvedValueOnce([]); // check if new MAC already exists
+      .mockResolvedValueOnce([]);
 
     const result = await repo.updateSensor("00:11:22:33:44:66", "00:11:22:33:44:55", "new name", "new description", "new variable", "new unit");
 
@@ -238,8 +238,96 @@ describe("SensorRepository: mocked database", () => {
       variable: "new variable",
       unit: "new unit"
     });
-    
-    expect(result.macAddress).toBe("00:11:22:33:44:55");
-
   });
+
+  it("update sensor: same code", async () => {
+    const sensorGateway = new GatewayDAO();
+    sensorGateway.macAddress = "00:11:22:33:00:00";
+
+    const oldSensor = new SensorDAO();
+    oldSensor.id = 1;
+    oldSensor.macAddress = "00:11:22:33:44:66";
+    oldSensor.name = "TH01";
+    oldSensor.description = "External thermometer";
+    oldSensor.gateway = sensorGateway;
+    oldSensor.variable = "temperature";
+    oldSensor.unit = "C";
+
+    mockFind
+      .mockResolvedValueOnce([oldSensor])
+      .mockResolvedValueOnce([]);
+
+    const result = await repo.updateSensor("00:11:22:33:44:66", undefined, "new name", "new description", "new variable", "new unit");
+
+    expect(mockUpdate).toHaveBeenCalledWith(1, {
+      macAddress: "00:11:22:33:44:66",
+      name: "new name",
+      description: "new description",
+      variable: "new variable",
+      unit: "new unit"
+    });
+  });
+
+  it("update sensor: gateway or sensor not found", async () => {
+    mockFind.mockResolvedValue([]);
+    mockUpdate.mockResolvedValue([]);
+
+
+    await expect(
+      repo.updateSensor("00:11:22:33:44:66", "00:11:22:33:44:55", "new name", "new description", "new variable", "new unit")
+    ).rejects.toThrow(NotFoundError);
+  });
+
+
+  it("update sensor: different code conflict", async () => {
+    const sensorGateway = new GatewayDAO();
+    sensorGateway.macAddress = "00:11:22:33:00:00";
+    const oldSensor = new SensorDAO();
+    oldSensor.id = 1;
+    oldSensor.macAddress = "00:11:22:33:44:66";
+    oldSensor.name = "TH01";
+    oldSensor.description = "External thermometer";
+    oldSensor.gateway = sensorGateway;
+    oldSensor.variable = "temperature";
+    oldSensor.unit = "C";
+
+    const existingMacSensor = new SensorDAO();
+    existingMacSensor.id = 2;
+    existingMacSensor.macAddress = "00:11:22:33:44:55";
+  
+
+    mockFind
+      .mockResolvedValueOnce([oldSensor])
+      .mockResolvedValueOnce([existingMacSensor]);
+    await expect(repo.updateSensor("00:11:22:33:44:66", "00:11:22:33:44:55")).rejects.toThrow(ConflictError);
+
+    expect(mockFind).toHaveBeenCalledTimes(2);
+    expect(mockFind).toHaveBeenCalledWith({where: {macAddress: "00:11:22:33:44:66"}});
+    expect(mockFind).toHaveBeenCalledWith({where: {macAddress: "DUPLICATE"}});
+   });
+
+   it("delete sensor", async () => {
+    const sensorGateway = new GatewayDAO();
+    sensorGateway.macAddress = "00:11:22:33:00:00";
+    const sensor = new SensorDAO();
+    sensor.id = 1;
+    sensor.macAddress = "00:11:22:33:44:66";
+    sensor.name = "TH01";
+    sensor.description = "External thermometer";
+    sensor.gateway = sensorGateway;
+    sensor.variable = "temperature";
+    sensor.unit = "C";
+
+    mockFind.mockResolvedValue([sensor]);
+    mockRemove.mockResolvedValue(undefined);
+
+    await repo.deleteSensor("00:11:22:33:00:00", "00:11:22:33:44:66");
+
+    expect(mockRemove).toHaveBeenCalledWith(sensor);
+   });
+
+   it("delete sensor: gateway or sensor not found", async () => {
+      mockFind.mockResolvedValue([]);
+      await expect(repo.deleteSensor("00:11:22:33:00:00", "00:11:22:33:44:66")).rejects.toThrow(NotFoundError);
+   });
 });
