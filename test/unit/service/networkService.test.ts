@@ -1,7 +1,5 @@
 import { NetworkDAO } from "@models/dao/NetworkDAO";
-import { Gateway as GatewayDTO } from "@models/dto/Gateway";
 import { createNetworkDTO, mapNetworkDAOToDTO } from "@services/mapperService";
-import { mock } from "node:test";
 
 const mockMap = jest.fn();
 
