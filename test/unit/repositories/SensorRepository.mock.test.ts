@@ -2,9 +2,13 @@ import { SensorRepository } from "@repositories/SensorRepository";
 import { SensorDAO } from "@dao/SensorDAO";
 import { ConflictError } from "@models/errors/ConflictError";
 import { NotFoundError } from "@models/errors/NotFoundError";
+import { NetworkDAO } from "@models/dao/NetworkDAO";
+import { GatewayDAO } from "@models/dao/GatewayDAO";
+import { MeasurementDAO } from "@models/dao/MeasurementDAO";
 
 const mockFind = jest.fn();
 const mockSave = jest.fn();
+const mockUpdate = jest.fn();
 const mockRemove = jest.fn();
 
 jest.mock("@database", () => ({
@@ -12,6 +16,7 @@ jest.mock("@database", () => ({
     getRepository: () => ({
       find: mockFind,
       save: mockSave,
+      update: mockUpdate,
       remove: mockRemove
     })
   }
@@ -25,7 +30,9 @@ describe("SensorRepository: mocked database", () => {
   });
 
   it("create sensor", async () => {
-    mockFind.mockResolvedValue([]);
+    
+    const sensorGateway = new GatewayDAO();
+    sensorGateway.macAddress = "00:11:22:33:00:00";
 
     const savedSensor = new SensorDAO();
     savedSensor.macAddress = "00:11:22:33:44:66";
@@ -33,10 +40,14 @@ describe("SensorRepository: mocked database", () => {
     savedSensor.description = "External thermometer";
     savedSensor.variable = "temperature";
     savedSensor.unit = "C";
+    savedSensor.gateway = sensorGateway;
+
+    mockFind.mockImplementationOnce(() => Promise.resolve([sensorGateway]))
+             .mockImplementationOnce(() => Promise.resolve([]));
 
     mockSave.mockResolvedValue(savedSensor);
 
-    const result = await repo.createSensor("00:11:22:33:44:66", "TH01", "External thermometer", "temperature", "C");
+    const result = await repo.createSensor("00:11:22:33:00:00", "00:11:22:33:44:66", "TH01", "External thermometer", "temperature", "C");
 
     expect(result).toBeInstanceOf(SensorDAO);
     expect(result.macAddress).toBe("00:11:22:33:44:66");
@@ -44,40 +55,101 @@ describe("SensorRepository: mocked database", () => {
     expect(result.description).toBe("External thermometer");
     expect(result.variable).toBe("temperature");
     expect(result.unit).toBe("C");
+    expect(result.gateway.macAddress).toBe("00:11:22:33:00:00")
     expect(mockSave).toHaveBeenCalledWith({
       macAddress: "00:11:22:33:44:66",
       name: "TH01",
       description: "External thermometer",
       variable: "temperature",
-      unit: "C"
+      unit: "C",
+      gateway: sensorGateway
+    });
+  });
+
+  it("create sensor with only required field", async () => {
+  
+    const sensorGateway = new GatewayDAO();
+    sensorGateway.macAddress = "00:11:22:33:00:00";
+
+    const savedSensor = new SensorDAO();
+    savedSensor.macAddress = "00:11:22:33:44:66";
+    savedSensor.gateway = sensorGateway;
+
+    mockFind.mockImplementationOnce(() => Promise.resolve([sensorGateway]))
+             .mockImplementationOnce(() => Promise.resolve([]));
+
+    mockSave.mockResolvedValue(savedSensor);
+
+    const result = await repo.createSensor("00:11:22:33:00:00", "00:11:22:33:44:66");
+
+    expect(result).toBeInstanceOf(SensorDAO);
+    expect(result.macAddress).toBe("00:11:22:33:44:66");
+    expect(result.name).toBeUndefined();
+    expect(result.description).toBeUndefined();
+    expect(result.variable).toBeUndefined();
+    expect(result.unit).toBeUndefined();
+    expect(result.gateway.macAddress).toBe("00:11:22:33:00:00");
+    expect(mockSave).toHaveBeenCalledWith({
+      macAddress: "00:11:22:33:44:66",
+      gateway: sensorGateway
     });
   });
 
   it("create sensor: conflict", async () => {
+    const sensorGateway = new GatewayDAO();
+    sensorGateway.macAddress = "00:11:22:33:00:00"
     const existingSensor = new SensorDAO();
     existingSensor.macAddress = "00:11:22:33:44:66";
     existingSensor.name = "TH01";
     existingSensor.description = "External thermometer";
     existingSensor.variable = "temperature";
     existingSensor.unit = "C";
+    existingSensor.gateway = sensorGateway;
 
     mockFind.mockResolvedValue([existingSensor]);
 
     await expect(
-      repo.createSensor("00:11:22:33:44:66", "another", "another", "another", "another")
+      repo.createSensor("00:11:22:33:00:00", "00:11:22:33:44:66", "another", "another", "another", "another")
     ).rejects.toThrow(ConflictError);
   });
 
+  /*Controllare se è necessario insierire anche il caso in cui la network del gateway non esista*/
+
+  it("create sensor: gateway not exist", async () => {
+    mockFind.mockImplementationOnce(() => Promise.resolve([]));
+
+    await expect(repo.createSensor("77:77:77:77:77:77", "00:11:22:33:44:66", "TH01", "External thermometer", "temperature", "C"))
+      .rejects.toThrow(NotFoundError);
+
+  });
+
   it("get sensor by mac", async () => {
+    const sensorGateway = new GatewayDAO();
+    sensorGateway.macAddress = "00:11:22:33:00:00";
     const foundSensor = new SensorDAO();
     foundSensor.macAddress = "00:11:22:33:44:66";
+    foundSensor.name = "TH01";
+    foundSensor.description = "External thermometer";
+    foundSensor.variable = "temperature";
+    foundSensor.unit = "C";
+    foundSensor.gateway = sensorGateway;
+
+    /*Capire come va fatta measurement e se va inserita 
+    const measurement = new MeasurementDAO();
+    measurement.createdAt = "2025-02-18T16:00:00Z"
+    */
+
 
     mockFind.mockResolvedValue([foundSensor]);
 
     const result = await repo.getSensorByMac("00:11:22:33:00:00", "00:11:22:33:44:66");
     expect(result).toBe(foundSensor);
-    /*Controllare cosa mettere sotto questa riga*/
-    expect(result.variable).toBe("temperature");
+    expect(result.macAddress).toBe("00:11:22:33:44:66");
+    expect(result.gateway.macAddress).toBe("00:11:22:33:00:00");
+    //expect(result.measurments).toHaveLength(1);
+    //expect(result.measuremnts[0].createdAt).toBe();
+    //expect(result.measurments[0].isOutlier).toBe(false);
+    //expect(result.measurments[0].value).toBe(20)
   });
 
   it("get sensor by mac: sensor not found", async () => {
@@ -103,5 +175,71 @@ describe("SensorRepository: mocked database", () => {
       NotFoundError
     );
   });
+ //Capire se è davvero necessario farlo 3 volte e capire come inserire anche la network
+  it("get all sensors by gateway", async () => {
+    const sensorGateway = new GatewayDAO();
+    sensorGateway.macAddress = "00:11:22:33:00:00";
+    const sensor1 = new SensorDAO();
+    sensor1.macAddress = "00:11:22:33:44:66";
+    sensor1.name = "TH01";
+    sensor1.description = "External thermometer";
+    sensor1.gateway = sensorGateway;
+    sensor1.variable = "temperature";
+    sensor1.unit = "C";
 
+    const sensor2 = new SensorDAO();
+    sensor2.macAddress = "00:11:22:33:55:77";
+    sensor2.name = "TH02";
+    sensor2.description = "External thermometer";
+    sensor2.gateway = sensorGateway;
+    sensor2.variable = "temperature";
+    sensor2.unit = "C";
+
+    //aggiungere le measurements almeno ad uno dei due
+
+    mockFind.mockResolvedValue([sensor1, sensor2]);
+
+    const result = await repo.getAllSensorsByGateway("00:11:22:33:00:00");
+    expect(Array.isArray(result)).toBe(true);
+    expect(result).toHaveLength(2);
+    expect(result[0]).toBeInstanceOf(SensorDAO);
+    expect(result[1]).toBeInstanceOf(SensorDAO);
+    //expect(result[0].measurements).toBeDefined();
+    //expect(result[0].measurements.length).toBe(1);
+    //expect(result[0].measurments[0].createdAt).toBe();
+    //expect(result[0].measurements[0].isOutlier).toBe(false);
+    //expect(result[0].measurements[0].value).toBe(20);
+    expect(result[1].measurements).toBeUndefined();
+  });
+  it("update sensor", async () => {
+    const sensorGateway = new GatewayDAO();
+    sensorGateway.macAddress = "00:11:22:33:00:00";
+
+    const oldSensor = new SensorDAO();
+    oldSensor.id = 1;
+    oldSensor.macAddress = "00:11:22:33:44:66";
+    oldSensor.name = "TH01";
+    oldSensor.description = "External thermometer";
+    oldSensor.gateway = sensorGateway;
+    oldSensor.variable = "temperature";
+    oldSensor.unit = "C";
+
+    //Aggiungere le measurements
+    mockFind
+      .mockResolvedValueOnce([oldSensor])
+      .mockResolvedValueOnce([]); // check if new MAC already exists
+
+    const result = await repo.updateSensor("00:11:22:33:44:66", "00:11:22:33:44:55", "new name", "new description", "new variable", "new unit");
+
+    expect(mockUpdate).toHaveBeenCalledWith(1, {
+      macAddress: "00:11:22:33:44:55",
+      name: "new name",
+      description: "new description",
+      variable: "new variable",
+      unit: "new unit"
+    });
+    
+    expect(result.macAddress).toBe("00:11:22:33:44:55");
+
+  });
 });
