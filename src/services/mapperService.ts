@@ -1,7 +1,7 @@
 import { Token as TokenDTO } from "@dto/Token";
 import { User as UserDTO } from "@dto/User";
 import { Network as NetworkDTO } from "@dto/Network";
-import {NetworkDAO} from "@dao/NetworkDAO"
+import { NetworkDAO } from "@dao/NetworkDAO";
 import { UserDAO } from "@models/dao/UserDAO";
 import { Sensor as SensorDTO } from "@dto/Sensor";
 import { SensorDAO } from "@models/dao/SensorDAO";
@@ -11,7 +11,7 @@ import { Measurement as MeasurementDTO } from "@dto/Measurement";
 import { MeasurementDAO } from "@models/dao/MeasurementDAO";
 import { Measurements as MeasurementsDTO } from "@dto/Measurements";
 import { Stats as StatsDTO } from "@dto/Stats";
-import { GatewayDAO } from "@models/dao/GatewayDAO";  
+import { GatewayDAO } from "@models/dao/GatewayDAO";
 import { Gateway as GatewayDTO } from "@dto/Gateway";
 
 export function createErrorDTO(
@@ -51,7 +51,7 @@ export function mapUserDAOToDTO(userDAO: UserDAO): UserDTO {
 export function createSensorDTO(
   macAddress: string,
   name?: string,
-  description?: string,  
+  description?: string,
   variable?: string,
   unit?: string
 ): SensorDTO {
@@ -60,7 +60,7 @@ export function createSensorDTO(
     name,
     description,
     variable,
-    unit
+    unit,
   }) as SensorDTO;
 }
 
@@ -94,14 +94,24 @@ export function createNetworkDTO(
   return removeNullAttributes({
     code,
     name,
-    description, 
-    gateways
+    description,
+    gateways,
   }) as NetworkDTO;
 }
 
 export function mapNetworkDAOToDTO(networkDAO: NetworkDAO): NetworkDTO {
-  return createNetworkDTO(networkDAO.code, networkDAO.name, networkDAO.description, 
-     networkDAO.gateways.map((g)=>mapGatewayDAOToDTO(g))
+  if (networkDAO.gateways) {
+    return createNetworkDTO(
+      networkDAO.code,
+      networkDAO.name,
+      networkDAO.description,
+      networkDAO.gateways.map((g) => mapGatewayDAOToDTO(g))
+    );
+  }
+  return createNetworkDTO(
+    networkDAO.code,
+    networkDAO.name,
+    networkDAO.description
   );
 }
 
@@ -124,7 +134,7 @@ export function mapGatewayDAOToDTO(gatewayDAO: GatewayDAO): GatewayDTO {
     gatewayDAO.macAddress,
     gatewayDAO.name,
     gatewayDAO.description,
-    gatewayDAO.sensors.map((s)=>mapSensorDAOToDTO(s))
+    gatewayDAO.sensors.map((s) => mapSensorDAOToDTO(s))
   );
 }
 
@@ -167,14 +177,13 @@ export async function mapMeasurementsToDTO(
   measurements: MeasurementDAO[],
   stats: StatsDTO
 ): Promise<MeasurementsDTO> {
-  if(measurements===undefined){
-    return{
-      sensorMacAddress:sensorMac,
-      stats:stats,
-      measurements:undefined
-    }
-  }
-  else if (measurements.length === 0) {
+  if (measurements === undefined) {
+    return {
+      sensorMacAddress: sensorMac,
+      stats: stats,
+      measurements: undefined,
+    };
+  } else if (measurements.length === 0) {
     return {
       sensorMacAddress: sensorMac,
       stats: undefined,

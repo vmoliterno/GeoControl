@@ -58,26 +58,18 @@ describe("NetworkRepository: mocked database", () => {
 
     const savedNetwork = new NetworkDAO();
     savedNetwork.code = "Net01";
-    savedNetwork.name = "Network 1";
-    savedNetwork.description = "Test Network";
 
     mockSave.mockResolvedValue(savedNetwork);
 
     const result = await repo.createNetwork(
-      "Net01",
-      "Network 1",
-      "Test Network"
+      "Net01"
     );
 
     expect(result).toBeInstanceOf(NetworkDAO);
     expect(result.code).toBe("Net01");
-    expect(result.name).toBe("Network 1");
-    expect(result.description).toBe("Test Network");
 
     expect(mockSave).toHaveBeenCalledWith({
       code: "Net01",
-      name: "Network 1",
-      description: "Test Network",
       gateways: undefined,
     });
   });
@@ -85,6 +77,8 @@ describe("NetworkRepository: mocked database", () => {
   it("create network: conflict -> code in use", async () => {
     const existingNetwork = new NetworkDAO();
     existingNetwork.code = "Net01";
+    existingNetwork.name = "Network 1";
+    existingNetwork.description = "Existing Test Network";
 
     mockFind.mockResolvedValue([existingNetwork]);
 
@@ -122,7 +116,7 @@ describe("NetworkRepository: mocked database", () => {
     mockFind.mockResolvedValue([existingNetwork]);
     mockUpdate.mockResolvedValue(undefined);
 
-    await repo.updateNetwork("Net01", "Net01", "New Name", "New Description");
+    await repo.updateNetwork("Net01", undefined, "New Name", "New Description");
 
     expect(mockUpdate).toHaveBeenCalledWith(1, {
       code: "Net01",
@@ -205,3 +199,5 @@ describe("NetworkRepository: mocked database", () => {
     await expect(repo.deleteNetwork("Net02")).rejects.toThrow(NotFoundError);
   });
 });
+
+
