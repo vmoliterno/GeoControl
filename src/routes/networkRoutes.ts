@@ -21,7 +21,7 @@ router.get("", (req, res, next) => {
 });
 */
 // Create a new network (Admin & Operator)
-router.post("", authenticateUser([UserType.Admin]), async (req, res, next) => {
+router.post("", authenticateUser([UserType.Admin,  UserType.Operator]), async (req, res, next) => {
   try {
     await createNetwork(NetworkFromJSON(req.body));
     res.status(201).send();
@@ -63,11 +63,7 @@ router.patch(
     }
   }
 );
-/*
-router.patch("/:networkCode", (req, res, next) => {
-  throw new AppError("Method not implemented", 500);
-});
-*/
+
 // Delete a network (Admin & Operator)
 router.delete(
   "/:networkCode",
