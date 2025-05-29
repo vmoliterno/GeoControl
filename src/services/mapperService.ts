@@ -146,7 +146,7 @@ export function mapGatewayDAOToDTO(gatewayDAO: GatewayDAO): GatewayDTO {
   );
 }
 
-function createMeasurmentDTO(
+export function createMeasurmentDTO(
   createdAt: Date,
   value: number,
   isOutlier?: boolean
@@ -158,19 +158,19 @@ function createMeasurmentDTO(
   }) as MeasurementDTO;
 }
 
-function createMeasurmentsDTO(
+export function createMeasurmentsDTO(
   sensorMacAddress: string,
   stats?: StatsDTO,
-  measurments?: Array<MeasurementDTO>
+  measurements?: Array<MeasurementDTO>
 ): MeasurementsDTO {
   return removeNullAttributes({
     sensorMacAddress,
     stats,
-    measurments,
+    measurements,
   }) as MeasurementsDTO;
 }
 
-function mapMeasurmentDAOToDTO(measurement: MeasurementDAO): MeasurementDTO {
+export function mapMeasurmentDAOToDTO(measurement: MeasurementDAO): MeasurementDTO {
   return createMeasurmentDTO(
     measurement.createdAt,
     measurement.value,
