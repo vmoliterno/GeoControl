@@ -2,9 +2,6 @@ import request from "supertest";
 import { app } from "@app";
 import { generateToken } from "@services/authService";
 import {
-  beforeAllE2e,
-  afterAllE2e,
-  TEST_NETWORKS,
   TEST_USERS,
   beforeEachNetworkE2e,
   afterEachNetworkE2e,
@@ -178,7 +175,7 @@ describe("Networks (e2e)", () => {
 
   it("update network, different code: ok", async () => {
     const network = {
-      code: "NET03",
+      code: "NET_NEW",
       description: "Test Network 3",
     };
 
@@ -197,7 +194,7 @@ describe("Networks (e2e)", () => {
     };
 
     const res = await request(app)
-      .patch("/api/v1/networks/NET01")
+      .patch("/api/v1/networks/NET_01")
       .set("Authorization", `Bearer invalid`)
       .send(network);
 
@@ -222,7 +219,7 @@ describe("Networks (e2e)", () => {
 
   it("update network: conflict", async () => {
     const network = {
-      code: "NET01",
+      code: "NET_NEW",
       name: "Network 3",
       description: "Test Network 3",
     };
@@ -244,7 +241,7 @@ describe("Networks (e2e)", () => {
     };
 
     const res = await request(app)
-      .patch("/api/v1/networks/invalid")
+      .patch("/api/v1/networks/inexistent")
       .set("Authorization", `Bearer ${tokenADMIN}`)
       .send(network);
 
@@ -256,7 +253,7 @@ describe("Networks (e2e)", () => {
 
   it("delete network by code: ok", async () => {
     const res = await request(app)
-      .delete(`/api/v1/networks/NET01`)
+      .delete(`/api/v1/networks/NET_NEW`)
       .set("Authorization", `Bearer ${tokenOPERATOR}`);
 
     expect(res.status).toBe(204);
@@ -272,7 +269,7 @@ describe("Networks (e2e)", () => {
 
   it("delete network by code: unauthorized", async () => {
     const res = await request(app)
-      .delete(`/api/v1/networks/NET01`)
+      .delete(`/api/v1/networks/NET02`)
       .set("Authorization", `Bearer invalid`);
     expect(res.status).toBe(401);
     expect(res.body.message).toMatch(/Unauthorized/);
@@ -280,7 +277,7 @@ describe("Networks (e2e)", () => {
 
   it("delete network by code: forbidden", async () => {
     const res = await request(app)
-      .delete(`/api/v1/networks/NET01`)
+      .delete(`/api/v1/networks/NET02`)
       .set("Authorization", `Bearer ${tokenVIEWER}`);
     expect(res.status).toBe(403);
     expect(res.body.message).toMatch(/Forbidden/);

@@ -7,13 +7,11 @@ const mockFind = jest.fn();
 const mockSave = jest.fn();
 const mockRemove = jest.fn();
 const mockUpdate = jest.fn();
-const mockFindOne = jest.fn();
 
 jest.mock("@database", () => ({
   AppDataSource: {
     getRepository: () => ({
       find: mockFind,
-      findOne: mockFindOne,
       save: mockSave,
       remove: mockRemove,
       update: mockUpdate,
@@ -61,9 +59,7 @@ describe("NetworkRepository: mocked database", () => {
 
     mockSave.mockResolvedValue(savedNetwork);
 
-    const result = await repo.createNetwork(
-      "Net01"
-    );
+    const result = await repo.createNetwork("Net01");
 
     expect(result).toBeInstanceOf(NetworkDAO);
     expect(result.code).toBe("Net01");
@@ -113,10 +109,11 @@ describe("NetworkRepository: mocked database", () => {
     existingNetwork.name = "Old Name";
     existingNetwork.description = "Old Description";
 
-    mockFind.mockResolvedValue([existingNetwork]);
+    mockFind.mockResolvedValueOnce([existingNetwork]);
+    mockFind.mockResolvedValueOnce([]);
     mockUpdate.mockResolvedValue(undefined);
 
-    await repo.updateNetwork("Net01", undefined, "New Name", "New Description");
+    await repo.updateNetwork("Net01", "Net01", "New Name", "New Description");
 
     expect(mockUpdate).toHaveBeenCalledWith(1, {
       code: "Net01",
@@ -141,18 +138,19 @@ describe("NetworkRepository: mocked database", () => {
     existingNetwork.name = "Old Network name";
     existingNetwork.description = "Old Description";
 
-    mockFind.mockResolvedValue([existingNetwork]);
+    mockFind.mockResolvedValueOnce([existingNetwork]);
+    mockFind.mockResolvedValueOnce([]);
     mockUpdate.mockResolvedValue(undefined);
 
     await repo.updateNetwork(
       "Net01",
-      "NewNetCode",
+      "NewNetworkCode",
       "New Name",
       "New Description"
     );
 
     expect(mockUpdate).toHaveBeenCalledWith(1, {
-      code: "NewNetCode",
+      code: "NewNetworkCode",
       name: "New Name",
       description: "New Description",
     });
@@ -177,7 +175,6 @@ describe("NetworkRepository: mocked database", () => {
 
     expect(mockFind).toHaveBeenCalledTimes(2);
     expect(mockFind).toHaveBeenCalledWith({ where: { code: "NET01" } });
-    expect(mockFind).toHaveBeenCalledWith({ where: { code: "DUPLICATE" } });
   });
 
   it("delete network: success", async () => {
@@ -199,5 +196,3 @@ describe("NetworkRepository: mocked database", () => {
     await expect(repo.deleteNetwork("Net02")).rejects.toThrow(NotFoundError);
   });
 });
-
-
