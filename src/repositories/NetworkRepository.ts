@@ -50,19 +50,19 @@ export class NetworkRepository {
     newDescription?: string
   ): Promise<void> {
     const network = await this.getNetworkByCode(code);
-
     // Check if the new code is provided and different from the current one
     if (newCode && newCode !== network.code) {
-      await this.getNetworkByCode(newCode);
+      throwConflictIfFound(
+        await this.repo.find({ where: { code: newCode } }),
+        () => true,
+        `Network with code '${newCode}' already exists`
+      );
     }
-
-    if (network !== undefined) {
-      await this.repo.update(network.id, {
-        code: newCode || network.code,
-        name: newName || network.name,
-        description: newDescription || network.description,
-      });
-    }
+    await this.repo.update(network.id, {
+      code: newCode || network.code,
+      name: newName || network.name,
+      description: newDescription || network.description,
+    });
   }
 
   async deleteNetwork(code: string): Promise<void> {

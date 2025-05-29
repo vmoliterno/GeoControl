@@ -26,6 +26,7 @@ describe("NetworkRepository: mocked database", () => {
     jest.clearAllMocks();
     jest.resetAllMocks();
   });
+  //---------------------------------Get All Networks---------------------------------
   it("getAllNetworks: success", async () => {
     const networks = [
       { code: "Net01", name: "N1", description: "Desc1" },
@@ -51,6 +52,7 @@ describe("NetworkRepository: mocked database", () => {
     expect(mockFind).toHaveBeenCalled();
   });
 
+  //---------------------------------Create Network---------------------------------
   it("create network: success", async () => {
     mockFind.mockResolvedValue([]);
 
@@ -83,6 +85,7 @@ describe("NetworkRepository: mocked database", () => {
     ).rejects.toThrow(ConflictError);
   });
 
+  //---------------------------------Get Network By Code---------------------------------
   it("get network by code: success", async () => {
     const foundNetwork = new NetworkDAO();
     foundNetwork.code = "Net01";
@@ -102,6 +105,7 @@ describe("NetworkRepository: mocked database", () => {
     await expect(repo.getNetworkByCode("Net02")).rejects.toThrow(NotFoundError);
   });
 
+  //------------------------------------Update Network---------------------------------------
   it("update network, same code: success", async () => {
     const existingNetwork = new NetworkDAO();
     existingNetwork.id = 1;
@@ -109,10 +113,9 @@ describe("NetworkRepository: mocked database", () => {
     existingNetwork.name = "Old Name";
 
     mockFind.mockResolvedValueOnce([existingNetwork]);
-    mockFind.mockResolvedValueOnce([]);
     mockUpdate.mockResolvedValue(undefined);
 
-    await repo.updateNetwork("Net01", undefined, "New Name", "New Description");
+    await repo.updateNetwork("Net01", "Net01", "New Name", "New Description");
 
     expect(mockUpdate).toHaveBeenCalledWith(1, {
       code: "Net01",
@@ -164,9 +167,8 @@ describe("NetworkRepository: mocked database", () => {
     conflictingNetwork.id = 2;
     conflictingNetwork.code = "NewNetCode";
 
-    mockFind
-      .mockResolvedValueOnce([existingNetwork])
-      .mockResolvedValueOnce([conflictingNetwork]);
+    mockFind.mockResolvedValueOnce([existingNetwork]);
+    mockFind.mockResolvedValueOnce([conflictingNetwork]);
 
     await expect(repo.updateNetwork("NET01", "NewNetCode")).rejects.toThrow(
       ConflictError
@@ -176,6 +178,7 @@ describe("NetworkRepository: mocked database", () => {
     expect(mockFind).toHaveBeenCalledWith({ where: { code: "NET01" } });
   });
 
+  //---------------------------------Delete Network---------------------------------
   it("delete network: success", async () => {
     const network = new NetworkDAO();
     network.id = 1;
