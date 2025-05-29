@@ -119,11 +119,19 @@ export function createGatewayDTO(
 }
 
 export function mapGatewayDAOToDTO(gatewayDAO: GatewayDAO): GatewayDTO {
-  return createGatewayDTO(
+  if(gatewayDAO.sensors){
+    return createGatewayDTO(
     gatewayDAO.macAddress,
     gatewayDAO.name,
     gatewayDAO.description,
     gatewayDAO.sensors.map((s)=>mapSensorDAOToDTO(s))
+  );
+  }
+  return createGatewayDTO(
+    gatewayDAO.macAddress,
+    gatewayDAO.name,
+    gatewayDAO.description,
+    //gatewayDAO.sensors.map((s)=>mapSensorDAOToDTO(s))
   );
 }
 
