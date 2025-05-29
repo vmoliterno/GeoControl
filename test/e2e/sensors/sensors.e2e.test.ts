@@ -217,7 +217,7 @@ describe("Sensor get and getAll (e2e)", () => {
 
     it("get sensor", async () => {
         const sensorRepository = new SensorRepository();
-        await sensorRepository.createSensor(gatewayMac, sensorMac, "name", "description", "variable", "unit");
+        await sensorRepository.createSensor(gatewayMac, sensorMac+"2", "name", "description", "variable", "unit");
         const res = await request(app)
             .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}`)
             .set("Authorization", `Bearer ${tokenOperator}`);
@@ -397,8 +397,8 @@ describe("Sensor update (e2e)", () => {
 
     it("update sensor: sensor conflict error", async () => {
         const sensorRepository = new SensorRepository();
-        await sensorRepository.createSensor(gatewayMac, sensorMac, "name", "desccription", "variable", "unit");
-        await sensorRepository.createSensor(gatewayMac, "00:11:22:33:44:55", "name", "desccription", "variable", "unit");
+        await sensorRepository.createSensor(gatewayMac, sensorMac, "name", "description", "variable", "unit");
+        await sensorRepository.createSensor(gatewayMac, "00:11:22:33:44:551", "name", "description", "variable", "unit");
         const res = await request(app)
             .patch(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}`)
             .set("Authorization", `Bearer ${tokenAdmin}`)
@@ -415,7 +415,7 @@ describe("Sensor update (e2e)", () => {
     it("update sensor: gateway conflict error", async () => {
         const sensorRepository = new SensorRepository();
         const gatewayRepository = new GatewayRepository();
-        await sensorRepository.createSensor(gatewayMac, sensorMac, "name", "desccription", "variable", "unit");
+        await sensorRepository.createSensor(gatewayMac, sensorMac+"1", "name", "desccription", "variable", "unit");
         await gatewayRepository.createGateway(networkCode, "00:11:22:33:44:55", "name", "desccription");
         const res = await request(app)
             .patch(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}`)
