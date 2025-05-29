@@ -63,11 +63,7 @@ router.patch(
     }
   }
 );
-/*
-router.patch("/:networkCode", (req, res, next) => {
-  throw new AppError("Method not implemented", 500);
-});
-*/
+
 // Delete a network (Admin & Operator)
 router.delete(
   "/:networkCode",

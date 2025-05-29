@@ -10,23 +10,23 @@ describe("UserController integration", () => {
     const fakeUserDAO: UserDAO = {
       username: "testuser",
       password: "secret",
-      type: UserType.Operator
+      type: UserType.Operator,
     };
 
     const expectedDTO = {
       username: fakeUserDAO.username,
-      type: fakeUserDAO.type
+      type: fakeUserDAO.type,
     };
 
     (UserRepository as jest.Mock).mockImplementation(() => ({
-      getUserByUsername: jest.fn().mockResolvedValue(fakeUserDAO)
+      getUserByUsername: jest.fn().mockResolvedValue(fakeUserDAO),
     }));
 
     const result = await userController.getUser("testuser");
 
     expect(result).toEqual({
       username: expectedDTO.username,
-      type: expectedDTO.type
+      type: expectedDTO.type,
     });
     expect(result).not.toHaveProperty("password");
   });
