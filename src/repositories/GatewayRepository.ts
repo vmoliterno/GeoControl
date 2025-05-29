@@ -3,6 +3,7 @@ import { Repository } from "typeorm";
 import { GatewayDAO } from "@models/dao/GatewayDAO";
 import { NetworkDAO } from "@models/dao/NetworkDAO";
 import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
+import { SensorDAO } from "@models/dao/SensorDAO";
 
 /**
  * Repository for managing gateways in the database.
@@ -11,10 +12,12 @@ import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
 export class GatewayRepository {
   private repo: Repository<GatewayDAO>;
   private networkRepo: Repository<NetworkDAO>;
+  private sensorRepo: Repository<SensorDAO>;
 
   constructor() {
     this.repo = AppDataSource.getRepository(GatewayDAO);
     this.networkRepo = AppDataSource.getRepository(NetworkDAO);
+    this.sensorRepo = AppDataSource.getRepository(SensorDAO);
   }
 
   /**
@@ -63,6 +66,12 @@ export class GatewayRepository {
       await this.repo.find({ where: { macAddress } }),
       () => true,
       `Gateway with macAddress '${macAddress}' already exists`
+    );
+
+    throwConflictIfFound(
+      await this.sensorRepo.find({ where: { macAddress } }),
+      () => true,
+      `Sensor with macAddress '${macAddress}' already exists`
     );
 
     const gateway = new GatewayDAO();
@@ -125,6 +134,11 @@ export class GatewayRepository {
         () => true,
         `Gateway with macAddress '${newMacAddress}' already exists`
       );
+      throwConflictIfFound(
+      await this.sensorRepo.find({ where: { macAddress } }),
+      () => true,
+      `Sensor with macAddress '${macAddress}' already exists`
+    );
     }
 
     gateway.macAddress = newMacAddress || gateway.macAddress;

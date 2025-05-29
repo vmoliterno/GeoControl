@@ -39,6 +39,11 @@ export class SensorRepository {
       () => true,
       `Sensor with macAddress '${macAddress}' already exists`
     );
+    throwConflictIfFound(
+      await this.gatewayRepo.find({ where: { macAddress } }),
+      () => true,
+      `Gateway with macAddress '${macAddress}' already exists`
+    );
 
     const gateway = findOrThrowNotFound(
       await this.gatewayRepo.find({ where: { macAddress: gatewayMac } }),
@@ -102,6 +107,12 @@ export class SensorRepository {
         () => true,
         `Sensor with macAddress '${newMacAddress}' already exists`
       );
+
+      throwConflictIfFound(
+      await this.gatewayRepo.find({ where: { macAddress } }),
+      () => true,
+      `Gateway with macAddress '${macAddress}' already exists`
+    );
     }
 
     await this.repo.update(sensor.id, {
