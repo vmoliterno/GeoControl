@@ -107,13 +107,12 @@ describe("NetworkRepository: mocked database", () => {
     existingNetwork.id = 1;
     existingNetwork.code = "Net01";
     existingNetwork.name = "Old Name";
-    existingNetwork.description = "Old Description";
 
     mockFind.mockResolvedValueOnce([existingNetwork]);
     mockFind.mockResolvedValueOnce([]);
     mockUpdate.mockResolvedValue(undefined);
 
-    await repo.updateNetwork("Net01", "Net01", "New Name", "New Description");
+    await repo.updateNetwork("Net01", undefined, "New Name", "New Description");
 
     expect(mockUpdate).toHaveBeenCalledWith(1, {
       code: "Net01",
