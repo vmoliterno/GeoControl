@@ -37,7 +37,7 @@ describe("SensorController integration", () => {
 
 
         const measurement=new MeasurementDAO();
-        //measurement.createdAt="2025-";
+        measurement.createdAt= new Date("2025");
         measurement.value=20;
         measurement.isOutlier=false;
 
@@ -60,11 +60,11 @@ describe("SensorController integration", () => {
         expect(result).toEqual({
         macAddress: "00:11:22:33:44:66",
         name: "TH01",
-        description: "external thermometer",
+        description: "External thermometer",
         variable: "temperature",
         unit: "C",    
         measurements: [{
-                //createdAt: "def",
+                createdAt: "2025",
                 value: 20,
                 isOutlier: false,
             }]

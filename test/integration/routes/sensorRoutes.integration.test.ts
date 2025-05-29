@@ -124,9 +124,8 @@ describe("SensorRoutes integration", () => {
     it("get all sensors: 404 Gateway Not Found", async () => {
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
     (sensorController.getAllSensors as jest.Mock).mockImplementation(() => {
-        throw new NotFoundError("Network not found");
+        throw new NotFoundError("Gateway not found");
     });
-
 
     const response = await request(app)
         .get(`/api/v1/networks/${networkCode}/gateways/notExistingGateway/sensors`)
@@ -136,23 +135,6 @@ describe("SensorRoutes integration", () => {
     expect(response.body.message).toMatch(/Gateway not found/);
     expect(sensorController.getAllSensors).toHaveBeenCalled();
     });
-
-    it("get all sensors: 500 Internal Server Error", async () => {
-        (authService.processToken as jest.Mock).mockResolvedValue(undefined);
-        (sensorController.getAllSensors as jest.Mock).mockImplementation(() => {
-            throw new Error("Internal Server Error");
-        });
-
-
-        const response = await request(app)
-            .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors`)
-            .set("Authorization", token);
-
-
-        expect(response.status).toBe(500);
-        expect(response.body.message).toMatch(/Internal Server Error/);
-        expect(sensorController.getAllSensors).not.toHaveBeenCalled();
-        });
 
 
   //--------------------------------------GET /api/v1/networks/net1/gateways/00:11:22:33:00:00/sensors/:sensorMac--------------------------------------

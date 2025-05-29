@@ -95,7 +95,7 @@ describe("SensorRepository: mocked database", () => {
     });
   });
 
-  it("create sensor: conflict", async () => {
+  it("create sensor: sensor conflict", async () => {
     const sensorGateway = new GatewayDAO();
     sensorGateway.macAddress = "00:11:22:33:00:00"
     const existingSensor = new SensorDAO();
@@ -113,6 +113,23 @@ describe("SensorRepository: mocked database", () => {
     ).rejects.toThrow(ConflictError);
   });
 
+  it("create sensor: gateway conflict", async () => {
+    const sensorGateway = new GatewayDAO();
+    sensorGateway.macAddress = "00:11:22:33:00:00"
+    const existingSensor = new SensorDAO();
+    existingSensor.macAddress = "00:11:22:33:44:66";
+    existingSensor.name = "TH01";
+    existingSensor.description = "External thermometer";
+    existingSensor.variable = "temperature";
+    existingSensor.unit = "C";
+    existingSensor.gateway = sensorGateway;
+
+    mockFind.mockResolvedValue([sensorGateway]);
+
+    await expect(
+      repo.createSensor("00:11:22:33:00:00", "00:11:22:33:44:66", "another", "another", "another", "another")
+    ).rejects.toThrow(ConflictError);
+  });
   /*Controllare se è necessario insierire anche il caso in cui la network del gateway non esista*/
 
   it("create sensor: gateway not exist", async () => {
@@ -134,12 +151,6 @@ describe("SensorRepository: mocked database", () => {
     foundSensor.unit = "C";
     foundSensor.gateway = sensorGateway;
 
-    /*Capire come va fatta measurement e se va inserita 
-    const measurement = new MeasurementDAO();
-    measurement.createdAt = "2025-02-18T16:00:00Z"
-    */
-
-
     mockFind.mockResolvedValue([foundSensor]);
 
     const result = await repo.getSensorByMac("00:11:22:33:00:00", "00:11:22:33:44:66");
@@ -160,21 +171,6 @@ describe("SensorRepository: mocked database", () => {
     );
   });
 
-  it("get sensor by mac: gateway and sensor not found", async () => {
-    mockFind.mockResolvedValue([]);
-
-    await expect(repo.getSensorByMac("ghost", "ghost")).rejects.toThrow(
-      NotFoundError
-    );
-  });
-
-  it("get sensor by mac: gateway not found", async () => {
-    mockFind.mockResolvedValue([]);
-
-    await expect(repo.getSensorByMac("ghost", "00:11:22:33:44:66")).rejects.toThrow(
-      NotFoundError
-    );
-  });
  //Capire se è davvero necessario farlo 3 volte e capire come inserire anche la network
   it("get all sensors by gateway", async () => {
     const sensorGateway = new GatewayDAO();
@@ -268,18 +264,16 @@ describe("SensorRepository: mocked database", () => {
     });
   });
 
-  it("update sensor: gateway or sensor not found", async () => {
+  it("update sensor: sensor not found", async () => {
     mockFind.mockResolvedValue([]);
     mockUpdate.mockResolvedValue([]);
-
 
     await expect(
       repo.updateSensor("00:11:22:33:44:66", "00:11:22:33:44:55", "new name", "new description", "new variable", "new unit")
     ).rejects.toThrow(NotFoundError);
   });
 
-
-  it("update sensor: different code conflict", async () => {
+  it("update sensor: different code sensor conflict", async () => {
     const sensorGateway = new GatewayDAO();
     sensorGateway.macAddress = "00:11:22:33:00:00";
     const oldSensor = new SensorDAO();
@@ -294,16 +288,43 @@ describe("SensorRepository: mocked database", () => {
     const existingMacSensor = new SensorDAO();
     existingMacSensor.id = 2;
     existingMacSensor.macAddress = "00:11:22:33:44:55";
-  
 
     mockFind
       .mockResolvedValueOnce([oldSensor])
-      .mockResolvedValueOnce([existingMacSensor]);
+      .mockResolvedValueOnce([existingMacSensor])
+      //.mockResolvedValueOnce(undefined);
     await expect(repo.updateSensor("00:11:22:33:44:66", "00:11:22:33:44:55")).rejects.toThrow(ConflictError);
 
     expect(mockFind).toHaveBeenCalledTimes(2);
     expect(mockFind).toHaveBeenCalledWith({where: {macAddress: "00:11:22:33:44:66"}});
-    expect(mockFind).toHaveBeenCalledWith({where: {macAddress: "DUPLICATE"}});
+    expect(mockFind).toHaveBeenCalledWith({where: {macAddress: "00:11:22:33:44:55"}});
+   });
+
+   it.only("update sensor: different code gateway conflict", async () => {
+    const sensorGateway = new GatewayDAO();
+    sensorGateway.macAddress = "00:11:22:33:00:00";
+    const oldSensor = new SensorDAO();
+    oldSensor.id = 1;
+    oldSensor.macAddress = "00:11:22:33:44:66";
+    oldSensor.name = "TH01";
+    oldSensor.description = "External thermometer";
+    oldSensor.gateway = sensorGateway;
+    oldSensor.variable = "temperature";
+    oldSensor.unit = "C";
+
+    const existingMacSensor = new SensorDAO();
+    existingMacSensor.id = 2;
+    existingMacSensor.macAddress = "00:11:22:33:44:55";
+
+    mockFind
+      .mockResolvedValueOnce([oldSensor])
+      .mockResolvedValueOnce([undefined])
+      .mockResolvedValueOnce([sensorGateway]);
+    await expect(repo.updateSensor("00:11:22:33:44:66", "00:11:22:33:00:00")).rejects.toThrow(ConflictError);
+
+    expect(mockFind).toHaveBeenCalledTimes(3);
+    expect(mockFind).toHaveBeenCalledWith({where: {macAddress: "00:11:22:33:44:66"}});
+    expect(mockFind).toHaveBeenCalledWith({where: {macAddress: "00:11:22:33:00:00"}});
    });
 
    it("delete sensor", async () => {

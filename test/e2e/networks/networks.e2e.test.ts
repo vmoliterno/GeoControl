@@ -23,7 +23,7 @@ describe("Networks (e2e)", () => {
     await afterEachNetworkE2e();
   });
 
-  //-----------------------------------------GET /api/v1/networks-----------------------------------------
+  //-----------------------------------------GET /api/v1/networks          -----------------------------------------
   it("get all networks: ok", async () => {
     const res = await request(app)
       .get("/api/v1/networks")
