@@ -135,9 +135,9 @@ export class GatewayRepository {
         `Gateway with macAddress '${newMacAddress}' already exists`
       );
       throwConflictIfFound(
-      await this.sensorRepo.find({ where: { macAddress } }),
+      await this.sensorRepo.find({ where: { macAddress: newMacAddress } }),
       () => true,
-      `Sensor with macAddress '${macAddress}' already exists`
+      `Sensor with macAddress '${newMacAddress}' already exists`
     );
     }
 
