@@ -775,3 +775,91 @@ describe("measurementController integration", () => {
         );
     });
 });
+
+describe("checkPath cases", () => {
+    it("Valid path", async () => {
+        const networkCode = "NET1";
+        const gatewayMac = "00:1A:2B:3C:4D:5E";
+        const sensorMac = "71:B1:CE:01:C6:A9";
+        
+        (NetworkRepository as jest.Mock).mockImplementation(() => ({
+            getNetworkByCode: jest.fn().mockResolvedValue({ code: networkCode })
+        }));
+        
+        (GatewayRepository as jest.Mock).mockImplementation(() => ({
+            getGatewayByMac: jest.fn().mockResolvedValue({ macAddress: gatewayMac })
+        }));
+        
+        (SensorRepository as jest.Mock).mockImplementation(() => ({
+            getSensorByMac: jest.fn().mockResolvedValue({ macAddress: sensorMac })
+        }));
+        
+        await expect(measurementController.checkPath(networkCode, gatewayMac, sensorMac)).resolves.not.toThrow();
+    });
+
+    it("Invalid path: Network not found", async () => {
+        const networkCode = "NETT1";
+        const gatewayMac = "00:1A:2B:3C:4D:5E";
+        const sensorMac = "71:B1:CE:01:C6:A9";
+        
+        (NetworkRepository as jest.Mock).mockImplementation(() => ({
+            getNetworkByCode: jest.fn(()=>{
+                throw new NotFoundError(`Network with code '${networkCode}' not found`);
+            })
+        }));
+        
+        (GatewayRepository as jest.Mock).mockImplementation(() => ({
+            getGatewayByMac: jest.fn().mockResolvedValue({ macAddress: gatewayMac })
+        }));
+        
+        (SensorRepository as jest.Mock).mockImplementation(() => ({
+            getSensorByMac: jest.fn().mockResolvedValue({ macAddress: sensorMac })
+        }));
+        
+        await expect(measurementController.checkPath(networkCode, gatewayMac, sensorMac)).rejects.toThrow(NotFoundError);
+    });
+
+    it("Invalid path: Gateway not found", async () => {
+        const networkCode = "NET1";
+        const gatewayMac = "00:1A:2B:3C:4D.5E";
+        const sensorMac = "71:B1:CE:01:C6:A9";
+        
+        (NetworkRepository as jest.Mock).mockImplementation(() => ({
+            getNetworkByCode: jest.fn().mockResolvedValue({ code: networkCode })
+        }));
+
+        (GatewayRepository as jest.Mock).mockImplementation(() => ({
+            getGatewayByMac: jest.fn(()=>{
+                throw new NotFoundError(`Gateway with mac '${gatewayMac}' not found`);
+            })
+        }));
+        
+        (SensorRepository as jest.Mock).mockImplementation(() => ({
+            getSensorByMac: jest.fn().mockResolvedValue({ macAddress: sensorMac })
+        }));
+        
+        await expect(measurementController.checkPath(networkCode, gatewayMac, sensorMac)).rejects.toThrow(NotFoundError);
+    });
+
+    it("Invalid path: Sensor not found", async () => {
+        const networkCode = "NET1";
+        const gatewayMac = "00:1A:2B:3C:4D.5E";
+        const sensorMac = "71:B1:CE:01:CL:A9";
+        
+        (NetworkRepository as jest.Mock).mockImplementation(() => ({
+            getNetworkByCode: jest.fn().mockResolvedValue({ code: networkCode })
+        }));
+
+        (GatewayRepository as jest.Mock).mockImplementation(() => ({
+            getGatewayByMac: jest.fn().mockResolvedValue({ macAddress: gatewayMac })
+        }));
+
+        (SensorRepository as jest.Mock).mockImplementation(() => ({
+            getSensorByMac: jest.fn(()=>{
+                throw new NotFoundError(`Sensor with mac '${sensorMac}' not found`);
+            })
+        }));
+
+        await expect(measurementController.checkPath(networkCode, gatewayMac, sensorMac)).rejects.toThrow(NotFoundError);
+    });
+});

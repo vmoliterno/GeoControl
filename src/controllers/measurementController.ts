@@ -169,7 +169,7 @@ export async function getOutliersBySensorMac(
   return mapMeasurementsToDTO(sensorMac, outliers, stats);
 }
 
-async function checkPath(
+export async function checkPath(
   networkCode: string,
   gatewayMac?: string,
   sensorMac?: string
