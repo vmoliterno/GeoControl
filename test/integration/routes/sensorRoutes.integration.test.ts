@@ -1,6 +1,6 @@
 import request from "supertest";
 import { app } from "@app";
-import * as authService from "@services/authService"
+import * as authService from "@services/authService";
 import * as sensorController from "@controllers/sensorController";
 import { Sensor as SensorDTO } from "@dto/Sensor";
 import { UnauthorizedError } from "@models/errors/UnauthorizedError";
@@ -9,10 +9,8 @@ import { UserType } from "@models/UserType";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import { ConflictError } from "@models/errors/ConflictError";
 
-
 jest.mock("@services/authService");
 jest.mock("@controllers/sensorController");
-
 
 describe("SensorRoutes integration", () => {
   const token = "Bearer faketoken";
@@ -25,15 +23,15 @@ describe("SensorRoutes integration", () => {
     jest.resetAllMocks();
   });
 
-
   //--------------------------------------GET /api/v1/networks/net1/gateways/00:11:22:33:00:00/sensors--------------------------------------
   it("get all sensors: no sensor found", async () => {
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
     (sensorController.getAllSensors as jest.Mock).mockResolvedValue([]);
 
-
     const response = await request(app)
-      .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors`)
+      .get(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors`
+      )
       .set("Authorization", token);
 
     expect(response.status).toBe(200);
@@ -46,37 +44,35 @@ describe("SensorRoutes integration", () => {
     expect(sensorController.getAllSensors).toHaveBeenCalled();
   });
 
-
   it("get all sensor", async () => {
     const mockSensors: SensorDTO[] = [
-        {
-            macAddress: "00:11:22:33:44:66",
-            name: "TH01",
-            description: "External thermometer",
-            variable: "temperature",
-            unit: "C"
-        },
-        {
-            macAddress: "00:11:22:33:44:55",
-            name: "TH02",
-            description: "External thermometer",
-            variable: "temperature",
-            unit: "C",
-           // measurments: [{crearedAt}]
-        }
+      {
+        macAddress: "00:11:22:33:44:66",
+        name: "TH01",
+        description: "External thermometer",
+        variable: "temperature",
+        unit: "C",
+      },
+      {
+        macAddress: "00:11:22:33:44:55",
+        name: "TH02",
+        description: "External thermometer",
+        variable: "temperature",
+        unit: "C",
+        // measurments: [{crearedAt}]
+      },
     ];
-
 
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
     (sensorController.getAllSensors as jest.Mock).mockResolvedValue(
       mockSensors
     );
 
-
     const response = await request(app)
-      .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors`)
+      .get(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors`
+      )
       .set("Authorization", token);
-
 
     expect(response.status).toBe(200);
     expect(response.body).toEqual(mockSensors);
@@ -88,17 +84,14 @@ describe("SensorRoutes integration", () => {
     expect(sensorController.getAllSensors).toHaveBeenCalled();
   });
 
-
   it("get all sensors: 401 UnauthorizedError", async () => {
     (authService.processToken as jest.Mock).mockImplementation(() => {
       throw new UnauthorizedError("Unauthorized: No token provided");
     });
 
-
     const response = await request(app)
       .get("/api/v1/networks/net1/gateways/00:11:22:33:00:00/sensors")
       .set("Authorization", "Bearer invalid");
-
 
     expect(response.status).toBe(401);
     expect(response.body.message).toMatch(/Unauthorized/);
@@ -108,57 +101,56 @@ describe("SensorRoutes integration", () => {
   it("get all sensors: 404 Network not found", async () => {
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
     (sensorController.getAllSensors as jest.Mock).mockImplementation(() => {
-        throw new NotFoundError("Network not found");
+      throw new NotFoundError("Network not found");
     });
 
-
     const response = await request(app)
-        .get(`/api/v1/networks/NotExistingNetwork/gateways/${gatewayMacAddress}/sensors`)
-        .set("Authorization", token);
+      .get(
+        `/api/v1/networks/NotExistingNetwork/gateways/${gatewayMacAddress}/sensors`
+      )
+      .set("Authorization", token);
 
     expect(response.status).toBe(404);
     expect(response.body.message).toMatch(/Network not found/);
     expect(sensorController.getAllSensors).toHaveBeenCalled();
-    });
+  });
 
-    it("get all sensors: 404 Gateway Not Found", async () => {
+  it("get all sensors: 404 Gateway Not Found", async () => {
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
     (sensorController.getAllSensors as jest.Mock).mockImplementation(() => {
-        throw new NotFoundError("Gateway not found");
+      throw new NotFoundError("Gateway not found");
     });
 
     const response = await request(app)
-        .get(`/api/v1/networks/${networkCode}/gateways/notExistingGateway/sensors`)
-        .set("Authorization", token);
+      .get(
+        `/api/v1/networks/${networkCode}/gateways/notExistingGateway/sensors`
+      )
+      .set("Authorization", token);
 
     expect(response.status).toBe(404);
     expect(response.body.message).toMatch(/Gateway not found/);
     expect(sensorController.getAllSensors).toHaveBeenCalled();
-    });
-
+  });
 
   //--------------------------------------GET /api/v1/networks/net1/gateways/00:11:22:33:00:00/sensors/:sensorMac--------------------------------------
   it("get sensor by mac", async () => {
     const mockSensor: SensorDTO = {
-            macAddress: "00:11:22:33:44:66",
-            name: "TH01",
-            description: "External thermometer",
-            variable: "temperature",
-            unit: "C",
-            //aggiungere measurements
+      macAddress: "00:11:22:33:44:66",
+      name: "TH01",
+      description: "External thermometer",
+      variable: "temperature",
+      unit: "C",
+      //aggiungere measurements
     };
 
-
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
-    (sensorController.getSensor as jest.Mock).mockResolvedValue(
-      mockSensor
-    );
-
+    (sensorController.getSensor as jest.Mock).mockResolvedValue(mockSensor);
 
     const response = await request(app)
-      .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`)
+      .get(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`
+      )
       .set("Authorization", token);
-
 
     expect(response.status).toBe(200);
     expect(response.body).toEqual(mockSensor);
@@ -167,23 +159,28 @@ describe("SensorRoutes integration", () => {
       UserType.Operator,
       UserType.Viewer,
     ]);
-    expect(sensorController.getSensor).toHaveBeenCalledWith(sensorMac);
+    expect(sensorController.getSensor).toHaveBeenCalledWith(
+      networkCode,
+      gatewayMacAddress,
+      sensorMac
+    );
   });
 
-  it("get sensor by mac: 401 UnauthorizedError",async()=>{
-        (authService.processToken as jest.Mock).mockImplementation(() => {
-          throw new UnauthorizedError("Unauthorized: token invalid");
-        });
-   
-        const response = await request(app)
-          .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`)
-          .set("Authorization", "Bearer invalid");
-   
-        expect(response.status).toBe(401);
-        expect(response.body.message).toMatch(/Unauthorized/);
-        expect(sensorController.getSensor).not.toHaveBeenCalled();
-  });
+  it("get sensor by mac: 401 UnauthorizedError", async () => {
+    (authService.processToken as jest.Mock).mockImplementation(() => {
+      throw new UnauthorizedError("Unauthorized: token invalid");
+    });
 
+    const response = await request(app)
+      .get(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`
+      )
+      .set("Authorization", "Bearer invalid");
+
+    expect(response.status).toBe(401);
+    expect(response.body.message).toMatch(/Unauthorized/);
+    expect(sensorController.getSensor).not.toHaveBeenCalled();
+  });
 
   it("get sensor by mac: 404 Network Not Found", async () => {
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
@@ -191,7 +188,9 @@ describe("SensorRoutes integration", () => {
       throw new NotFoundError("Network not found");
     });
     const response = await request(app)
-      .get(`/api/v1/networks/notExisting/gateways/${gatewayMacAddress}/sensors/${sensorMac}`)
+      .get(
+        `/api/v1/networks/notExisting/gateways/${gatewayMacAddress}/sensors/${sensorMac}`
+      )
       .set("Authorization", token);
 
     expect(response.status).toBe(404);
@@ -205,14 +204,15 @@ describe("SensorRoutes integration", () => {
     expect(sensorController.getSensor).toThrow(NotFoundError);
   });
 
-
   it("get sensor by mac: 404 Getaway Not Found", async () => {
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
     (sensorController.getSensor as jest.Mock).mockImplementation(() => {
       throw new NotFoundError("Gateway not found");
     });
     const response = await request(app)
-      .get(`/api/v1/networks/${networkCode}/gateways/notExistingGateway/sensors/${sensorMac}`)
+      .get(
+        `/api/v1/networks/${networkCode}/gateways/notExistingGateway/sensors/${sensorMac}`
+      )
       .set("Authorization", token);
 
     expect(response.status).toBe(404);
@@ -232,7 +232,9 @@ describe("SensorRoutes integration", () => {
       throw new NotFoundError("Sensor not found");
     });
     const response = await request(app)
-      .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/notExistingSensor`)
+      .get(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/notExistingSensor`
+      )
       .set("Authorization", token);
 
     expect(response.status).toBe(404);
@@ -245,7 +247,6 @@ describe("SensorRoutes integration", () => {
     //expect(sensorController.getSensor).toHaveBeenCalledWith("Net01");
     expect(sensorController.getSensor).toThrow(NotFoundError);
   });
-
 
   //--------------------------------------POST /api/v1/networks/net1/gateways/00:11:22:33:00:00/sensors--------------------------------------
   it("create sensor", async () => {
@@ -261,10 +262,11 @@ describe("SensorRoutes integration", () => {
     (sensorController.createSensor as jest.Mock).mockResolvedValue(undefined);
 
     const response = await request(app)
-      .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors`)
+      .post(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors`
+      )
       .set("Authorization", token)
       .send(mockSensor);
-
 
     expect(response.status).toBe(201);
     expect(response.body).toEqual({});
@@ -272,9 +274,12 @@ describe("SensorRoutes integration", () => {
       UserType.Admin,
       UserType.Operator,
     ]);
-    expect(sensorController.createSensor).toHaveBeenCalledWith(mockSensor);
+    expect(sensorController.createSensor).toHaveBeenCalledWith(
+      networkCode,
+      gatewayMacAddress,
+      mockSensor
+    );
   });
-
 
   it("create sensor: 401 UnauthorizedError", async () => {
     (authService.processToken as jest.Mock).mockImplementation(() => {
@@ -282,34 +287,33 @@ describe("SensorRoutes integration", () => {
     });
 
     const response = await request(app)
-      .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors`)
+      .post(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors`
+      )
       .set("Authorization", "Bearer invalid")
       .send({ macAddress: "1", name: "HUM1" });
-
 
     expect(response.status).toBe(401);
     expect(response.body.message).toMatch(/Unauthorized/);
     expect(sensorController.createSensor).not.toHaveBeenCalled();
   });
 
-
   it("create sensor: 403 InsufficientRightsError", async () => {
     (authService.processToken as jest.Mock).mockImplementation(() => {
       throw new InsufficientRightsError("Forbidden: Insufficient rights");
     });
 
-
     const response = await request(app)
-      .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors`)
+      .post(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors`
+      )
       .set("Authorization", token)
-      .send({ code: "1"});
-
+      .send({ macAddress: "1" });
 
     expect(response.status).toBe(403);
     expect(response.body.message).toMatch(/Insufficient rights/);
     expect(sensorController.createSensor).not.toHaveBeenCalled();
   });
-
 
   it("create sensor: 409 ConflictError", async () => {
     const existingSensor: SensorDTO = {
@@ -321,15 +325,15 @@ describe("SensorRoutes integration", () => {
       //measurments: [{ createdAt: "2025...", value: 23 }],
     };
 
-
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
     (sensorController.createSensor as jest.Mock).mockImplementation(() => {
       throw new ConflictError("Sensor with this macAddress already exists");
     });
 
-
     const response = await request(app)
-      .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors`)
+      .post(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors`
+      )
       .set("Authorization", token)
       .send(existingSensor);
     expect(response.status).toBe(409);
@@ -339,8 +343,11 @@ describe("SensorRoutes integration", () => {
       UserType.Operator,
     ]);
 
-
-    expect(sensorController.createSensor).toHaveBeenCalledWith(existingSensor);
+    expect(sensorController.createSensor).toHaveBeenCalledWith(
+      networkCode,
+      gatewayMacAddress,
+      existingSensor
+    );
   });
 
   //--------------------------------------PATCH /api/v1/networks/`/api/v1/networks/net1/gateways/00:11:22:33:00:00/sensors/:sensorMac`--------------------------------------
@@ -354,16 +361,15 @@ describe("SensorRoutes integration", () => {
       //measurments: [{}]
     };
 
-
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
     (sensorController.updateSensor as jest.Mock).mockResolvedValue(undefined);
 
-
     const response = await request(app)
-      .patch(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`)
+      .patch(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`
+      )
       .set("Authorization", token)
       .send(mockSensor);
-
 
     expect(response.status).toBe(204);
     expect(authService.processToken).toHaveBeenCalledWith(token, [
@@ -371,15 +377,12 @@ describe("SensorRoutes integration", () => {
       UserType.Operator,
     ]);
     expect(sensorController.updateSensor).toHaveBeenCalledWith(
-      "00:11:22:33:44:55",
-      mockSensor.macAddress,
-      mockSensor.name,
-      mockSensor.description,
-      mockSensor.variable,
-      mockSensor.unit
+      networkCode,
+      gatewayMacAddress,
+      "00:11:22:33:44:66",
+      mockSensor
     );
   });
-
 
   it("update sensor: 401 UnauthorizedError", async () => {
     (authService.processToken as jest.Mock).mockImplementation(() => {
@@ -387,46 +390,50 @@ describe("SensorRoutes integration", () => {
     });
 
     const response = await request(app)
-      .patch(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`)
+      .patch(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`
+      )
       .set("Authorization", "Bearer invalid")
-      .send({ decription:"Updating sensor 1 description" });
-
+      .send({ decription: "Updating sensor 1 description" });
 
     expect(response.status).toBe(401);
     expect(response.body.message).toMatch(/Unauthorized/);
     expect(sensorController.updateSensor).not.toHaveBeenCalled();
   });
 
-
   it("update sensor: 403 InsufficientRightsError", async () => {
     (authService.processToken as jest.Mock).mockImplementation(() => {
       throw new InsufficientRightsError("Forbidden: Insufficient rights");
     });
 
-
     const response = await request(app)
-      .patch(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`)
+      .patch(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`
+      )
       .set("Authorization", token)
       .send({ description: "Updating sensor 1 description" });
-
 
     expect(response.status).toBe(403);
     expect(response.body.message).toMatch(/Insufficient rights/);
     expect(sensorController.updateSensor).not.toHaveBeenCalled();
   });
 
-
-  it("update network: 404 Network Not Found", async () => {
+  it("update sensor: 404 Network Not Found", async () => {
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
     (sensorController.updateSensor as jest.Mock).mockImplementation(() => {
-      throw new NotFoundError("Network Not Found");
+      throw new NotFoundError("Network not found");
     });
-
+const sensor: SensorDTO = {
+      name: "TH01",
+      variable: "temperature",
+      unit: "C",
+    };
     const response = await request(app)
-      .patch(`/api/v1/networks/notExistingNetwork/gateways/${gatewayMacAddress}/sensors/${sensorMac}`)
+      .patch(
+        `/api/v1/networks/notExistingNetwork/gateways/${gatewayMacAddress}/sensors/${sensorMac}`
+      )
       .set("Authorization", token)
-      .send({ description: "Updating sensor 1 description" });
-
+      .send(sensor);
 
     expect(response.status).toBe(404);
     expect(response.body.message).toMatch(/Network not found/);
@@ -435,26 +442,29 @@ describe("SensorRoutes integration", () => {
       UserType.Operator,
     ]);
     expect(sensorController.updateSensor).toHaveBeenCalledWith(
+      "notExistingNetwork",
+      "00:11:22:33:00:00",
       "00:11:22:33:44:66",
-      undefined,
-      undefined,
-      "Updating sensor 1 description",
-      undefined,
-      undefined,
+      sensor
     );
   });
 
-  it("update network: 404 Gateway Not Found", async () => {
+  it("update sensor: 404 Gateway Not Found", async () => {
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
     (sensorController.updateSensor as jest.Mock).mockImplementation(() => {
-      throw new NotFoundError("Gateway Not Found");
+      throw new NotFoundError("Gateway not found");
     });
-
+    const sensor: SensorDTO = {
+      name: "TH01",
+      variable: "temperature",
+      unit: "C",
+    };
     const response = await request(app)
-      .patch(`/api/v1/networks/${networkCode}/gateways/notExistingGateway/sensors/${sensorMac}`)
+      .patch(
+        `/api/v1/networks/${networkCode}/gateways/notExistingGateway/sensors/${sensorMac}`
+      )
       .set("Authorization", token)
-      .send({ description: "Updating sensor 1 description" });
-
+      .send(sensor);
 
     expect(response.status).toBe(404);
     expect(response.body.message).toMatch(/Gateway not found/);
@@ -463,26 +473,29 @@ describe("SensorRoutes integration", () => {
       UserType.Operator,
     ]);
     expect(sensorController.updateSensor).toHaveBeenCalledWith(
+      networkCode,
+      "notExistingGateway",
       "00:11:22:33:44:66",
-      undefined,
-      undefined,
-      "Updating sensor 1 description",
-      undefined,
-      undefined,
+      sensor
     );
   });
 
-  it("update network: 404 Sensor Not Found", async () => {
+  it("update sensor: 404 Sensor Not Found", async () => {
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
     (sensorController.updateSensor as jest.Mock).mockImplementation(() => {
-      throw new NotFoundError("Sensor Not Found");
+      throw new NotFoundError("Sensor not found");
     });
-
+    const sensor: SensorDTO = {
+      name: "TH01",
+      variable: "temperature",
+      unit: "C",
+    };
     const response = await request(app)
-      .patch(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/notExistingSensor`)
+      .patch(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/notExistingSensor`
+      )
       .set("Authorization", token)
-      .send({ description: "Updating sensor 1 description" });
-
+      .send(sensor);
 
     expect(response.status).toBe(404);
     expect(response.body.message).toMatch(/Sensor not found/);
@@ -491,12 +504,10 @@ describe("SensorRoutes integration", () => {
       UserType.Operator,
     ]);
     expect(sensorController.updateSensor).toHaveBeenCalledWith(
-      "00:11:22:33:44:66",
-      undefined,
-      undefined,
-      "Updating sensor 1 description",
-      undefined,
-      undefined,
+      networkCode,
+      gatewayMacAddress,
+      "notExistingSensor",
+      sensor
     );
   });
 
@@ -506,7 +517,7 @@ describe("SensorRoutes integration", () => {
       name: "existing sensor",
       description: "existing test sensor",
       variable: "existing sensor varible",
-      unit: "existing sensor unit"
+      unit: "existing sensor unit",
       //measurments: [{}],
     };
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
@@ -514,7 +525,9 @@ describe("SensorRoutes integration", () => {
       throw new ConflictError("Sensor with this macAddress already exists");
     });
     const response = await request(app)
-      .patch(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`)
+      .patch(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`
+      )
       .set("Authorization", token)
       .send(existingSensor);
     expect(response.status).toBe(409);
@@ -524,15 +537,12 @@ describe("SensorRoutes integration", () => {
       UserType.Operator,
     ]);
     expect(sensorController.updateSensor).toHaveBeenCalledWith(
+      networkCode,
+      gatewayMacAddress,
       "00:11:22:33:44:66",
-      existingSensor.macAddress,
-      existingSensor.name,
-      existingSensor.description,
-      existingSensor.variable,
-      existingSensor.unit
+      existingSensor
     );
   });
-
 
   //--------------------------------------DELETE /api/v1/networks/:code--------------------------------------
   it("delete sensor", async () => {
@@ -540,7 +550,9 @@ describe("SensorRoutes integration", () => {
     (sensorController.deleteSensor as jest.Mock).mockResolvedValue(undefined);
 
     const response = await request(app)
-      .delete(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`)
+      .delete(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`
+      )
       .set("Authorization", token);
 
     expect(response.status).toBe(204);
@@ -548,9 +560,12 @@ describe("SensorRoutes integration", () => {
       UserType.Admin,
       UserType.Operator,
     ]);
-    expect(sensorController.deleteSensor).toHaveBeenCalledWith("00:11:22:33:44:66");
+    expect(sensorController.deleteSensor).toHaveBeenCalledWith(
+      networkCode,
+      gatewayMacAddress,
+      "00:11:22:33:44:66"
+    );
   });
-
 
   it("delete sensor: 401 UnauthorizedError", async () => {
     (authService.processToken as jest.Mock).mockImplementation(() => {
@@ -558,32 +573,31 @@ describe("SensorRoutes integration", () => {
     });
 
     const response = await request(app)
-      .delete(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`)
+      .delete(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`
+      )
       .set("Authorization", "Bearer invalid");
-
 
     expect(response.status).toBe(401);
     expect(response.body.message).toMatch(/Unauthorized/);
     expect(sensorController.deleteSensor).not.toHaveBeenCalled();
   });
 
-
   it("delete sensor: 403 InsufficientRightsError", async () => {
     (authService.processToken as jest.Mock).mockImplementation(() => {
       throw new InsufficientRightsError("Forbidden: Insufficient rights");
     });
 
-
     const response = await request(app)
-      .delete(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`)
+      .delete(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`
+      )
       .set("Authorization", token);
-
 
     expect(response.status).toBe(403);
     expect(response.body.message).toMatch(/Insufficient rights/);
     expect(sensorController.deleteSensor).not.toHaveBeenCalled();
   });
-
 
   it("delete sensor: 404 Network Not Found", async () => {
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
@@ -592,7 +606,9 @@ describe("SensorRoutes integration", () => {
     });
 
     const response = await request(app)
-      .delete(`/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`)
+      .delete(
+        `/api/v1/networks/${networkCode}/gateways/${gatewayMacAddress}/sensors/${sensorMac}`
+      )
       .set("Authorization", token);
 
     expect(response.status).toBe(404);
@@ -601,9 +617,10 @@ describe("SensorRoutes integration", () => {
       UserType.Admin,
       UserType.Operator,
     ]);
-    expect(sensorController.deleteSensor).toHaveBeenCalledWith("00:11:22:33:44:66");
+    expect(sensorController.deleteSensor).toHaveBeenCalledWith(
+      "net1",
+      "00:11:22:33:00:00",
+      "00:11:22:33:44:66"
+    );
   });
 });
-
-
-

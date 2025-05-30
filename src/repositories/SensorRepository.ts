@@ -109,10 +109,10 @@ export class SensorRepository {
       );
 
       throwConflictIfFound(
-      await this.gatewayRepo.find({ where: { macAddress } }),
-      () => true,
-      `Gateway with macAddress '${macAddress}' already exists`
-    );
+        await this.gatewayRepo.find({ where: { macAddress: newMacAddress } }),
+        () => true,
+        `Gateway with macAddress '${newMacAddress}' already exists`
+      );
     }
 
     await this.repo.update(sensor.id, {
@@ -122,6 +122,7 @@ export class SensorRepository {
       variable: variable || sensor.variable,
       unit: unit || sensor.unit,
     });
+    console.log("-----------------------------------------------------------updated");
   }
 
   async deleteSensor(gatewayMac: string, macAddress: string): Promise<void> {
