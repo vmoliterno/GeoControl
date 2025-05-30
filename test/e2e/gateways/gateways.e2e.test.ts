@@ -4,6 +4,7 @@ import { generateToken } from "@services/authService";
 import { beforeAllE2e, afterAllE2e, TEST_USERS } from "@test/e2e/lifecycle";
 import { NetworkRepository } from "@repositories/NetworkRepository";
 import { GatewayRepository } from "@repositories/GatewayRepository";
+import { SensorRepository } from "@repositories/SensorRepository";
 
 describe("GatewayRoutes create (e2e)", () => {
   let tokenAdmin: string;
@@ -132,12 +133,21 @@ describe("GatewayRoutes get and getAll (e2e)", () => {
         const gatewayRepository=new GatewayRepository();
         await gatewayRepository.createGateway(networkCode,"g123","name","desc");
         await gatewayRepository.createGateway(networkCode,"g456","name2","desc2");
+        const sensorRepository=new SensorRepository();
+        await sensorRepository.createSensor("g123","s123","sensor1","desc","variable","unit")
     const res = await request(app)
       .get(`/api/v1/networks/${networkCode}/gateways`)
       .set("Authorization", `Bearer ${tokenAdmin}`);
 
       const gatewayMacs=res.body.map((g:any)=>g.macAddress).sort();
     expect(res.status).toBe(200);
+    expect(res.body[0].sensors[0]).toEqual({
+      macAddress:"s123",
+      name:"sensor1",
+      description:"desc",
+      variable:"variable",
+      unit:"unit"
+    });
     expect(gatewayMacs).toEqual(["g123","g456"]);
     
   });
@@ -164,12 +174,16 @@ describe("GatewayRoutes get and getAll (e2e)", () => {
     it("get gateway", async () => {
         const gatewayRepository=new GatewayRepository();
         await gatewayRepository.createGateway(networkCode,gatewayMac,"name","desc");
+        const sensorRepository=new SensorRepository();
+        await sensorRepository.createSensor(gatewayMac,"sensor","sensor","sensor desc","variable","unit")
     const res = await request(app)
       .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}`)
       .set("Authorization", `Bearer ${tokenAdmin}`);
 
     expect(res.status).toBe(200);
     expect(res.body.macAddress).toEqual(gatewayMac);
+    expect(res.body.sensors).toHaveLength(1);
+    expect(res.body.sensors[0].macAddress).toEqual("sensor");
   });
 
   it("get gateway: network not found", async () => {
