@@ -40,7 +40,8 @@ describe("GatewayRepository: mocked DB", () => {
     savedGateway.network = fakeNetwork;
 
     mockFind.mockImplementationOnce(() => Promise.resolve([fakeNetwork])) // find network
-             .mockImplementationOnce(() => Promise.resolve([])); // find existing gateway
+             .mockImplementationOnce(() => Promise.resolve([])) // find existing gateway
+             .mockImplementationOnce(() => Promise.resolve([])); // find existing sensor
     mockSave.mockResolvedValue(savedGateway);
 
     const result = await repo.createGateway("net123", "abc", "name", "desc");
@@ -67,7 +68,8 @@ describe("GatewayRepository: mocked DB", () => {
     savedGateway.network = fakeNetwork;
 
     mockFind.mockImplementationOnce(() => Promise.resolve([fakeNetwork])) // find network
-             .mockImplementationOnce(() => Promise.resolve([])); // find existing gateway
+             .mockImplementationOnce(() => Promise.resolve([])) // find existing gateway
+             .mockImplementationOnce(() => Promise.resolve([])); // find existing sensor
     mockSave.mockResolvedValue(savedGateway);
 
     const result = await repo.createGateway("net123", "abc");
@@ -100,6 +102,27 @@ describe("GatewayRepository: mocked DB", () => {
     savedGateway.network = fakeNetwork;
     
       mockFind.mockResolvedValue([savedGateway]);
+
+    await expect(repo.createGateway("net123", "abc","name","desc"))
+      .rejects.toThrow(ConflictError);
+  });
+
+  it("createGateway: should throw if sensor with same macAddress already exists", async () => {
+    const fakeNetwork = new NetworkDAO();
+    fakeNetwork.code = "net123";
+    const savedGateway = new GatewayDAO();
+    savedGateway.macAddress = "abc";
+    savedGateway.name="name"
+    savedGateway.description="desc";
+    savedGateway.network = fakeNetwork;
+
+    const fakeSensor=new SensorDAO();
+    fakeSensor.macAddress="abc";
+    
+      //mockFind.mockResolvedValue([savedGateway]);
+      mockFind.mockImplementationOnce(() => Promise.resolve([fakeNetwork])) // find network
+             .mockImplementationOnce(() => Promise.resolve([])) // find existing gateway
+             .mockImplementationOnce(() => Promise.resolve([fakeSensor])); // find existing sensor
 
     await expect(repo.createGateway("net123", "abc","name","desc"))
       .rejects.toThrow(ConflictError);
@@ -216,7 +239,8 @@ it("updateGateway: should update and return the updated gateway", async () => {
 
   mockFind
     .mockResolvedValueOnce([originalGateway]) // getGatewayByMac
-    .mockResolvedValueOnce([]); // check if new MAC already exists
+    .mockResolvedValueOnce([]) // check if new MAC already exists
+    .mockResolvedValueOnce([]);
 
   const result = await repo.updateGateway(
     "net123",
@@ -289,6 +313,33 @@ it("updateGateway: should should throw ConflictError if new macAddress already e
   mockFind
     .mockResolvedValueOnce([originalGateway]) // getGatewayByMac
     .mockResolvedValueOnce([new GatewayDAO()]); // check if new MAC already exists
+
+  await expect(
+    repo.updateGateway("net123", "old-mac", "existing-mac", "Updated", "Updated Desc")
+  ).rejects.toThrow(ConflictError);
+});
+
+it("updateGateway: should should throw ConflictError if new macAddress already exists", async () => {
+  const fakeNetwork = new NetworkDAO();
+  fakeNetwork.code = "net123";
+
+  const originalGateway = new GatewayDAO();
+  originalGateway.id = 1;
+  originalGateway.macAddress = "old-mac";
+  originalGateway.name = "Old Name";
+  originalGateway.description = "Old Desc";
+  originalGateway.network = fakeNetwork;
+
+  const fakeSensor=new SensorDAO();
+  fakeSensor.gateway=originalGateway;
+  fakeSensor.macAddress="existing-mac";
+  fakeSensor.name="fakeSensor";
+  originalGateway.sensors=[fakeSensor];
+
+  mockFind
+    .mockResolvedValueOnce([originalGateway]) // getGatewayByMac
+    .mockResolvedValueOnce([]) // check if new MAC already exists
+    .mockResolvedValueOnce([fakeSensor]);
 
   await expect(
     repo.updateGateway("net123", "old-mac", "existing-mac", "Updated", "Updated Desc")
