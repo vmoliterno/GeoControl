@@ -246,7 +246,7 @@ describe("GatewayRoutes integration", () => {
         expect(response.body.message).toMatch(/Internal Server Error/);
         });
 
-  it("create all users: 403 InsufficientRightsError", async () => {
+  it("create gateway: 403 InsufficientRightsError", async () => {
       (authService.processToken as jest.Mock).mockImplementation(() => {
         throw new InsufficientRightsError("Forbidden: Insufficient rights");
       });
@@ -366,7 +366,7 @@ describe("GatewayRoutes integration", () => {
     expect(response.body.message).toMatch(/Gateway not found/);
     });
 
-    it("updtare gateway: 500 Internal Server Error", async () => {
+    it("update gateway: 500 Internal Server Error", async () => {
         const gatewayMac = "abc";
         
         (authService.processToken as jest.Mock).mockResolvedValue(undefined);

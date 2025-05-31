@@ -5,7 +5,6 @@ import { beforeAllE2e, afterAllE2e, TEST_USERS } from "@test/e2e/lifecycle";
 import { NetworkRepository } from "@repositories/NetworkRepository";
 import { GatewayRepository } from "@repositories/GatewayRepository";
 import { SensorRepository } from "@repositories/SensorRepository";
-import { StringMappingType } from "typescript";
 
 describe("Sensor create (e2e)", () => {
   let tokenAdmin: string;
