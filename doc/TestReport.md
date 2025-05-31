@@ -1,8 +1,6 @@
 # Test Report
 
-<The goal of this document is to explain how the application was tested, detailing how the test cases were defined and what they cover>
-
-# Contents
+## Contents
 
 - [Test Report](#test-report)
 - [Contents](#contents)
@@ -21,17 +19,15 @@ After all the tests this is the simplified graph of the application dependencies
 
 # Integration approach
 
-    <Write here the integration sequence you adopted, in general terms (top down, bottom up, mixed) and as sequence
+The approach used to implement the tests is bottom up, with a series of 5 steps:
 
-    (ex: step1: unit A, step 2: unit A+B, step 3: unit A+B+C, etc)>
-
-    <Some steps may  correspond to unit testing (ex step1 in ex above)>
-
-    <One step will  correspond to API testing, or testing unit route.js>
+- Step 1: Unit testing of repositories
+- Step 2: Unit test of the mapper_service
+- Step 3: Integration testing of controllers and mapper service, mocking of repositories
+- Step 4: Integration test of routes and controllers
+- Step 5: End-to-end testing of all APIs
 
 # Tests
-
-<in the table below list the test cases defined For each test report the object tested, the test level (API, integration, unit) and the technique used to define the test case (BB/ eq partitioning, BB/ boundary, WB/ statement coverage, etc)> <split the table if needed>
 
 |                     Test case name                     |    Object(s) tested     |    Test level    |     Technique used     |
 | :----------------------------------------------------: | :---------------------: | :--------------: | :--------------------: |
@@ -119,37 +115,35 @@ After all the tests this is the simplified graph of the application dependencies
 |          Get All Users <br>(200,401,403,500)           |       User Route        | Integration test |  BB/ eq partitioning   |
 |             Get User <br>(200,401,403,404)             |       User Route        | Integration test |  BB/ eq partitioning   |
 |           Delete User <br>(204,401,403,404)            |       User Route        | Integration test |  BB/ eq partitioning   |
-|          Create Network<br>(201,401,403,409)           |       Network e2e       | Integration test |  BB/ eq partitioning   |
-|             Get All Networks<br>(200,401)              |       Network e2e       | Integration test |  BB/ eq partitioning   |
-|          Get Network By Code<br>(200,401,404)          |       Network e2e       | Integration test |  BB/ eq partitioning   |
-|        Update Network<br>(204,401,403,404,409)         |       Network e2e       | Integration test |  BB/ eq partitioning   |
-|          Delete Network<br>(204,401,403,404)           |       Network e2e       | Integration test |  BB/ eq partitioning   |
-|        Create Gateway<br>(201,401,403,404,409)         |       Gateway e2e       | Integration test |  BB/ eq partitioning   |
-|      Get All Gateways By Network<br>(200,401,404)      |       Gateway e2e       | Integration test |  BB/ eq partitioning   |
-|          Get Gateway By Mac<br>(200,401,404)           |       Gateway e2e       | Integration test |  BB/ eq partitioning   |
-|        Update Gateway<br>(204,401,403,404,409)         |       Gateway e2e       | Integration test |  BB/ eq partitioning   |
-|          Delete Gateway<br>(204,401,403,404)           |       Gateway e2e       | Integration test |  BB/ eq partitioning   |
-|         Create Sensor<br>(201,401,403,404,409)         |       Sensor e2e        | Integration test |  BB/ eq partitioning   |
-|       Get All Sensor By Gateway<br>(200,401,404)       |       Sensor e2e        | Integration test |  BB/ eq partitioning   |
-|           Get Sensor By Mac<br>(200,401,404)           |       Sensor e2e        | Integration test |  BB/ eq partitioning   |
-|         Update Sensor<br>(204,401,403,404,409)         |       Sensor e2e        | Integration test |  BB/ eq partitioning   |
-|           Delete Sensor<br>(204,401,403,404)           |       Sensor e2e        | Integration test |  BB/ eq partitioning   |
-|           Store Measurement<br>(201,401,403)           |    Measaurement e2e     | Integration test |  BB/ eq partitioning   |
-|     Get Measurements Of A Network<br>(200,401,404)     |    Measaurement e2e     | Integration test |  BB/ eq partitioning   |
-|        Get Outliers By Network<br>(200,401,404)        |    Measaurement e2e     | Integration test |  BB/ eq partitioning   |
-|      Get Measurements By Sensor<br>(200,401,404)       |    Measaurement e2e     | Integration test |  BB/ eq partitioning   |
-|        Get Outliers By Sensor<br>(200,401,404)         |    Measaurement e2e     | Integration test |  BB/ eq partitioning   |
-|         Get Stats By Network<br>(200,401,404)          |    Measaurement e2e     | Integration test |  BB/ eq partitioning   |
-|          Get Stats By Sensor<br>(200,401,404)          |    Measaurement e2e     | Integration test |  BB/ eq partitioning   |
-|                 Get All Users<br>(200)                 |        User e2e         | Integration test |  BB/ eq partitioning   |
-|                   Get User<br>(200)                    |        User e2e         | Integration test |  BB/ eq partitioning   |
-|                  Delete User<br>(204)                  |        User e2e         | Integration test |  BB/ eq partitioning   |
+|          Create Network<br>(201,401,403,409)           |       Network e2e       |     API test     |  BB/ eq partitioning   |
+|             Get All Networks<br>(200,401)              |       Network e2e       |     API test     |  BB/ eq partitioning   |
+|          Get Network By Code<br>(200,401,404)          |       Network e2e       |     API test     |  BB/ eq partitioning   |
+|        Update Network<br>(204,401,403,404,409)         |       Network e2e       |     API test     |  BB/ eq partitioning   |
+|          Delete Network<br>(204,401,403,404)           |       Network e2e       |     API test     |  BB/ eq partitioning   |
+|        Create Gateway<br>(201,401,403,404,409)         |       Gateway e2e       |     API test     |  BB/ eq partitioning   |
+|      Get All Gateways By Network<br>(200,401,404)      |       Gateway e2e       |     API test     |  BB/ eq partitioning   |
+|          Get Gateway By Mac<br>(200,401,404)           |       Gateway e2e       |     API test     |  BB/ eq partitioning   |
+|        Update Gateway<br>(204,401,403,404,409)         |       Gateway e2e       |     API test     |  BB/ eq partitioning   |
+|          Delete Gateway<br>(204,401,403,404)           |       Gateway e2e       |     API test     |  BB/ eq partitioning   |
+|         Create Sensor<br>(201,401,403,404,409)         |       Sensor e2e        |     API test     |  BB/ eq partitioning   |
+|       Get All Sensor By Gateway<br>(200,401,404)       |       Sensor e2e        |     API test     |  BB/ eq partitioning   |
+|           Get Sensor By Mac<br>(200,401,404)           |       Sensor e2e        |     API test     |  BB/ eq partitioning   |
+|         Update Sensor<br>(204,401,403,404,409)         |       Sensor e2e        |     API test     |  BB/ eq partitioning   |
+|           Delete Sensor<br>(204,401,403,404)           |       Sensor e2e        |     API test     |  BB/ eq partitioning   |
+|           Store Measurement<br>(201,401,403)           |    Measaurement e2e     |     API test     |  BB/ eq partitioning   |
+|     Get Measurements Of A Network<br>(200,401,404)     |    Measaurement e2e     |     API test     |  BB/ eq partitioning   |
+|        Get Outliers By Network<br>(200,401,404)        |    Measaurement e2e     |     API test     |  BB/ eq partitioning   |
+|      Get Measurements By Sensor<br>(200,401,404)       |    Measaurement e2e     |     API test     |  BB/ eq partitioning   |
+|        Get Outliers By Sensor<br>(200,401,404)         |    Measaurement e2e     |     API test     |  BB/ eq partitioning   |
+|         Get Stats By Network<br>(200,401,404)          |    Measaurement e2e     |     API test     |  BB/ eq partitioning   |
+|          Get Stats By Sensor<br>(200,401,404)          |    Measaurement e2e     |     API test     |  BB/ eq partitioning   |
+|                 Get All Users<br>(200)                 |        User e2e         |     API test     |  BB/ eq partitioning   |
+|                   Get User<br>(200)                    |        User e2e         |     API test     |  BB/ eq partitioning   |
+|                  Delete User<br>(204)                  |        User e2e         |     API test     |  BB/ eq partitioning   |
 
 # Coverage
 
 ## Coverage of FR
-
-<Report in the following table the coverage of functional requirements and scenarios(from official requirements) >
 
 |                  Functional Requirement or scenario                   | Test(s) |
 | :-------------------------------------------------------------------: | :-----: |
