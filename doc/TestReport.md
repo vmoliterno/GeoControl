@@ -58,14 +58,14 @@ After all the tests this is the simplified graph of the application dependencies
 |          Create User <br> (OK, ConflictError)          |     User Repository     |    Unit test     | WB/ statement coverage |
 |       Find User By Name <br> (OK, NotFoundError)       |     User Repository     |    Unit test     | WB/ statement coverage |
 |                 Delete User <br> (OK)                  |     User Repository     |    Unit test     | WB/ statement coverage |
-|                   Create NetworkDTO                    |     Network Service     |    Unit test     | WB/ statement coverage |
-|                 Map Network DTO to DAO                 |     Network Service     |    Unit test     | WB/ statement coverage |
-|                   Create GatewayDTO                    |     Gateway Service     |    Unit test     | WB/ statement coverage |
-|                 Map Gateway DTO to DAO                 |     Gateway Service     |    Unit test     | WB/ statement coverage |
-|                    Create SensorDTO                    |     Sensor Service      |    Unit test     | WB/ statement coverage |
-|                 Map Sensor DTO to DAO                  |     Sensor Service      |    Unit test     | WB/ statement coverage |
-|                 Create MeasurementDTO                  |   Measurement Service   |    Unit test     | WB/ statement coverage |
-|               Map Measurement DTO to DAO               |   Measurement Service   |    Unit test     | WB/ statement coverage |
+|               Create NetworkDTO <br>(OK)               |     Network Service     |    Unit test     | WB/ statement coverage |
+|            Map Network DTO to DAO <br>(OK)             |     Network Service     |    Unit test     | WB/ statement coverage |
+|               Create GatewayDTO <br>(OK)               |     Gateway Service     |    Unit test     | WB/ statement coverage |
+|            Map Gateway DTO to DAO <br>(OK)             |     Gateway Service     |    Unit test     | WB/ statement coverage |
+|               Create SensorDTO <br>(OK)                |     Sensor Service      |    Unit test     | WB/ statement coverage |
+|             Map Sensor DTO to DAO <br>(OK)             |     Sensor Service      |    Unit test     | WB/ statement coverage |
+|             Create MeasurementDTO <br>(OK)             |   Measurement Service   |    Unit test     | WB/ statement coverage |
+|          Map Measurement DTO to DAO <br>(OK)           |   Measurement Service   |       Unit       | WB/ statement coverage |
 |                Create Network <br> (ok)                |   Network Controller    | Integration test | WB/ statement coverage |
 |               Get All Networks <br> (ok)               |   Network Controller    | Integration test | WB/ statement coverage |
 |             Get Network By Code <br> (ok)              |   Network Controller    | Integration test | WB/ statement coverage |
@@ -93,32 +93,32 @@ After all the tests this is the simplified graph of the application dependencies
 |                Get All Users <br> (ok)                 |     User Controller     | Integration test | WB/ statement coverage |
 |                   Get User <br> (ok)                   |     User Controller     | Integration test | WB/ statement coverage |
 |                 Delete User <br> (ok)                  |     User Controller     | Integration test | WB/ statement coverage |
-|                     Create Network                     |      Network Route      | Integration test |  BB/ eq partitioning   |
-|                    Get All Networks                    |      Network Route      | Integration test |  BB/ eq partitioning   |
-|                  Get Network By Code                   |      Network Route      | Integration test |  BB/ eq partitioning   |
-|                     Update Network                     |      Network Route      | Integration test |  BB/ eq partitioning   |
-|                     Delete Network                     |      Network Route      | Integration test |  BB/ eq partitioning   |
-|                     Create Gateway                     |      Gateway Route      | Integration test |  BB/ eq partitioning   |
-|              Get All Gateways By Network               |      Gateway Route      | Integration test |  BB/ eq partitioning   |
-|                   Get Gateway By Mac                   |      Gateway Route      | Integration test |  BB/ eq partitioning   |
-|                     Update Gateway                     |      Gateway Route      | Integration test |  BB/ eq partitioning   |
-|                     Delete Gateway                     |      Gateway Route      | Integration test |  BB/ eq partitioning   |
-|                     Create Sensor                      |      Sensor Route       | Integration test |  BB/ eq partitioning   |
-|               Get All Sensor By Gateway                |      Sensor Route       | Integration test |  BB/ eq partitioning   |
-|                   Get Sensor By Mac                    |      Sensor Route       | Integration test |  BB/ eq partitioning   |
-|                     Update Sensor                      |      Sensor Route       | Integration test |  BB/ eq partitioning   |
-|                     Delete Sensor                      |      Sensor Route       | Integration test |  BB/ eq partitioning   |
-|                   Store Measurement                    |   Measaurement Route    | Integration test |  BB/ eq partitioning   |
-|             Get Measurements Of A Network              |   Measaurement Route    | Integration test |  BB/ eq partitioning   |
-|                Get Outliers By Network                 |   Measaurement Route    | Integration test |  BB/ eq partitioning   |
-|               Get Measurements By Sensor               |   Measaurement Route    | Integration test |  BB/ eq partitioning   |
-|                 Get Outliers By Sensor                 |   Measaurement Route    | Integration test |  BB/ eq partitioning   |
-|                  Get Stats By Network                  |   Measaurement Route    | Integration test |  BB/ eq partitioning   |
-|                  Get Stats By Sensor                   |   Measaurement Route    | Integration test |  BB/ eq partitioning   |
-|                      Create User                       |       User Route        | Integration test |  BB/ eq partitioning   |
-|                     Get All Users                      |       User Route        | Integration test |  BB/ eq partitioning   |
-|                        Get User                        |       User Route        | Integration test |  BB/ eq partitioning   |
-|                      Delete User                       |       User Route        | Integration test |  BB/ eq partitioning   |
+|            Create Network(201,401,403,409)             |      Network Route      | Integration test |  BB/ eq partitioning   |
+|             Get All Networks (200,500,401)             |      Network Route      | Integration test |  BB/ eq partitioning   |
+|         Get Network By Code <br>(200,404,401)          |      Network Route      | Integration test |  BB/ eq partitioning   |
+|        Update Network <br>(204,401,403,404,409)        |      Network Route      | Integration test |  BB/ eq partitioning   |
+|          Delete Network <br>(204,401,403,404)          |      Network Route      | Integration test |  BB/ eq partitioning   |
+|        Create Gateway <br>(201,401,404,403,409)        |      Gateway Route      | Integration test |  BB/ eq partitioning   |
+|   Get All Gateways By Network<br> (200,401,404,500)    |      Gateway Route      | Integration test |  BB/ eq partitioning   |
+|        Get Gateway By Mac <br>(200,401,404,500)        |      Gateway Route      | Integration test |  BB/ eq partitioning   |
+|      Update Gateway <br>(204,401,404,500,403,409)      |      Gateway Route      | Integration test |  BB/ eq partitioning   |
+|        Delete Gateway <br>(204,401,404,403,500)        |      Gateway Route      | Integration test |  BB/ eq partitioning   |
+|          Create Sensor <br>(201,401,403,409)           |      Sensor Route       | Integration test |  BB/ eq partitioning   |
+|      Get All Sensor By Gateway <br> (200,401,404)      |      Sensor Route       | Integration test |  BB/ eq partitioning   |
+|          Get Sensor By Mac <br>(200,401,404)           |      Sensor Route       | Integration test |  BB/ eq partitioning   |
+|        Update Sensor <br>(204,404,403,401,409)         |      Sensor Route       | Integration test |  BB/ eq partitioning   |
+|          Delete Sensor <br>(204,401,403,404)           |      Sensor Route       | Integration test |  BB/ eq partitioning   |
+|            Store Measurement <br>(201,403)             |   Measaurement Route    | Integration test |  BB/ eq partitioning   |
+|      Get Measurements Of A Network <br>(200,401)       |   Measaurement Route    | Integration test |  BB/ eq partitioning   |
+|         Get Outliers By Network <br>(200,401)          |   Measaurement Route    | Integration test |  BB/ eq partitioning   |
+|        Get Measurements By Sensor <br>(200,401)        |   Measaurement Route    | Integration test |  BB/ eq partitioning   |
+|          Get Outliers By Sensor <br>(200,401)          |   Measaurement Route    | Integration test |  BB/ eq partitioning   |
+|           Get Stats By Network <br>(200,401)           |   Measaurement Route    | Integration test |  BB/ eq partitioning   |
+|           Get Stats By Sensor <br>(200,401)            |   Measaurement Route    | Integration test |  BB/ eq partitioning   |
+|           Create User <br>(201,401,403,409)            |       User Route        | Integration test |  BB/ eq partitioning   |
+|          Get All Users <br>(200,401,403,500)           |       User Route        | Integration test |  BB/ eq partitioning   |
+|             Get User <br>(200,401,403,404)             |       User Route        | Integration test |  BB/ eq partitioning   |
+|           Delete User <br>(204,401,403,404)            |       User Route        | Integration test |  BB/ eq partitioning   |
 |          Create Network<br>(201,401,403,409)           |       Network e2e       | Integration test |  BB/ eq partitioning   |
 |             Get All Networks<br>(200,401)              |       Network e2e       | Integration test |  BB/ eq partitioning   |
 |          Get Network By Code<br>(200,401,404)          |       Network e2e       | Integration test |  BB/ eq partitioning   |
