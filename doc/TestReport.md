@@ -93,8 +93,8 @@ After all the tests this is the simplified graph of the application dependencies
 |                Get All Users <br> (ok)                 |     User Controller     | Integration test | WB/ statement coverage |
 |                   Get User <br> (ok)                   |     User Controller     | Integration test | WB/ statement coverage |
 |                 Delete User <br> (ok)                  |     User Controller     | Integration test | WB/ statement coverage |
-|            Create Network(201,401,403,409)             |      Network Route      | Integration test |  BB/ eq partitioning   |
-|             Get All Networks (200,500,401)             |      Network Route      | Integration test |  BB/ eq partitioning   |
+|         Create Network <br> (201,401,403,409)          |      Network Route      | Integration test |  BB/ eq partitioning   |
+|          Get All Networks <br> (200,500,401)           |      Network Route      | Integration test |  BB/ eq partitioning   |
 |         Get Network By Code <br>(200,404,401)          |      Network Route      | Integration test |  BB/ eq partitioning   |
 |        Update Network <br>(204,401,403,404,409)        |      Network Route      | Integration test |  BB/ eq partitioning   |
 |          Delete Network <br>(204,401,403,404)          |      Network Route      | Integration test |  BB/ eq partitioning   |
