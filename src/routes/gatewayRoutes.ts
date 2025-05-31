@@ -13,10 +13,6 @@ router.get(
   authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]),
   async (req, res, next) => {
     try {
-      console.log(
-        "-----------------------------------",
-        req.params.networkCode
-      );
       res
         .status(200)
         .json(await gw.getAllGatewaysByNetwork(req.params.networkCode));

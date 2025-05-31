@@ -59,7 +59,6 @@ describe("GatewayController Integration (mocked repositories)", () => {
   it("getGateway: should throw error if network not found", async () => {
   (NetworkRepository as jest.Mock).mockImplementation(() => ({
     getNetworkByCode: jest.fn((code: string)=>{
-        console.log("mock getNetByCode ",code);
         throw new NotFoundError(`Network with code '${code}' not found`);
     })
   }));
@@ -78,7 +77,6 @@ describe("GatewayController Integration (mocked repositories)", () => {
 
         (GatewayRepository as jest.Mock).mockImplementation(() => ({
             getGatewayByMac:  jest.fn((networkCode: string, gatewayMac:string)=>{
-                console.log("mock getNetByCode ",networkCode);
                 throw new NotFoundError(`Gateway with mac '${gatewayMac}' not found`);
             })
         }));
@@ -148,7 +146,6 @@ describe("GatewayController Integration (mocked repositories)", () => {
   it("getAllGatewaysByNetwork: should throw error if network not found", async () => {
   (NetworkRepository as jest.Mock).mockImplementation(() => ({
     getNetworkByCode: jest.fn((code: string)=>{
-        console.log("mock getNetByCode ",code);
         throw new NotFoundError(`Network with code '${code}' not found`);
     })
   }));

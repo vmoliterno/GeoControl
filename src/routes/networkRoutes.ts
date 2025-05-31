@@ -15,11 +15,7 @@ router.get("", authenticateUser([UserType.Admin, UserType.Operator, UserType.Vie
     next(error)
   }
 });
-/*
-router.get("", (req, res, next) => {
-  throw new AppError("Method not implemented", 500);
-});
-*/
+
 // Create a new network (Admin & Operator)
 router.post("", authenticateUser([UserType.Admin,  UserType.Operator]), async (req, res, next) => {
   try {
