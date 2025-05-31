@@ -61,7 +61,7 @@ The approach used to implement the tests is bottom up, with a series of 5 steps:
 |               Create SensorDTO <br>(OK)                |     Sensor Service      |    Unit test     | WB/ statement coverage |
 |             Map Sensor DTO to DAO <br>(OK)             |     Sensor Service      |    Unit test     | WB/ statement coverage |
 |             Create MeasurementDTO <br>(OK)             |   Measurement Service   |    Unit test     | WB/ statement coverage |
-|          Map Measurement DTO to DAO <br>(OK)           |   Measurement Service   |       Unit       | WB/ statement coverage |
+|          Map Measurement DTO to DAO <br>(OK)           |   Measurement Service   |    Unit test     | WB/ statement coverage |
 |                Create Network <br> (ok)                |   Network Controller    | Integration test | WB/ statement coverage |
 |               Get All Networks <br> (ok)               |   Network Controller    | Integration test | WB/ statement coverage |
 |             Get Network By Code <br> (ok)              |   Network Controller    | Integration test | WB/ statement coverage |
