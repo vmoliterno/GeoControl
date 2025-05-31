@@ -3,6 +3,7 @@ import swaggerUi from "swagger-ui-express";
 import YAML from "yamljs";
 import { CONFIG } from "@config";
 import { errorHandler } from "@middlewares/errorMiddleware";
+import { dataValidator, mac_codeValidator } from "@middlewares/validationMiddleware";
 import authenticationRouter from "@routes/authenticationRoutes";
 import userRouter from "@routes/userRoutes";
 import gatewayRouter from "@routes/gatewayRoutes";
@@ -15,6 +16,9 @@ export const app = express();
 
 app.use(express.json());
 app.use(cors());
+
+app.use(dataValidator);
+app.use(mac_codeValidator);
 
 app.use(
   CONFIG.ROUTES.V1_SWAGGER,
