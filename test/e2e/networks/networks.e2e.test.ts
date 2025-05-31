@@ -11,12 +11,14 @@ describe("Networks (e2e)", () => {
   let tokenADMIN: string;
   let tokenOPERATOR: string;
   let tokenVIEWER: string;
+  let tokenInvalid: string;
 
   beforeAll(async () => {
     await beforeEachNetworkE2e();
     tokenADMIN = generateToken(TEST_USERS.admin);
     tokenOPERATOR = generateToken(TEST_USERS.operator);
     tokenVIEWER = generateToken(TEST_USERS.viewer);
+    tokenInvalid = generateToken({ username: "invalid", password: "invalid" });
   });
 
   afterAll(async () => {
@@ -67,6 +69,22 @@ describe("Networks (e2e)", () => {
     const res = await request(app)
       .get("/api/v1/networks")
       .set("Authorization", `Bearer invalid`);
+
+    expect(res.status).toBe(401);
+  });
+
+  it("get all networks: unauthorized, no bearer", async () => {
+    const res = await request(app)
+      .get("/api/v1/networks")
+      .set("Authorization", `invalid`);
+
+    expect(res.status).toBe(401);
+  });
+
+  it("get all networks: unauthorized, user not found", async () => {
+    const res = await request(app)
+      .get("/api/v1/networks")
+      .set("Authorization", `Bearer ${tokenInvalid}`);
 
     expect(res.status).toBe(401);
     expect(res.body.message).toMatch(/Unauthorized/);
