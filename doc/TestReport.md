@@ -117,32 +117,31 @@
 |         Get All Users          |         User     Route        |  Integration test   |                      |
 |            Get User            |         User     Route        |  Integration test   |                      |
 |          Delete User           |         User     Route        |  Integration test   |                      |
-|         Create Network         |           Network e2e         |  Integration test   |                      |
-|        Get All Networks        |           Network e2e         |  Integration test   |                      |
-|       Get Network By Code      |           Network e2e         |  Integration test   |                      |
-|         Update Network         |           Network e2e         |  Integration test   |                      |
-|         Delete Network         |           Network e2e         |  Integration test   |                      |
-|         Create Gateway         |           Gateway e2e         |  Integration test   |                      |
-|   Get All Gateways By Network  |           Gateway e2e         |  Integration test   |                      |
-|       Get Gateway By Mac       |           Gateway e2e         |  Integration test   |                      |
-|         Update Gateway         |           Gateway e2e         |  Integration test   |                      |
-|         Delete Gateway         |           Gateway e2e         |  Integration test   |                      |
-|         Create Sensor          |           Sensor  e2e         |  Integration test   |                      |
-|   Get All Sensor By Gateway    |           Sensor  e2e         |  Integration test   |                      |
-|       Get Sensor By Mac        |           Sensor  e2e         |  Integration test   |                      |
-|         Update Sensor          |           Sensor  e2e         |  Integration test   |                      |
-|         Delete Sensor          |           Sensor  e2e         |  Integration test   |                      |
-|       Store Measurement        |      Measaurement e2e         |  Integration test   |                      |
-|  Get Measurements Of A Network |      Measaurement e2e         |  Integration test   |                      |
-|    Get Outliers By Network     |      Measaurement e2e         |  Integration test   |                      |
-|   Get Measurements By Sensor   |      Measaurement e2e         |  Integration test   |                      |
-|     Get Outliers By Sensor     |      Measaurement e2e         |  Integration test   |                      |
-|      Get Stats By Network      |      Measaurement e2e         |  Integration test   |                      |
-|      Get Stats By Sensor       |      Measaurement e2e         |  Integration test   |                      |
-|           Check Path           |      Measaurement e2e         |  Integration test   |                      |
-|         Get All Users          |           User   e2e          |  Integration test   |                      |
-|            Get User            |           User   e2e          |  Integration test   |                      |
-|          Delete User           |           User   e2e          |  Integration test   |                      |
+|         Create Network<br>(201,401,403,409)         |           Network e2e         |  Integration test   |                      |
+|        Get All Networks<br>(200,401)        |           Network e2e         |  Integration test   |                      |
+|       Get Network By Code<br>(200,401,404)      |           Network e2e         |  Integration test   |                      |
+|         Update Network<br>(204,401,403,404,409)         |           Network e2e         |  Integration test   |                      |
+|         Delete Network<br>(204,401,403,404)         |           Network e2e         |  Integration test   |                      |
+|         Create Gateway<br>(201,401,403,404,409)         |           Gateway e2e         |  Integration test   |                      |
+|   Get All Gateways By Network<br>(200,401,404)  |           Gateway e2e         |  Integration test   |                      |
+|       Get Gateway By Mac<br>(200,401,404)       |           Gateway e2e         |  Integration test   |                      |
+|         Update Gateway<br>(204,401,403,404,409)         |           Gateway e2e         |  Integration test   |                      |
+|         Delete Gateway<br>(204,401,403,404)         |           Gateway e2e         |  Integration test   |                      |
+|         Create Sensor<br>(201,401,403,404,409)          |           Sensor  e2e         |  Integration test   |                      |
+|   Get All Sensor By Gateway<br>(200,401,404)    |           Sensor  e2e         |  Integration test   |                      |
+|       Get Sensor By Mac<br>(200,401,404)         |           Sensor  e2e         |  Integration test   |                      |
+|         Update Sensor<br>(204,401,403,404,409)          |           Sensor  e2e         |  Integration test   |                      |
+|         Delete Sensor<br>(204,401,403,404)          |           Sensor  e2e         |  Integration test   |                      |
+|       Store Measurement<br>(201,401,403)        |      Measaurement e2e         |  Integration test   |                      |
+|  Get Measurements Of A Network<br>(200,401,404) |      Measaurement e2e         |  Integration test   |                      |
+|    Get Outliers By Network<br>(200,401,404)     |      Measaurement e2e         |  Integration test   |                      |
+|   Get Measurements By Sensor<br>(200,401,404)   |      Measaurement e2e         |  Integration test   |                      |
+|     Get Outliers By Sensor<br>(200,401,404)     |      Measaurement e2e         |  Integration test   |                      |
+|      Get Stats By Network<br>(200,401,404)      |      Measaurement e2e         |  Integration test   |                      |
+|      Get Stats By Sensor<br>(200,401,404)       |      Measaurement e2e         |  Integration test   |                      |
+|         Get All Users<br>(200)          |           User   e2e          |  Integration test   |                      |
+|            Get User<br>(200)            |           User   e2e          |  Integration test   |                      |
+|          Delete User<br>(204)           |           User   e2e          |  Integration test   |                      |
 
 
 # Coverage
