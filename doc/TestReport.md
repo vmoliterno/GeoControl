@@ -31,118 +31,117 @@
 
 <Ogni >
 
-|                       Test case name                    |        Object(s) tested       |      Test level     |    Technique used    |
-| :-----------------------------------------------------: | :---------------------------: | :-----------------: | :------------------: |
-|         Create Network <br> (OK , ConflictError)        |       Network Repository      |      Unit test      |                      |
-|              Get All Networks <br> (OK)                 |       Network Repository      |      Unit test      |                      |
-|       Get Network By Code <br> (OK, NotFoundError)      |       Network Repository      |      Unit test      |                      |
-|  Update Network <br> (OK, NotFoundError, ConflictError) |       Network Repository      |      Unit test      |                      |
-|         Delete Network <br> (OK, NotFoundError)         |       Network Repository      |      Unit test      |                      |
-|  Create Gateway <br> (OK, NotFoundError, ConflictError) |       Gateway Repository      |      Unit test      |                      |
-|           Get All Gateways By Network <br> (OK)         |       Gateway Repository      |      Unit test      |                      |
-|       Get Gateway By Mac <br> (OK, NotFoundError)       |       Gateway Repository      |      Unit test      |                      |
-|  Update Gateway <br> (OK, NotFoundError, ConflictError) |       Gateway Repository      |      Unit test      |                      |
-|         Delete Gateway <br> (OK, NotFoundError)         |       Gateway Repository      |      Unit test      |                      |
-|   Create Sensor <br> (OK, NotFoundError, ConflictError) |       Sensor  Repository      |      Unit test      |                      |
-|   Get All Sensors By Gateway <br> (OK, NotFoundError)   |       Sensor  Repository      |      Unit test      |                      |
-|        Get Sensor By Mac <br> (OK, NotFoundError)       |       Sensor  Repository      |      Unit test      |                      |
-|   Update Sensor <br> (OK, NotFoundError, ConflictError) |       Sensor  Repository      |      Unit test      |                      |
-|         Delete Sensor <br> (OK, NotFoundError)          |       Sensor  Repository      |      Unit test      |                      |
-|              Store Measurement <br> (OK)                |     Measurement Repository    |      Unit test      |                      |
-|         Get  Measurements Of A Network <br> (OK)        |     Measurement Repository    |      Unit test      |                      |
-|           Get Outliers By Network <br> (OK)             |     Measurement Repository    |      Unit test      |                      |
-|         Get Measurements By Sensor <br> (OK)            |     Measurement Repository    |      Unit test      |                      |
-|            Get Outliers By Sensor <br> (OK)             |     Measurement Repository    |      Unit test      |                      |
-|         Create User <br> (OK, ConflictError)            |         User Repository       |      Unit test      |                      |
-|       Find User By Name <br> (OK, NotFoundError)        |         User Repository       |      Unit test      |                      |
-|                  Delete User <br> (OK)                  |         User Repository       |      Unit test      |                      |
-|       Create NetworkDTO        |         Network Service       |      Unit test      |                      |
-|     Map Network DTO to DAO     |         Network Service       |      Unit test      |                      |
-|       Create GatewayDTO        |         Gateway Service       |      Unit test      |                      |
-|     Map Gateway DTO to DAO     |         Gateway Service       |      Unit test      |                      |
-|       Create SensorDTO         |         Sensor  Service       |      Unit test      |                      |
-|     Map Sensor DTO to DAO      |         Sensor  Service       |      Unit test      |                      |
-|     Create MeasurementDTO      |      Measurement  Service     |      Unit test      |                      |
-|   Map Measurement DTO to DAO   |      Measurement  Service     |      Unit test      |                      |
-|         Create Network         |       Network  Controller     |  Integration test   |                      |
-|        Get All Networks        |       Network  Controller     |  Integration test   |                      |
-|       Get Network By Code      |       Network  Controller     |  Integration test   |                      |
-|         Update Network         |       Network  Controller     |  Integration test   |                      |
-|         Delete Network         |       Network  Controller     |  Integration test   |                      |
-|         Create Gateway         |       Gateway  Controller     |  Integration test   |                      |
-|   Get All Gateways By Network  |       Gateway  Controller     |  Integration test   |                      |
-|       Get Gateway By Mac       |       Gateway  Controller     |  Integration test   |                      |
-|         Update Gateway         |       Gateway  Controller     |  Integration test   |                      |
-|         Delete Gateway         |       Gateway  Controller     |  Integration test   |                      |
-|         Create Sensor          |       Sensor   Controller     |  Integration test   |                      |
-|   Get All Sensor By Gateway    |       Sensor   Controller     |  Integration test   |                      |
-|       Get Sensor By Mac        |       Sensor   Controller     |  Integration test   |                      |
-|         Update Sensor          |       Sensor   Controller     |  Integration test   |                      |
-|         Delete Sensor          |       Sensor   Controller     |  Integration test   |                      |
-|       Store Measurement        |   Measaurement Controller     |  Integration test   |                      |
-| Get  Measurements Of A Network |   Measaurement Controller     |  Integration test   |                      |
-|    Get Outliers By Network     |   Measaurement Controller     |  Integration test   |                      |
-|   Get Measurements By Sensor   |   Measaurement Controller     |  Integration test   |                      |
-|     Get Outliers By Sensor     |   Measaurement Controller     |  Integration test   |                      |
-|      Get Stats By Network      |   Measaurement Controller     |  Integration test   |                      |
-|      Get Stats By Sensor       |   Measaurement Controller     |  Integration test   |                      |
-|           Check Path           |   Measaurement Controller     |  Integration test   |                      |
-|          Create User           |       User     Controller     |  Integration test   |                      |
-|         Get All Users          |       User     Controller     |  Integration test   |                      |
-|            Get User            |       User     Controller     |  Integration test   |                      |
-|          Delete User           |       User     Controller     |  Integration test   |                      |
-|         Create Network         |         Network  Route        |  Integration test   |                      |
-|        Get All Networks        |         Network  Route        |  Integration test   |                      |
-|       Get Network By Code      |         Network  Route        |  Integration test   |                      |
-|         Update Network         |         Network  Route        |  Integration test   |                      |
-|         Delete Network         |         Network  Route        |  Integration test   |                      |
-|         Create Gateway         |         Gateway  Route        |  Integration test   |                      |
-|   Get All Gateways By Network  |         Gateway  Route        |  Integration test   |                      |
-|       Get Gateway By Mac       |         Gateway  Route        |  Integration test   |                      |
-|         Update Gateway         |         Gateway  Route        |  Integration test   |                      |
-|         Delete Gateway         |         Gateway  Route        |  Integration test   |                      |
-|         Create Sensor          |         Sensor   Route        |  Integration test   |                      |
-|   Get All Sensor By Gateway    |         Sensor   Route        |  Integration test   |                      |
-|       Get Sensor By Mac        |         Sensor   Route        |  Integration test   |                      |
-|         Update Sensor          |         Sensor   Route        |  Integration test   |                      |
-|         Delete Sensor          |         Sensor   Route        |  Integration test   |                      |
-| Get  Measurements Of A Network |     Measaurement Route        |  Integration test   |                      |
-|    Get Outliers By Network     |     Measaurement Route        |  Integration test   |                      |
-|   Get Measurements By Sensor   |     Measaurement Route        |  Integration test   |                      |
-|     Get Outliers By Sensor     |     Measaurement Route        |  Integration test   |                      |
-|      Get Stats By Network      |     Measaurement Route        |  Integration test   |                      |
-|      Get Stats By Sensor       |     Measaurement Route        |  Integration test   |                      |
-|          Create User           |         User     Route        |  Integration test   |                      |
-|         Get All Users          |         User     Route        |  Integration test   |                      |
-|            Get User            |         User     Route        |  Integration test   |                      |
-|          Delete User           |         User     Route        |  Integration test   |                      |
-|         Create Network         |           Network e2e         |      API test       |                      |
-|        Get All Networks        |           Network e2e         |      API test       |                      |
-|       Get Network By Code      |           Network e2e         |      API test       |                      |
-|         Update Network         |           Network e2e         |      API test       |                      |
-|         Delete Network         |           Network e2e         |      API test       |                      |
-|         Create Gateway         |           Gateway e2e         |      API test       |                      |
-|   Get All Gateways By Network  |           Gateway e2e         |      API test       |                      |
-|       Get Gateway By Mac       |           Gateway e2e         |      API test       |                      |
-|         Update Gateway         |           Gateway e2e         |      API test       |                      |
-|         Delete Gateway         |           Gateway e2e         |      API test       |                      |
-|         Create Sensor          |           Sensor  e2e         |      API test       |                      |
-|   Get All Sensor By Gateway    |           Sensor  e2e         |      API test       |                      |
-|       Get Sensor By Mac        |           Sensor  e2e         |      API test       |                      |
-|         Update Sensor          |           Sensor  e2e         |      API test       |                      |
-|         Delete Sensor          |           Sensor  e2e         |      API test       |                      |
-|       Store Measurement        |      Measaurement e2e         |      API test       |                      |
-|  Get Measurements Of A Network |      Measaurement e2e         |      API test       |                      |
-|    Get Outliers By Network     |      Measaurement e2e         |      API test       |                      |
-|   Get Measurements By Sensor   |      Measaurement e2e         |      API test       |                      |
-|     Get Outliers By Sensor     |      Measaurement e2e         |      API test       |                      |
-|      Get Stats By Network      |      Measaurement e2e         |      API test       |                      |
-|      Get Stats By Sensor       |      Measaurement e2e         |      API test       |                      |
-|           Check Path           |      Measaurement e2e         |      API test       |                      |
-|         Get All Users          |           User   e2e          |      API test       |                      |
-|            Get User            |           User   e2e          |      API test       |                      |
-|          Delete User           |           User   e2e          |      API test       |                      |
-
+|                     Test case name                     |    Object(s) tested     |    Test level    | Technique used |
+| :----------------------------------------------------: | :---------------------: | :--------------: | :------------: |
+|        Create Network <br> (OK , ConflictError)        |   Network Repository    |    Unit test     |                |
+|               Get All Networks <br> (OK)               |   Network Repository    |    Unit test     |                |
+|      Get Network By Code <br> (OK, NotFoundError)      |   Network Repository    |    Unit test     |                |
+| Update Network <br> (OK, NotFoundError, ConflictError) |   Network Repository    |    Unit test     |                |
+|        Delete Network <br> (OK, NotFoundError)         |   Network Repository    |    Unit test     |                |
+| Create Gateway <br> (OK, NotFoundError, ConflictError) |   Gateway Repository    |    Unit test     |                |
+|         Get All Gateways By Network <br> (OK)          |   Gateway Repository    |    Unit test     |                |
+|      Get Gateway By Mac <br> (OK, NotFoundError)       |   Gateway Repository    |    Unit test     |                |
+| Update Gateway <br> (OK, NotFoundError, ConflictError) |   Gateway Repository    |    Unit test     |                |
+|        Delete Gateway <br> (OK, NotFoundError)         |   Gateway Repository    |    Unit test     |                |
+| Create Sensor <br> (OK, NotFoundError, ConflictError)  |    Sensor Repository    |    Unit test     |                |
+|  Get All Sensors By Gateway <br> (OK, NotFoundError)   |    Sensor Repository    |    Unit test     |                |
+|       Get Sensor By Mac <br> (OK, NotFoundError)       |    Sensor Repository    |    Unit test     |                |
+| Update Sensor <br> (OK, NotFoundError, ConflictError)  |    Sensor Repository    |    Unit test     |                |
+|         Delete Sensor <br> (OK, NotFoundError)         |    Sensor Repository    |    Unit test     |                |
+|              Store Measurement <br> (OK)               | Measurement Repository  |    Unit test     |                |
+|        Get Measurements Of A Network <br> (OK)         | Measurement Repository  |    Unit test     |                |
+|           Get Outliers By Network <br> (OK)            | Measurement Repository  |    Unit test     |                |
+|          Get Measurements By Sensor <br> (OK)          | Measurement Repository  |    Unit test     |                |
+|            Get Outliers By Sensor <br> (OK)            | Measurement Repository  |    Unit test     |                |
+|          Create User <br> (OK, ConflictError)          |     User Repository     |    Unit test     |                |
+|       Find User By Name <br> (OK, NotFoundError)       |     User Repository     |    Unit test     |                |
+|                 Delete User <br> (OK)                  |     User Repository     |    Unit test     |                |
+|                   Create NetworkDTO                    |     Network Service     |    Unit test     |                |
+|                 Map Network DTO to DAO                 |     Network Service     |    Unit test     |                |
+|                   Create GatewayDTO                    |     Gateway Service     |    Unit test     |                |
+|                 Map Gateway DTO to DAO                 |     Gateway Service     |    Unit test     |                |
+|                    Create SensorDTO                    |     Sensor Service      |    Unit test     |                |
+|                 Map Sensor DTO to DAO                  |     Sensor Service      |    Unit test     |                |
+|                 Create MeasurementDTO                  |   Measurement Service   |    Unit test     |                |
+|               Map Measurement DTO to DAO               |   Measurement Service   |    Unit test     |                |
+|                     Create Network                     |   Network Controller    | Integration test |                |
+|                    Get All Networks                    |   Network Controller    | Integration test |                |
+|                  Get Network By Code                   |   Network Controller    | Integration test |                |
+|                     Update Network                     |   Network Controller    | Integration test |                |
+|                     Delete Network                     |   Network Controller    | Integration test |                |
+|                     Create Gateway                     |   Gateway Controller    | Integration test |                |
+|              Get All Gateways By Network               |   Gateway Controller    | Integration test |                |
+|                   Get Gateway By Mac                   |   Gateway Controller    | Integration test |                |
+|                     Update Gateway                     |   Gateway Controller    | Integration test |                |
+|                     Delete Gateway                     |   Gateway Controller    | Integration test |                |
+|                     Create Sensor                      |    Sensor Controller    | Integration test |                |
+|               Get All Sensor By Gateway                |    Sensor Controller    | Integration test |                |
+|                   Get Sensor By Mac                    |    Sensor Controller    | Integration test |                |
+|                     Update Sensor                      |    Sensor Controller    | Integration test |                |
+|                     Delete Sensor                      |    Sensor Controller    | Integration test |                |
+|                   Store Measurement                    | Measaurement Controller | Integration test |                |
+|             Get Measurements Of A Network              | Measaurement Controller | Integration test |                |
+|                Get Outliers By Network                 | Measaurement Controller | Integration test |                |
+|               Get Measurements By Sensor               | Measaurement Controller | Integration test |                |
+|                 Get Outliers By Sensor                 | Measaurement Controller | Integration test |                |
+|                  Get Stats By Network                  | Measaurement Controller | Integration test |                |
+|                  Get Stats By Sensor                   | Measaurement Controller | Integration test |                |
+|                       Check Path                       | Measaurement Controller | Integration test |                |
+|                      Create User                       |     User Controller     | Integration test |                |
+|                     Get All Users                      |     User Controller     | Integration test |                |
+|                        Get User                        |     User Controller     | Integration test |                |
+|                      Delete User                       |     User Controller     | Integration test |                |
+|                     Create Network                     |      Network Route      | Integration test |                |
+|                    Get All Networks                    |      Network Route      | Integration test |                |
+|                  Get Network By Code                   |      Network Route      | Integration test |                |
+|                     Update Network                     |      Network Route      | Integration test |                |
+|                     Delete Network                     |      Network Route      | Integration test |                |
+|                     Create Gateway                     |      Gateway Route      | Integration test |                |
+|              Get All Gateways By Network               |      Gateway Route      | Integration test |                |
+|                   Get Gateway By Mac                   |      Gateway Route      | Integration test |                |
+|                     Update Gateway                     |      Gateway Route      | Integration test |                |
+|                     Delete Gateway                     |      Gateway Route      | Integration test |                |
+|                     Create Sensor                      |      Sensor Route       | Integration test |                |
+|               Get All Sensor By Gateway                |      Sensor Route       | Integration test |                |
+|                   Get Sensor By Mac                    |      Sensor Route       | Integration test |                |
+|                     Update Sensor                      |      Sensor Route       | Integration test |                |
+|                     Delete Sensor                      |      Sensor Route       | Integration test |                |
+|             Get Measurements Of A Network              |   Measaurement Route    | Integration test |                |
+|                Get Outliers By Network                 |   Measaurement Route    | Integration test |                |
+|               Get Measurements By Sensor               |   Measaurement Route    | Integration test |                |
+|                 Get Outliers By Sensor                 |   Measaurement Route    | Integration test |                |
+|                  Get Stats By Network                  |   Measaurement Route    | Integration test |                |
+|                  Get Stats By Sensor                   |   Measaurement Route    | Integration test |                |
+|                      Create User                       |       User Route        | Integration test |                |
+|                     Get All Users                      |       User Route        | Integration test |                |
+|                        Get User                        |       User Route        | Integration test |                |
+|                      Delete User                       |       User Route        | Integration test |                |
+|                     Create Network                     |       Network e2e       |     API test     |                |
+|                    Get All Networks                    |       Network e2e       |     API test     |                |
+|                  Get Network By Code                   |       Network e2e       |     API test     |                |
+|                     Update Network                     |       Network e2e       |     API test     |                |
+|                     Delete Network                     |       Network e2e       |     API test     |                |
+|                     Create Gateway                     |       Gateway e2e       |     API test     |                |
+|              Get All Gateways By Network               |       Gateway e2e       |     API test     |                |
+|                   Get Gateway By Mac                   |       Gateway e2e       |     API test     |                |
+|                     Update Gateway                     |       Gateway e2e       |     API test     |                |
+|                     Delete Gateway                     |       Gateway e2e       |     API test     |                |
+|                     Create Sensor                      |       Sensor e2e        |     API test     |                |
+|               Get All Sensor By Gateway                |       Sensor e2e        |     API test     |                |
+|                   Get Sensor By Mac                    |       Sensor e2e        |     API test     |                |
+|                     Update Sensor                      |       Sensor e2e        |     API test     |                |
+|                     Delete Sensor                      |       Sensor e2e        |     API test     |                |
+|                   Store Measurement                    |    Measaurement e2e     |     API test     |                |
+|             Get Measurements Of A Network              |    Measaurement e2e     |     API test     |                |
+|                Get Outliers By Network                 |    Measaurement e2e     |     API test     |                |
+|               Get Measurements By Sensor               |    Measaurement e2e     |     API test     |                |
+|                 Get Outliers By Sensor                 |    Measaurement e2e     |     API test     |                |
+|                  Get Stats By Network                  |    Measaurement e2e     |     API test     |                |
+|                  Get Stats By Sensor                   |    Measaurement e2e     |     API test     |                |
+|                       Check Path                       |    Measaurement e2e     |     API test     |                |
+|                     Get All Users                      |        User e2e         |     API test     |                |
+|                        Get User                        |        User e2e         |     API test     |                |
+|                      Delete User                       |        User e2e         |     API test     |                |
 
 # Coverage
 
@@ -150,41 +149,41 @@
 
 <Report in the following table the coverage of functional requirements and scenarios(from official requirements) >
 
-| Functional Requirement or scenario | Test(s) |
-| :--------------------------------: | :-----: |
-|                **FR1                     Authentication**   |      2   |
-|                FR1.1                    Authenticate user      |   2   |
-|                **FR2                    Manage User**      |           22       |
-|                FR2.1                    Retrieve all users      |     6         |
-|                FR2.2                    Create a new user      |       6           |
-|                FR2.3                    Retrieve a specific user      |  6        |
-|                FR2.4                    Delete a  specific user      |    4          |
-|                **FR3                    Manage Networks**      |       56             |
-|                FR3.1                    Retrieve all networks      |    8       |
-|                FR3.2                    Create a new network      |      11             |
-|                FR3.3                    Retrieve a specific network      |  9     |
-|                FR3.4                    Update a network      |              17       |
-|                FR3.5                    Delete a specific network      |       11     |
-|                **FR4                    Manage Gateways**      |           83         |
-|                FR4.1                    Retrieve all gateways of a network      |  10    |
-|                FR4.2                    Create a new gateway for a network      |    20   |
-|                FR4.3                    Retrieve a specific gateway      |     14    |
-|                FR4.4                    Update a gateway      |                 23      |
-|                FR4.5                    Delete a specific gateway      |         16   |
-|                **FR5                    Manage Sensors**      |          92         |
-|                FR5.1                    Retrieve all sensors of a gateway      |   13    |
-|                FR5.2                    Create a new sensor for a gateway      |   21     |
-|                FR5.3                    Retrieve a specific sensor      |  15       |
-|                FR5.4                    Update a sensor      |          28             |
-|                FR5.5                    Delete a specific sensor      |   15             |
-|                **FR6                    Manage measurements**      |    66          |
-|                FR6.1                    Retrieve measurments for a set of sensors of a specific network      |          10       |
-|                FR6.2   Retrieve statistics for a set of sensors of a specific network     |             8           |
-|                FR6.3      Retrieve outliers for a set of sensors of a specific network      |      9           |
-|                FR6.4    Store measurments for a specific sensor     |              11               |
-|                FR6.5                Retrieve measurments for a specific sensor       |                10   |
-|                FR6.6    Retrieve statistics for a specific sensor     |                  8           |
-|                FR6.7                Retrieve outliers for a specific sensor       |                  10 |
+|                  Functional Requirement or scenario                   | Test(s) |
+| :-------------------------------------------------------------------: | :-----: |
+|                        **FR1 Authentication**                         |    2    |
+|                        FR1.1 Authenticate user                        |    2    |
+|                          **FR2 Manage User**                          |   22    |
+|                       FR2.1 Retrieve all users                        |    6    |
+|                        FR2.2 Create a new user                        |    6    |
+|                    FR2.3 Retrieve a specific user                     |    6    |
+|                     FR2.4 Delete a specific user                      |    4    |
+|                        **FR3 Manage Networks**                        |   56    |
+|                      FR3.1 Retrieve all networks                      |    8    |
+|                      FR3.2 Create a new network                       |   11    |
+|                   FR3.3 Retrieve a specific network                   |    9    |
+|                        FR3.4 Update a network                         |   17    |
+|                    FR3.5 Delete a specific network                    |   11    |
+|                        **FR4 Manage Gateways**                        |   83    |
+|               FR4.1 Retrieve all gateways of a network                |   10    |
+|               FR4.2 Create a new gateway for a network                |   20    |
+|                   FR4.3 Retrieve a specific gateway                   |   14    |
+|                        FR4.4 Update a gateway                         |   23    |
+|                    FR4.5 Delete a specific gateway                    |   16    |
+|                        **FR5 Manage Sensors**                         |   92    |
+|                FR5.1 Retrieve all sensors of a gateway                |   13    |
+|                FR5.2 Create a new sensor for a gateway                |   21    |
+|                   FR5.3 Retrieve a specific sensor                    |   15    |
+|                         FR5.4 Update a sensor                         |   28    |
+|                    FR5.5 Delete a specific sensor                     |   15    |
+|                      **FR6 Manage measurements**                      |   66    |
+| FR6.1 Retrieve measurments for a set of sensors of a specific network |   10    |
+| FR6.2 Retrieve statistics for a set of sensors of a specific network  |    8    |
+|  FR6.3 Retrieve outliers for a set of sensors of a specific network   |    9    |
+|             FR6.4 Store measurments for a specific sensor             |   11    |
+|           FR6.5 Retrieve measurments for a specific sensor            |   10    |
+|            FR6.6 Retrieve statistics for a specific sensor            |    8    |
+|             FR6.7 Retrieve outliers for a specific sensor             |   10    |
 
 ## Coverage white box
 
