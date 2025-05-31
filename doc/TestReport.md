@@ -31,9 +31,41 @@
 
 <in the table below list the test cases defined For each test report the object tested, the test level (API, integration, unit) and the technique used to define the test case (BB/ eq partitioning, BB/ boundary, WB/ statement coverage, etc)> <split the table if needed>
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-|                |                  |            |                |
+|         Test case name         |      Object(s) tested      |    Test level    |    Technique used    |
+| :----------------------------: | :------------------------: | :--------------: | :------------------: |
+|         Create Network         |     Network Repository     |    Unit test     |                      |
+|        Get All Networks        |     Network Repository     |    Unit test     |                      |
+|       Get Network By Code      |     Network Repository     |    Unit test     |                      |
+|         Update Network         |     Network Repository     |    Unit test     |                      |
+|         Delete Network         |     Network Repository     |    Unit test     |                      |
+|         Create Gateway         |     Gateway Repository     |    Unit test     |                      |
+|  Get  All Gateways By Network  |     Gateway Repository     |    Unit test     |                      |
+|       Get Gateway By Mac       |     Gateway Repository     |    Unit test     |                      |
+|         Update Gateway         |     Gateway Repository     |    Unit test     |                      |
+|         Delete Gateway         |     Gateway Repository     |    Unit test     |                      |
+|         Create Sensor          |     Sensor  Repository     |    Unit test     |                      |
+|   Get All Sensors By Gateway   |     Sensor  Repository     |    Unit test     |                      |
+|        Get Sensor By Mac       |     Sensor  Repository     |    Unit test     |                      |
+|         Update Sensor          |     Sensor  Repository     |    Unit test     |                      |
+|         Delete Sensor          |     Sensor  Repository     |    Unit test     |                      |
+|       Store Measurement        |   Measurement Repository   |    Unit test     |                      |
+| Get  Measurements Of A Network |   Measurement Repository   |    Unit test     |                      |
+|    Get Outliers By Network     |   Measurement Repository   |    Unit test     |                      |
+|   Get Measurements By Sensor   |   Measurement Repository   |    Unit test     |                      |
+|     Get Outliers By Sensor     |   Measurement Repository   |    Unit test     |                      |
+|          Create User           |       User Repository      |    Unit test     |                      |
+|       Find User By Name        |       User Repository      |    Unit test     |                      |
+|          Delete User           |       User Repository      |    Unit test     |                      |
+|       Create NetworkDTO        |       Network Service      |    Unit test     |                      |
+|     Map Network DTO to DAO     |       Network Service      |    Unit test     |                      |
+|       Create GatewayDTO        |       Gateway Service      |    Unit test     |                      |
+|     Map Gateway DTO to DAO     |       Gateway Service      |    Unit test     |                      |
+|       Create SensorDTO         |       Sensor  Service      |    Unit test     |                      |
+|     Map Sensor DTO to DAO      |       Sensor  Service      |    Unit test     |                      |
+
+
+
+
 
 # Coverage
 
