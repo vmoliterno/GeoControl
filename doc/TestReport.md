@@ -61,7 +61,7 @@
 |       Create GatewayDTO        |       Gateway Service      |    Unit test     |                      |
 |     Map Gateway DTO to DAO     |       Gateway Service      |    Unit test     |                      |
 |       Create SensorDTO         |       Sensor  Service      |    Unit test     |                      |
-|     Map Sensor DTO to DAO      |       Sensor  Service      |    Unit test     |                      |
+|     Map Sensor DTO to DA      |       Sensor  Service      |    Unit test     |                      |
 
 
 
