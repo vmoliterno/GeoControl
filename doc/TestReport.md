@@ -56,14 +56,14 @@
 |          Create User           |         User Repository       |      Unit test      |                      |
 |       Find User By Name        |         User Repository       |      Unit test      |                      |
 |          Delete User           |         User Repository       |      Unit test      |                      |
-|       Create NetworkDTO        |         Network Service       |      Unit test      |                      |
-|     Map Network DTO to DAO     |         Network Service       |      Unit test      |                      |
-|       Create GatewayDTO        |         Gateway Service       |      Unit test      |                      |
-|     Map Gateway DTO to DAO     |         Gateway Service       |      Unit test      |                      |
-|       Create SensorDTO         |         Sensor  Service       |      Unit test      |                      |
-|     Map Sensor DTO to DAO      |         Sensor  Service       |      Unit test      |                      |
-|     Create MeasurementDTO      |      Measurement  Service     |      Unit test      |                      |
-|   Map Measurement DTO to DAO   |      Measurement  Service     |      Unit test      |                      |
+|       Create NetworkDTO   <br>(OK)      |         Network Service       |      Unit test      |                      |
+|     Map Network DTO to DAO <br>(OK)     |         Network Service       |      Unit test      |                      |
+|       Create GatewayDTO  <br>(OK)        |         Gateway Service       |      Unit test      |                      |
+|     Map Gateway DTO to DAO <br>(OK)     |         Gateway Service       |      Unit test      |                      |
+|       Create SensorDTO    <br>(OK)     |         Sensor  Service       |      Unit test      |                      |
+|     Map Sensor DTO to DAO <br>(OK)      |         Sensor  Service       |      Unit test      |                      |
+|     Create MeasurementDTO <br>(OK)      |      Measurement  Service     |      Unit test      |                      |
+|   Map Measurement DTO to DAO <br>(OK)   |      Measurement  Service     |      Unit test      |                      |
 |         Create Network         |       Network  Controller     |  Integration test   |                      |
 |        Get All Networks        |       Network  Controller     |  Integration test   |                      |
 |       Get Network By Code      |       Network  Controller     |  Integration test   |                      |
@@ -91,32 +91,32 @@
 |         Get All Users          |       User     Controller     |  Integration test   |                      |
 |            Get User            |       User     Controller     |  Integration test   |                      |
 |          Delete User           |       User     Controller     |  Integration test   |                      |
-|         Create Network         |         Network  Route        |  Integration test   |                      |
-|        Get All Networks        |         Network  Route        |  Integration test   |                      |
-|       Get Network By Code      |         Network  Route        |  Integration test   |                      |
-|         Update Network         |         Network  Route        |  Integration test   |                      |
-|         Delete Network         |         Network  Route        |  Integration test   |                      |
-|         Create Gateway         |         Gateway  Route        |  Integration test   |                      |
-|   Get All Gateways By Network  |         Gateway  Route        |  Integration test   |                      |
-|       Get Gateway By Mac       |         Gateway  Route        |  Integration test   |                      |
-|         Update Gateway         |         Gateway  Route        |  Integration test   |                      |
-|         Delete Gateway         |         Gateway  Route        |  Integration test   |                      |
-|         Create Sensor          |         Sensor   Route        |  Integration test   |                      |
-|   Get All Sensor By Gateway    |         Sensor   Route        |  Integration test   |                      |
-|       Get Sensor By Mac        |         Sensor   Route        |  Integration test   |                      |
-|         Update Sensor          |         Sensor   Route        |  Integration test   |                      |
-|         Delete Sensor          |         Sensor   Route        |  Integration test   |                      |
-/////////////////////|       Store Measurement        |     Measaurement Route        |  Integration test   |                      |
-| Get  Measurements Of A Network |     Measaurement Route        |  Integration test   |                      |
-|    Get Outliers By Network     |     Measaurement Route        |  Integration test   |                      |
-|   Get Measurements By Sensor   |     Measaurement Route        |  Integration test   |                      |
-|     Get Outliers By Sensor     |     Measaurement Route        |  Integration test   |                      |
-|      Get Stats By Network      |     Measaurement Route        |  Integration test   |                      |
-|      Get Stats By Sensor       |     Measaurement Route        |  Integration test   |                      |
-|          Create User           |         User     Route        |  Integration test   |                      |
-|         Get All Users          |         User     Route        |  Integration test   |                      |
-|            Get User            |         User     Route        |  Integration test   |                      |
-|          Delete User           |         User     Route        |  Integration test   |                      |
+|         Create Network<br> (201,401,403,409)        |         Network  Route        |  Integration test   |                      |
+|        Get All Networks<br> (500,200,401)        |         Network  Route        |  Integration test   |                      |
+|       Get Network By Code <br>(200,404,401)     |         Network  Route        |  Integration test   |                      |
+|         Update Network <br>(204,401,403,404,409)         |         Network  Route        |  Integration test   |                      |
+|         Delete Network   <br>(204,401,403,404)      |         Network  Route        |  Integration test   |                      |
+|         Create Gateway <br>(201,401,404,403,409)         |         Gateway  Route        |  Integration test   |                      |
+|   Get All Gateways By Network<br> (200,401,404,500) |         Gateway  Route        |  Integration test   |                      |
+|       Get Gateway By Mac <br>(200,401,404,500)       |         Gateway  Route        |  Integration test   |                      |
+|         Update Gateway <br>(204,401,404,500,403,409)        |         Gateway  Route        |  Integration test   |                      |
+|         Delete Gateway <br>(204,401,404,403,500)         |         Gateway  Route        |  Integration test   |                      |
+|         Create Sensor <br>(201,401,403,409)          |         Sensor   Route        |  Integration test   |                      |
+|   Get All Sensor By Gateway <br> (200,401,404)    |         Sensor   Route        |  Integration test   |                      |
+|       Get Sensor By Mac  <br>(200,401,404)      |         Sensor   Route        |  Integration test   |                      |
+|         Update Sensor <br>(204,404,403,401,409)         |         Sensor   Route        |  Integration test   |                      |
+|         Delete Sensor <br>(204,401,403,404)          |         Sensor   Route        |  Integration test   |                      |
+|       Store Measurement <br>(201,403)       |     Measaurement Route        |  Integration test   |                      |
+| Get  Measurements Of A Network <br>(200,401) |     Measaurement Route        |  Integration test   |                      |
+|    Get Outliers By Network   <br>(200,401)  |     Measaurement Route        |  Integration test   |                      |
+|   Get Measurements By Sensor <br>(200,401)   |     Measaurement Route        |  Integration test   |                      |
+|     Get Outliers By Sensor <br>(200,401)    |     Measaurement Route        |  Integration test   |                      |
+|      Get Stats By Network <br>(200,401)     |     Measaurement Route        |  Integration test   |                      |
+|      Get Stats By Sensor <br>(200,401)      |     Measaurement Route        |  Integration test   |                      |
+|          Create User <br>(201,401,403,409)          |         User     Route        |  Integration test   |                      |
+|         Get All Users <br>(200,401,403,500)          |         User     Route        |  Integration test   |                      |
+|            Get User <br>(200,401,403,404)           |         User     Route        |  Integration test   |                      |
+|          Delete User <br>(204,401,403,404)          |         User     Route        |  Integration test   |                      |
 |         Create Network         |           Network e2e         |  Integration test   |                      |
 |        Get All Networks        |           Network e2e         |  Integration test   |                      |
 |       Get Network By Code      |           Network e2e         |  Integration test   |                      |
