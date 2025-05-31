@@ -122,7 +122,6 @@ export class SensorRepository {
       variable: variable || sensor.variable,
       unit: unit || sensor.unit,
     });
-    console.log("-----------------------------------------------------------updated");
   }
 
   async deleteSensor(gatewayMac: string, macAddress: string): Promise<void> {

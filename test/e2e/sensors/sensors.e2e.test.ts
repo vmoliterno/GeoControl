@@ -280,7 +280,6 @@ describe("Sensor get and getAll (e2e)", () => {
         `/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors`
       )
       .set("Authorization", "Bearer invalid");
-console.log("--------------------------------------------------------------------------",res.body);
     expect(res.status).toBe(401);
     expect(res.body.name).toMatch(/UnauthorizedError/);
   });

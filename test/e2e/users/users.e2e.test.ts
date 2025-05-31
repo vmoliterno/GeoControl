@@ -2,6 +2,8 @@ import request from "supertest";
 import { app } from "@app";
 import { generateToken } from "@services/authService";
 import { beforeAllE2e, afterAllE2e, TEST_USERS } from "@test/e2e/lifecycle";
+import { UserDAO } from "@models/dao/UserDAO";
+import { UserRepository } from "@repositories/UserRepository";
 
 describe("/users (e2e)", () => {
   let token: string;
@@ -38,11 +40,29 @@ describe("/users (e2e)", () => {
     expect(res.body.username).toBe("admin");
     expect(res.body.type).toBe("admin");
   });
-  it("delete user by username: ok", async () => { 
+  it("delete user by username: ok", async () => {
     const res = await request(app)
       .delete("/api/v1/users/admin")
       .set("Authorization", `Bearer ${token}`);
 
     expect(res.status).toBe(204);
+  });
+
+  it("auth ok", async () => {
+    const res = await request(app)
+      .post("/api/v1/auth")
+      .send({ username: TEST_USERS.operator.username, password: TEST_USERS.operator.password });
+
+    expect(res.status).toBe(200);
+    expect(res.body.token).toBeDefined();
+  });
+
+  it("auth ok", async () => {
+    const res = await request(app)
+      .post("/api/v1/auth")
+      .send({ username: TEST_USERS.operator.username, password: "wrongPass" });
+
+    expect(res.status).toBe(401);
+    expect(res.body.token).not.toBeDefined();
   });
 });

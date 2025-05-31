@@ -67,7 +67,6 @@ describe("SensorController integration", () => {
   it("get sensor: Network Not Found", async () => {
     (NetworkRepository as jest.Mock).mockImplementation(() => ({
       getNetworkByCode: jest.fn((code: string) => {
-        console.log("mock getNetByCode ", code);
         throw new NotFoundError(`Network with code '${code}' not found`);
       }),
     }));
@@ -90,7 +89,6 @@ describe("SensorController integration", () => {
 
     (GatewayRepository as jest.Mock).mockImplementation(() => ({
       getGatewayByMac: jest.fn((networkCode: string, gatewayMac: string) => {
-        console.log("mock getGatewayByMac ", networkCode, gatewayMac);
         throw new NotFoundError(`Gateway with mac '${gatewayMac}' not found`);
       }),
     }));
@@ -123,12 +121,6 @@ describe("SensorController integration", () => {
     (SensorRepository as jest.Mock).mockImplementation(() => ({
       getSensorByMac: jest.fn(
         (networkCode: string, gatewayMac: string, sensorMac: string) => {
-          console.log(
-            "mock getSensorByMac ",
-            networkCode,
-            gatewayMac,
-            sensorMac
-          );
           throw new NotFoundError(`Sensor with mac '${sensorMac}' not found`);
         }
       ),
@@ -209,7 +201,6 @@ describe("SensorController integration", () => {
   it("get all sensors: Network not found", async () => {
     (NetworkRepository as jest.Mock).mockImplementation(() => ({
       getNetworkByCode: jest.fn((code: string) => {
-        console.log("mock getNetByCode", code);
         throw new NotFoundError(`Network with code '${code}' not found`);
       }),
     }));
@@ -228,7 +219,6 @@ describe("SensorController integration", () => {
 
     (GatewayRepository as jest.Mock).mockImplementation(() => ({
       getGatewayByMac: jest.fn((networkCode: string, gatewayMac: string) => {
-        console.log("mock getGatewayByMac ", networkCode, gatewayMac);
         throw new NotFoundError(`Gateway with mac '${gatewayMac}' not found`);
       }),
     }));
@@ -317,7 +307,6 @@ describe("SensorController integration", () => {
 
     (GatewayRepository as jest.Mock).mockImplementation(() => ({
       getGatewayByMac: jest.fn((networkCode: string, gatewayMac: string) => {
-        console.log("mock getByCode ", networkCode);
         throw new NotFoundError(`Gateway with mac '${gatewayMac}' not found`);
       }),
     }));
@@ -520,12 +509,7 @@ describe("SensorController integration", () => {
     };
 
     await expect(
-      sensorController.updateSensor(
-        "net1",
-        "gat1",
-        "sens1",
-        updateInput
-      )
+      sensorController.updateSensor("net1", "gat1", "sens1", updateInput)
     ).rejects.toThrow(Error);
   });
 

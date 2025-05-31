@@ -139,7 +139,8 @@ describe("SensorRepository: mocked database", () => {
     existingSensor.unit = "C";
     existingSensor.gateway = sensorGateway;
 
-    mockFind.mockResolvedValue([sensorGateway]);
+    mockFind.mockResolvedValueOnce([]);
+    mockFind.mockResolvedValueOnce([sensorGateway]);
 
     await expect(
       repo.createSensor(
@@ -279,6 +280,38 @@ describe("SensorRepository: mocked database", () => {
   });
 
   it("update sensor: same code", async () => {
+    const sensorGateway = new GatewayDAO();
+    sensorGateway.macAddress = "00:11:22:33:00:00";
+
+    const oldSensor = new SensorDAO();
+    oldSensor.id = 1;
+    oldSensor.macAddress = "00:11:22:33:44:66";
+    oldSensor.name = "TH01";
+    oldSensor.description = "External thermometer";
+    oldSensor.gateway = sensorGateway;
+    oldSensor.variable = "temperature";
+    oldSensor.unit = "C";
+
+    mockFind.mockResolvedValueOnce([oldSensor]).mockResolvedValueOnce([]);
+
+    const result = await repo.updateSensor(
+      "00:11:22:33:44:66",
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined
+    );
+     expect(mockUpdate).toHaveBeenCalledWith(1, {
+      macAddress: "00:11:22:33:44:66",
+      name: "TH01",
+      description: "External thermometer",
+      variable: "temperature",
+      unit: "C",
+    });
+  });
+ 
+    it("update sensor: same code, no other fields", async () => {
     const sensorGateway = new GatewayDAO();
     sensorGateway.macAddress = "00:11:22:33:00:00";
 

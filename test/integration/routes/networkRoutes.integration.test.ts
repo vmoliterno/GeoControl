@@ -39,6 +39,19 @@ describe("NetworkRoutes integration", () => {
     expect(networkController.getAllNetworks).toHaveBeenCalled();
   });
 
+  it("get all networks: error", async () => {
+    (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+    (networkController.getAllNetworks as jest.Mock).mockImplementation(() => {
+      throw new Error("Unexpected Error");
+    });
+
+    const response = await request(app)
+      .get("/api/v1/networks")
+      .set("Authorization", token);
+
+    expect(response.status).toBe(500);
+  });
+
   it("get all networks: success", async () => {
     const mockNetworks: NetworkDTO[] = [
       {

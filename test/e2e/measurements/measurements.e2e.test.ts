@@ -172,7 +172,6 @@ describe("GET /networks/:networkCode/measurements (e2e)", () => {
         .set("Authorization", `Bearer ${tokenViewer}`);
         
         expect(res.status).toBe(404);
-        console.log("Messaggio: ", res.body.message)
         expect(res.body.message).toMatch("Network with code 'NET5' not found");
     });
     
@@ -400,7 +399,6 @@ const expectedDTOsWithISO = expectedDTOs.map((measurement) => ({
 expect(res.status).toBe(200);
 expect(res.body).toBeInstanceOf(Array);
 expect(res.body.length).toBe(2);
-console.log("Risultato: ", res.body);
 expect(res.body[0].measurements[0].isOutlier).toEqual(expectedDTOsWithISO[0].measurements[0].isOutlier);
 });
 
@@ -831,7 +829,6 @@ const expectedDTOWithISO = {
         };
 
 expect(res.status).toBe(200);
-console.log("Risultato: ", res.body);
 expect(res.body.measurements).toHaveLength(1);
 expect(res.body.measurements[0].value).toEqual(expectedDTOWithISO.measurements[0].value);
 });
