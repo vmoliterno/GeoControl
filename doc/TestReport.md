@@ -14,8 +14,9 @@
   - [Coverage white box](#coverage-white-box)
 
 # Dependency graph
+After all the tests this is the simplified graph of the application dependencies:
 
-     <report the here the dependency graph of EzElectronics>
+![Alt Text](images/dependency-graph.svg)
 
 # Integration approach
 
