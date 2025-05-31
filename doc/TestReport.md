@@ -75,9 +75,39 @@
 
 | Functional Requirement or scenario | Test(s) |
 | :--------------------------------: | :-----: |
-|                FRx                 |         |
-|                FRy                 |         |
-|                ...                 |         |
+|                **FR1                     Authentication**   |      2   |
+|                FR1.1                    Authenticate user      |   2   |
+|                **FR2                    Manage User**      |           22       |
+|                FR2.1                    Retrieve all users      |     6         |
+|                FR2.2                    Create a new user      |       6           |
+|                FR2.3                    Retrieve a specific user      |  6        |
+|                FR2.4                    Delete a  specific user      |    4          |
+|                **FR3                    Manage Networks**      |       56             |
+|                FR3.1                    Retrieve all networks      |    8       |
+|                FR3.2                    Create a new network      |      11             |
+|                FR3.3                    Retrieve a specific network      |  9     |
+|                FR3.4                    Update a network      |              17       |
+|                FR3.5                    Delete a specific network      |       11     |
+|                **FR4                    Manage Gateways**      |           83         |
+|                FR4.1                    Retrieve all gateways of a network      |  10    |
+|                FR4.2                    Create a new gateway for a network      |    20   |
+|                FR4.3                    Retrieve a specific gateway      |     14    |
+|                FR4.4                    Update a gateway      |                 23      |
+|                FR4.5                    Delete a specific gateway      |         16   |
+|                **FR5                    Manage Sensors**      |          92         |
+|                FR5.1                    Retrieve all sensors of a gateway      |   13    |
+|                FR5.2                    Create a new sensor for a gateway      |   21     |
+|                FR5.3                    Retrieve a specific sensor      |  15       |
+|                FR5.4                    Update a sensor      |          28             |
+|                FR5.5                    Delete a specific sensor      |   15             |
+|                **FR6                    Manage measurements**      |    66          |
+|                FR6.1                    Retrieve measurments for a set of sensors of a specific network      |          10       |
+|                FR6.2   Retrieve statistics for a set of sensors of a specific network     |             8           |
+|                FR6.3      Retrieve outliers for a set of sensors of a specific network      |      9           |
+|                FR6.4    Store measurments for a specific sensor     |              11               |
+|                FR6.5                Retrieve measurments for a specific sensor       |                10   |
+|                FR6.6    Retrieve statistics for a specific sensor     |                  8           |
+|                FR6.7                Retrieve outliers for a specific sensor       |                  10 |
 
 ## Coverage white box
 
