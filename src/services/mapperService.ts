@@ -194,7 +194,7 @@ export async function mapMeasurementsToDTO(
   } else if (measurements.length === 0) {
     return {
       sensorMacAddress: sensorMac,
-      stats: undefined,
+      stats: stats,
       measurements: undefined,
     };
   }

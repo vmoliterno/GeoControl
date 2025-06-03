@@ -373,14 +373,21 @@ describe("measurementController integration", () => {
         }));
         
         // Mock computeMeasurementsStats
-        (computeMeasurementsStats as jest.Mock).mockImplementation((measurements) => ({
-            startDate:undefined,
-            endDate:undefined,
+        (computeMeasurementsStats as jest.Mock).mockImplementationOnce((measurements) => ({
+            startDate:"2025-02-18T18:00:00",
+            endDate:"2025-02-18T18:00:00",
+            mean: 30.5,
+            variance: 0,
+            upperThreshold: 30.5,
+            lowerThreshold: 30.5,
+        })).mockImplementationOnce((measurements) => ({
+            startDate:"2025-02-18T17:00:00",
+            endDate:"2025-02-18T17:00:00",
             mean: 27.0,
             variance: 7.56,
             upperThreshold: 28.95,
             lowerThreshold: 17.95,
-        }));
+    }));
         
         const result = await measurementController.getOutliersByNetworkCode("NET1");
         
@@ -388,14 +395,21 @@ describe("measurementController integration", () => {
             {
                 sensorMacAddress: fakeSensor1DAO.macAddress,
                 measurements: undefined,
-                stats: undefined,
+                stats: {
+                    startDate:"2025-02-18T18:00:00",
+                    endDate:"2025-02-18T18:00:00",
+                    mean: 30.5,
+                    variance: 0,
+                    upperThreshold: 30.5,
+                    lowerThreshold: 30.5,
+                },
             },
             {
                 sensorMacAddress: fakeSensor2DAO.macAddress,
                 measurements: [expectedDTO],
                 stats: {
-                    startDate:undefined,
-                    endDate:undefined,
+                    startDate:"2025-02-18T17:00:00",
+                    endDate:"2025-02-18T17:00:00",
                     mean: 27.0,
                     variance: 7.56,
                     upperThreshold: 28.95,

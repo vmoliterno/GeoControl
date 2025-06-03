@@ -26,7 +26,7 @@ export async function getMeasurementsByNetworkCode(
   const result: MeasurementsDTO[] = [];
   for (const m of measurements) {
     //const sensorMeasurements = sensorsMeasurements[mac];
-    const stats = computeMeasurementsStats(m.measurements);
+    const stats = computeMeasurementsStats(m.measurements,null,startDate,endDate);
     const measurements = await mapMeasurementsToDTO(
       m.sensorMacs,
       m.measurements,
@@ -128,7 +128,7 @@ export async function getMeasurementsBySensorMac(
     startDate,
     endDate
   );
-  const stats: StatsDTO = computeMeasurementsStats(measurements);
+  const stats: StatsDTO = computeMeasurementsStats(measurements,null,startDate,endDate);
   return mapMeasurementsToDTO(sensorMac, measurements, stats);
 }
 

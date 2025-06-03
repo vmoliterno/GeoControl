@@ -217,7 +217,7 @@ describe("MeasurementService", () => {
         
         expect(result).toEqual({
             sensorMacAddress: sensorMac,
-            stats: undefined,
+            stats: stats,
             measurements: undefined,
         });
     });
